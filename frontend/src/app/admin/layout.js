@@ -26,22 +26,6 @@ export const metadata = {
 export default function AdminRootLayout({ children }) {
   return (
     <div id="admin-root" className="admin-root" data-theme="light" suppressHydrationWarning>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            try {
-              var v = localStorage.getItem('admin-theme-v2');
-              if (!v) {
-                localStorage.setItem('admin-theme-v2', 'true');
-                localStorage.setItem('admin-theme', 'light');
-              }
-              var t = localStorage.getItem('admin-theme');
-              var theme = t === 'dark' ? 'dark' : 'light';
-              document.getElementById('admin-root').setAttribute('data-theme', theme);
-            } catch(e) {}
-          `,
-        }}
-      />
       <ThemeProvider>{children}</ThemeProvider>
     </div>
   );

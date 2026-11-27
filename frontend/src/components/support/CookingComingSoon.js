@@ -71,14 +71,24 @@ export default function CookingComingSoon() {
         <div className="mb-4 sm:mb-6 flex items-center justify-center relative">
           {/* Soft warm underglow beneath chips mascot */}
           <div className="absolute inset-0 w-28 h-28 bg-amber-500/20 rounded-full blur-xl -z-10 pointer-events-none" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/support/loading-fries-transparent.webp"
-            alt="Cooking fries mascot"
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
             width={190}
             height={310}
             className="w-24 sm:w-28 md:w-32 h-auto drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] select-none pointer-events-none"
-          />
+          >
+            <source src="/support/loading-fries-transparent.webm" type="video/webm" />
+            <img
+              src="/support/loading-fries-transparent.webp"
+              alt="Cooking fries mascot"
+              width={190}
+              height={310}
+              className="w-24 sm:w-28 md:w-32 h-auto drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] select-none pointer-events-none"
+            />
+          </video>
         </div>
 
         {/* Main Title: "This site is cooking." */}
@@ -126,26 +136,14 @@ export default function CookingComingSoon() {
           <span className="text-slate-400">Meanwhile, let&apos;s connect:</span>
 
           <div className="flex items-center gap-2 text-slate-200">
-            {/* LinkedIn */}
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="p-1.5 rounded-lg hover:text-[#FA7268] hover:bg-white/10 transition-all hover:scale-110 active:scale-95"
-            >
-              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
-            </a>
-
             {/* Instagram */}
             <a
               href="https://www.instagram.com/bbaeasynotes/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="p-1.5 rounded-lg hover:text-[#FA7268] hover:bg-white/10 transition-all hover:scale-110 active:scale-95"
+              title="Instagram"
+              className="p-1.5 rounded-lg hover:text-[#FA7268] hover:bg-white/10 transition-all hover:scale-110 active:scale-95 cursor-pointer"
             >
               <svg
                 className="w-4 h-4"
@@ -162,18 +160,44 @@ export default function CookingComingSoon() {
               </svg>
             </a>
 
-            {/* Dribbble / Portfolio */}
+            {/* Facebook */}
             <a
-              href="https://dribbble.com"
+              href="https://www.facebook.com/bba.easy.notes/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Dribbble"
-              className="p-1.5 rounded-lg hover:text-[#FA7268] hover:bg-white/10 transition-all hover:scale-110 active:scale-95"
+              aria-label="Facebook"
+              title="Facebook"
+              className="p-1.5 rounded-lg hover:text-[#FA7268] hover:bg-white/10 transition-all hover:scale-110 active:scale-95 cursor-pointer"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm7.93 9.07a8.07 8.07 0 0 1-3.69 6.84 15.93 15.93 0 0 1-2-4.43 14.54 14.54 0 0 0 5.69-2.41zM12 4a8 8 0 0 1 5.6 2.27 15.17 15.17 0 0 0-5.38 3.09 30.64 30.64 0 0 0-3.63-3.64A7.94 7.94 0 0 1 12 4zm-7.9 6.81a17.47 17.47 0 0 1 4.54-1.25 33.37 33.37 0 0 1 3.51 3.56 16.71 16.71 0 0 1-6.73 3.82 8 8 0 0 1-1.32-6.13zm2.59 7.64a14.7 14.7 0 0 0 5.86-3.47 14 14 0 0 0 1.83 4.21A8 8 0 0 1 6.69 18.45zm11.75-2.06A16.48 16.48 0 0 0 13.06 12a14.46 14.46 0 0 1 5.38-2.61 8.08 8.08 0 0 1 0 7z" />
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </a>
+
+            {/* YouTube */}
+            <a
+              href="https://www.youtube.com/@BBAEasyNotes"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              title="YouTube"
+              className="p-1.5 rounded-lg hover:text-[#FA7268] hover:bg-white/10 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+
+            {/* Telegram (Kept in design, not linked to anywhere) */}
+            <span
+              aria-label="Telegram (Coming soon)"
+              title="Telegram (Coming soon)"
+              className="p-1.5 rounded-lg text-slate-500 cursor-default select-none opacity-80"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+              </svg>
+            </span>
           </div>
         </div>
       </div>
