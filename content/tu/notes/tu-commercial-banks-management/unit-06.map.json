@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "Fund transfer",
+      "heading": "Fund Transfer"
+    },
+    {
+      "topic": "remittance services",
+      "heading": "Remittance Services"
+    },
+    {
+      "topic": "Utility payment services",
+      "heading": "Utility Payment Services"
+    },
+    {
+      "topic": "Advisory services",
+      "heading": "Advisory Services"
+    },
+    {
+      "topic": "Standing order from customer",
+      "heading": "Standing Order From Customer"
+    },
+    {
+      "topic": "check",
+      "heading": "Check"
+    },
+    {
+      "topic": "bill clearing services",
+      "heading": "Bill Clearing Services"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "topics": [
+    {
+      "topic": "Rationale for risk management",
+      "heading": "Rationale For Risk Management"
+    },
+    {
+      "topic": "Hedging of equity risk",
+      "heading": "Hedging Of Equity Risk"
+    },
+    {
+      "topic": "currency risk using options",
+      "heading": "Currency Risk Using Options"
+    },
+    {
+      "topic": "Managing risk using forward",
+      "heading": "Managing Risk Using Forward"
+    },
+    {
+      "topic": "futures",
+      "heading": "Futures"
+    },
+    {
+      "topic": "Basis risk",
+      "heading": "Basis Risk"
+    },
+    {
+      "topic": "imperfect hedge",
+      "heading": "Imperfect Hedge"
+    },
+    {
+      "topic": "Managing interest rate risk",
+      "heading": "Managing Interest Rate Risk"
+    },
+    {
+      "topic": "currency risk",
+      "heading": "Currency Risk"
+    },
+    {
+      "topic": "portfolio risk by using swaps",
+      "heading": "Portfolio Risk By Using Swaps"
+    }
+  ]
+}

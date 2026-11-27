@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "demand",
+      "heading": "Demand Analysis: Functions, Determinants, and Elasticities"
+    },
+    {
+      "topic": "supply functions",
+      "heading": "Supply Functions: Determinants and Elasticity of Supply"
+    },
+    {
+      "topic": "market equilibrium",
+      "heading": "Market Equilibrium and Price Determination"
+    },
+    {
+      "topic": "government price interventions",
+      "heading": "Government Price Interventions: Price Ceilings, Price Floors, and Taxes"
+    },
+    {
+      "topic": "market efficiency",
+      "heading": "Market Efficiency: Consumer Surplus, Producer Surplus, and Deadweight Loss"
+    },
+    {
+      "topic": "price elasticity of demand",
+      "heading": "Price Elasticity of Demand: Calculation and Business Applications"
+    }
+  ]
+}

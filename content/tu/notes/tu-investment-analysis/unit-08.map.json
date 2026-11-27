@@ -1,0 +1,44 @@
+{
+  "topics": [
+    {
+      "topic": "Concept",
+      "heading": "Concept"
+    },
+    {
+      "topic": "Underlying assumptions",
+      "heading": "Underlying Assumptions"
+    },
+    {
+      "topic": "Advantages",
+      "heading": "Advantages"
+    },
+    {
+      "topic": "Challenges",
+      "heading": "Challenges"
+    },
+    {
+      "topic": "Technical trading rules",
+      "heading": "Technical Trading Rules"
+    },
+    {
+      "topic": "indicators: contrary-opinion rules",
+      "heading": "Indicators: Contrary-opinion Rules"
+    },
+    {
+      "topic": "follow the smart money",
+      "heading": "Follow The Smart Money"
+    },
+    {
+      "topic": "momentum indicators",
+      "heading": "Momentum Indicators"
+    },
+    {
+      "topic": "stock price",
+      "heading": "Stock Price"
+    },
+    {
+      "topic": "volume techniques",
+      "heading": "Volume Techniques"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "system software",
+      "heading": "System Software and Utility Programs"
+    },
+    {
+      "topic": "application software",
+      "heading": "Application Software and Productivity Suites"
+    },
+    {
+      "topic": "programming languages",
+      "heading": "Programming Languages and Language Translators"
+    },
+    {
+      "topic": "operating system functions",
+      "heading": "Operating System Core Functions and Resource Management"
+    },
+    {
+      "topic": "user interfaces",
+      "heading": "User Interfaces: Command-Line and Graphical Environments"
+    },
+    {
+      "topic": "software trends",
+      "heading": "Emerging Software Trends and Open Source Paradigms"
+    }
+  ]
+}

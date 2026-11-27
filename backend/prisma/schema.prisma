@@ -1,0 +1,280 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum UniversityType {
+  university
+  autonomous_college
+}
+
+enum ResourceType {
+  syllabus
+  past_paper
+  model_paper
+  student_note
+}
+
+enum NoticeType {
+  notice
+  story
+}
+
+enum MessageType {
+  contact
+  request
+}
+
+enum MessageStatus {
+  new
+  read
+  done
+}
+
+enum UserRole {
+  admin
+  student
+}
+
+enum AnalyticsEventType {
+  pageview
+  resource_click
+  search
+}
+
+enum DeviceType {
+  mobile
+  tablet
+  desktop
+  unknown
+}
+
+enum PaperCategory {
+  past
+  model
+}
+
+// ─── Models ───────────────────────────────────────────────────────────────────
+
+model University {
+  id          Int            @id @default(autoincrement())
+  createdAt   DateTime       @default(now()) @map("created_at")
+  name        String         @map("name")
+  shortName   String         @map("short_name")
+  slug        String         @unique @map("slug")
+  logoUrl     String?        @map("logo_url")
+  description String?        @map("description")
+  type        UniversityType @default(university) @map("type")
+
+  subjects Subject[]
+
+  @@map("universities")
+}
+
+model Subject {
+  id            Int      @id @default(autoincrement())
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  universityId  Int      @map("university_id")
+  semester      Int      @map("semester")
+  name          String   @map("name")
+  slug          String   @unique @map("slug")
+  courseCode    String?  @map("course_code")
+  creditHours   Int?     @map("credit_hours")
+  internalMarks Int?     @map("internal_marks")
+  boardMarks    Int?     @map("board_marks")
+  domain        String?  @map("domain")
+  description   String?  @map("description")
+  outline       Json?    @map("outline")
+  coverImageUrl String?  @map("cover_image_url")
+  coverStyle    String?  @map("cover_style") @db.VarChar(40)
+  sortOrder     Int      @default(0) @map("sort_order")
+  program       String?  @default("bba-general") @map("program") @db.VarChar(50)
+  isPublished   Boolean  @default(false) @map("is_published")
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Restrict)
+  units      Unit[]
+  resources  Resource[]
+  papers     Paper[]
+
+  @@index([universityId, semester])
+  @@index([universityId, semester, sortOrder])
+  @@index([isPublished, semester, sortOrder])
+  @@index([isPublished, universityId, semester])
+  @@map("subjects")
+}
+
+model Unit {
+  id          Int            @id @default(autoincrement())
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+  subjectId   Int            @map("subject_id")
+  unitNumber  Int            @map("unit_number")
+  title       String         @map("title")
+  summary     String?        @map("summary")
+  content     String         @map("content")
+  isPublished Boolean        @default(false) @map("is_published")
+  publishAt   DateTime?      @map("publish_at")
+
+  subject   Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  revisions UnitRevision[]
+
+  @@unique([subjectId, unitNumber])
+  @@index([subjectId, isPublished, unitNumber])
+  @@map("units")
+}
+
+model Resource {
+  id         Int          @id @default(autoincrement())
+  createdAt  DateTime     @default(now()) @map("created_at")
+  subjectId  Int          @map("subject_id")
+  type       ResourceType @map("type")
+  title      String       @map("title")
+  url        String       @map("url")
+  year       Int?         @map("year")
+  sharedBy   String?      @map("shared_by")
+  isApproved Boolean      @default(false) @map("is_approved")
+
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, type])
+  @@index([isApproved, type])
+  @@index([subjectId, isApproved])
+  @@map("resources")
+}
+
+model Notice {
+  id          Int        @id @default(autoincrement())
+  createdAt   DateTime   @default(now()) @map("created_at")
+  title       String     @map("title")
+  body        String?    @map("body")
+  imageUrl    String?    @map("image_url")
+  videoUrl    String?    @map("video_url")
+  type        NoticeType @default(notice) @map("type")
+  tag         String?    @map("tag") @db.VarChar(20)
+  isPinned    Boolean    @default(false) @map("is_pinned")
+  isPublished Boolean    @default(false) @map("is_published")
+  publishedAt DateTime?  @map("published_at")
+
+  @@index([isPublished, isPinned, publishedAt])
+  @@map("notices")
+}
+
+model Message {
+  id        Int           @id @default(autoincrement())
+  createdAt DateTime      @default(now()) @map("created_at")
+  type      MessageType   @map("type")
+  name      String        @map("name")
+  email     String        @map("email")
+  message   String        @map("message")
+  status    MessageStatus @default(new) @map("status")
+
+  @@map("messages")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  createdAt    DateTime @default(now()) @map("created_at")
+  name         String   @map("name")
+  email        String   @unique @map("email")
+  passwordHash String   @map("password_hash")
+  role         UserRole @default(student) @map("role")
+  tokenVersion Int      @default(0) @map("token_version")
+
+  @@map("users")
+}
+
+model AnalyticsEvent {
+  id           Int                @id @default(autoincrement())
+  type         AnalyticsEventType @map("type")
+  path         String?            @map("path") @db.VarChar(200)
+  refId        Int?               @map("ref_id")
+  label        String?            @map("label") @db.VarChar(80)
+  referrerHost String?            @map("referrer_host") @db.VarChar(100)
+  device       DeviceType         @map("device")
+  visitorHash  String?            @map("visitor_hash") @db.VarChar(64)
+  resultCount  Int?               @map("result_count")
+  createdAt    DateTime           @default(now()) @map("created_at")
+
+  @@index([type, createdAt])
+  @@index([path])
+  @@map("analytics_events")
+}
+
+model SiteSetting {
+  key       String   @id @map("key")
+  value     Json     @map("value")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  action    String   @map("action") @db.VarChar(40)
+  entity    String   @map("entity") @db.VarChar(40)
+  entityId  String?  @map("entity_id") @db.VarChar(60)
+  summary   String   @map("summary") @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model UnitRevision {
+  id        Int      @id @default(autoincrement())
+  unitId    Int      @map("unit_id")
+  title     String   @map("title")
+  summary   String?  @map("summary")
+  content   String   @map("content")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@index([unitId, createdAt])
+  @@map("unit_revisions")
+}
+
+model Paper {
+  id          Int           @id @default(autoincrement())
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+  subjectId   Int           @map("subject_id")
+  category    PaperCategory @map("category")
+  label       String        @map("label") @db.VarChar(60)
+  year        Int?          @map("year")
+  thumbPath   String?       @map("thumb_path") @db.VarChar(200)
+  isPublished Boolean       @default(false) @map("is_published")
+
+  subject Subject     @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  pages   PaperPage[]
+
+  @@unique([subjectId, category, label])
+  @@index([subjectId, category, isPublished])
+  @@map("papers")
+}
+
+model PaperPage {
+  id         Int      @id @default(autoincrement())
+  paperId    Int      @map("paper_id")
+  pageNumber Int      @map("page_number")
+  path       String   @map("path") @db.VarChar(200)
+  width      Int      @map("width")
+  height     Int      @map("height")
+  bytes      Int      @map("bytes")
+
+  paper Paper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+
+  @@unique([paperId, pageNumber])
+  @@map("paper_pages")
+}

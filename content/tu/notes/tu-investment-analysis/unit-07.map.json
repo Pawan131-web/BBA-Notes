@@ -1,0 +1,48 @@
+{
+  "topics": [
+    {
+      "topic": "Domestic macro economy",
+      "heading": "Domestic Macro Economy"
+    },
+    {
+      "topic": "Government policy: fiscal policy",
+      "heading": "Government Policy: Fiscal Policy"
+    },
+    {
+      "topic": "monetary policy",
+      "heading": "Monetary Policy"
+    },
+    {
+      "topic": "business cycles",
+      "heading": "Business Cycles"
+    },
+    {
+      "topic": "Economic indicators",
+      "heading": "Economic Indicators"
+    },
+    {
+      "topic": "Industry analysis: defining an industry",
+      "heading": "Industry Analysis: Defining An Industry"
+    },
+    {
+      "topic": "sensitivity to business cycle",
+      "heading": "Sensitivity To Business Cycle"
+    },
+    {
+      "topic": "sector rotation",
+      "heading": "Sector Rotation"
+    },
+    {
+      "topic": "industry lifecycles",
+      "heading": "Industry Lifecycles"
+    },
+    {
+      "topic": "industry structure",
+      "heading": "Industry Structure"
+    },
+    {
+      "topic": "performance",
+      "heading": "Performance"
+    }
+  ]
+}

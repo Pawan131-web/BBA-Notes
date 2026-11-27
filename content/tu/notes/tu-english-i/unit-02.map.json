@@ -1,0 +1,40 @@
+{
+  "topics": [
+    {
+      "topic": "major social issues",
+      "heading": "Major Social Issues: Societal Challenges and Disparities"
+    },
+    {
+      "topic": "crime",
+      "heading": "Crime and Justice: Legal and Ethical Dimensions"
+    },
+    {
+      "topic": "buying",
+      "heading": "Buying: Consumer Decision Dynamics"
+    },
+    {
+      "topic": "selling",
+      "heading": "Selling: Commercial Promotion and Exchange"
+    },
+    {
+      "topic": "entertainment",
+      "heading": "Entertainment: Media Industries and Leisure"
+    },
+    {
+      "topic": "art",
+      "heading": "Art: Aesthetic Value and Cultural Discourse"
+    },
+    {
+      "topic": "global changes",
+      "heading": "Global Changes: Technological and Demographic Shifts"
+    },
+    {
+      "topic": "writing guides",
+      "heading": "Writing Guides: Professional Composition and Cohesion"
+    },
+    {
+      "topic": "grammar reference",
+      "heading": "Grammar Reference: Syntactic Accuracy and Punctuation"
+    }
+  ]
+}

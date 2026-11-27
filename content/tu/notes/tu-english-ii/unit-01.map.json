@@ -1,0 +1,25 @@
+{
+  "unitNumber": 1,
+  "topics": [
+    {
+      "topic": "critical reading",
+      "heading": "Critical Reading Strategies"
+    },
+    {
+      "topic": "vocabulary development",
+      "heading": "Vocabulary Development and Academic Collocations"
+    },
+    {
+      "topic": "essay writing on globalization",
+      "heading": "Essay Writing on Globalization and Cultural Integration"
+    },
+    {
+      "topic": "educational paradigms",
+      "heading": "Educational Paradigms and Pedagogical Shifts"
+    },
+    {
+      "topic": "medical advances",
+      "heading": "Medical Advances and Bioethical Debates"
+    }
+  ]
+}

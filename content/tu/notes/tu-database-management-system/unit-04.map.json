@@ -1,0 +1,33 @@
+{
+  "unitNumber": 4,
+  "topics": [
+    {
+      "topic": "data definition language",
+      "heading": "Data Definition Language (DDL)"
+    },
+    {
+      "topic": "data manipulation language",
+      "heading": "Data Manipulation Language (DML)"
+    },
+    {
+      "topic": "SQL queries",
+      "heading": "SQL Queries and Basic Retrieval"
+    },
+    {
+      "topic": "aggregate functions",
+      "heading": "Aggregate Functions and Grouping"
+    },
+    {
+      "topic": "joins",
+      "heading": "Table Joins and Multi-Table Queries"
+    },
+    {
+      "topic": "subqueries",
+      "heading": "Subqueries and Nested Queries"
+    },
+    {
+      "topic": "views",
+      "heading": "Database Views and Virtual Tables"
+    }
+  ]
+}

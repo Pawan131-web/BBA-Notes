@@ -1,0 +1,48 @@
+{
+  "topics": [
+    {
+      "topic": "Concept",
+      "heading": "Concept"
+    },
+    {
+      "topic": "techniques in general",
+      "heading": "Techniques In General"
+    },
+    {
+      "topic": "Accounting treatment: receipt",
+      "heading": "Accounting Treatment: Receipt"
+    },
+    {
+      "topic": "payment account",
+      "heading": "Payment Account"
+    },
+    {
+      "topic": "adjustments",
+      "heading": "Adjustments"
+    },
+    {
+      "topic": "income",
+      "heading": "Income"
+    },
+    {
+      "topic": "expenditure account",
+      "heading": "Expenditure Account"
+    },
+    {
+      "topic": "profit",
+      "heading": "Profit"
+    },
+    {
+      "topic": "loss account",
+      "heading": "Loss Account"
+    },
+    {
+      "topic": "balanced sheet",
+      "heading": "Balanced Sheet"
+    },
+    {
+      "topic": "household cash statement",
+      "heading": "Household Cash Statement"
+    }
+  ]
+}

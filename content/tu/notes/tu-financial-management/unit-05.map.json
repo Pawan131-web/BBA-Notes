@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "business",
+      "heading": "Business Risk and Operating Uncertainty"
+    },
+    {
+      "topic": "financial risk",
+      "heading": "Financial Risk and Debt Obligations"
+    },
+    {
+      "topic": "operating",
+      "heading": "Operating Leverage and Degree of Operating Leverage (DOL)"
+    },
+    {
+      "topic": "financial",
+      "heading": "Financial Leverage and Degree of Financial Leverage (DFL)"
+    },
+    {
+      "topic": "combined leverage",
+      "heading": "Combined Leverage and Total Enterprise Risk (DCL)"
+    },
+    {
+      "topic": "break-even analysis",
+      "heading": "Break-Even Analysis (BEP) and Cost-Volume-Profit"
+    },
+    {
+      "topic": "capital structure theories",
+      "heading": "Capital Structure Theories: Net Income, Net Operating Income, and Modigliani-Miller"
+    }
+  ]
+}

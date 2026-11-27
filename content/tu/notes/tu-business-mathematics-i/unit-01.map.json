@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "linear functions",
+      "heading": "Linear Functions and Slope-Intercept Form"
+    },
+    {
+      "topic": "market applications",
+      "heading": "Market Applications: Demand, Supply, and Equilibrium"
+    },
+    {
+      "topic": "elasticity of demand",
+      "heading": "Elasticity of Demand and Revenue Implications"
+    },
+    {
+      "topic": "budget constraints",
+      "heading": "Budget Constraints and Feasible Sets"
+    },
+    {
+      "topic": "least square method",
+      "heading": "Least Square Method for Linear Estimation"
+    },
+    {
+      "topic": "time series analysis",
+      "heading": "Time Series Analysis and Trend Forecasting"
+    }
+  ]
+}

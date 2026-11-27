@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "scatter plots",
+      "heading": "Scatter Plots and Visual Correlation"
+    },
+    {
+      "topic": "Karl Pearson's correlation coefficient",
+      "heading": "Karl Pearson's Correlation Coefficient"
+    },
+    {
+      "topic": "coefficient of determination",
+      "heading": "Coefficient of Determination"
+    },
+    {
+      "topic": "test of significance using probable error",
+      "heading": "Test of Significance Using Probable Error"
+    },
+    {
+      "topic": "Spearman's rank correlation",
+      "heading": "Spearman's Rank Correlation"
+    },
+    {
+      "topic": "Excel",
+      "heading": "Correlation Analysis in Excel"
+    }
+  ]
+}

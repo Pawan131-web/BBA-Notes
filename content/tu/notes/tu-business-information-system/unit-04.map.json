@@ -1,0 +1,16 @@
+{
+  "topics": [
+    {
+      "topic": "Introduction; Wireless Technologies; Wireless Computer Networks",
+      "heading": "Wireless Technologies and Wireless Computer Networks"
+    },
+    {
+      "topic": "Internet Access; Mobile Computing",
+      "heading": "Mobile Computing and Pervasive Internet Access"
+    },
+    {
+      "topic": "Mobile Commerce; The Internet of Things",
+      "heading": "Mobile Commerce Applications and the Internet of Things (IoT)"
+    }
+  ]
+}

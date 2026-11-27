@@ -1,0 +1,48 @@
+{
+  "topics": [
+    {
+      "topic": "Diversification",
+      "heading": "Diversification"
+    },
+    {
+      "topic": "portfolio risk",
+      "heading": "Portfolio Risk"
+    },
+    {
+      "topic": "Asset allocation with two risky assets",
+      "heading": "Asset Allocation With Two Risky Assets"
+    },
+    {
+      "topic": "Covariance",
+      "heading": "Covariance"
+    },
+    {
+      "topic": "correlation",
+      "heading": "Correlation"
+    },
+    {
+      "topic": "The risk-return trade-off with two-risky-assets",
+      "heading": "The Risk-return Trade-off With Two-risky-assets"
+    },
+    {
+      "topic": "The mean-variance criterion",
+      "heading": "The Mean-variance Criterion"
+    },
+    {
+      "topic": "The Capital Asset Pricing Model: the model",
+      "heading": "The Capital Asset Pricing Model: The Model"
+    },
+    {
+      "topic": "assumptions",
+      "heading": "Assumptions"
+    },
+    {
+      "topic": "implications",
+      "heading": "Implications"
+    },
+    {
+      "topic": "the security market line",
+      "heading": "The Security Market Line"
+    }
+  ]
+}

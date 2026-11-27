@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "exploratory",
+      "heading": "Exploratory Research Design"
+    },
+    {
+      "topic": "descriptive",
+      "heading": "Descriptive Research Design"
+    },
+    {
+      "topic": "causal research designs",
+      "heading": "Causal and Experimental Research Designs"
+    },
+    {
+      "topic": "qualitative versus quantitative approaches",
+      "heading": "Qualitative versus Quantitative Approaches"
+    },
+    {
+      "topic": "error minimization",
+      "heading": "Error Minimization and Total Survey Error"
+    }
+  ]
+}

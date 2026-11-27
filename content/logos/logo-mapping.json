@@ -1,0 +1,606 @@
+[
+  {
+    "slug": "tribhuvan-university",
+    "name": "Tribhuvan University",
+    "category": "university",
+    "locationsOnSite": [
+      "Home marquee (Row 1)",
+      "/universities & /colleges (3D carousel + scroll gallery)",
+      "/notes sidebar",
+      "/resources sidebar",
+      "Hero university dropdown",
+      "/about-bba strip",
+      "/results & /result desks + OfficialSourcesList",
+      "Footer links"
+    ],
+    "currentLogoPath": "/tu-logo.svg",
+    "proposedFile": "frontend/public/logos/tribhuvan-university.svg",
+    "approvedFile": "frontend/public/logos/tribhuvan-university.svg",
+    "dimensions": "290x342.6 (SVG vector)",
+    "aspectRatio": 0.846,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/tribhuvan-university.svg"
+    ],
+    "notes": "Official vector SVG. Clean rendering on all backgrounds."
+  },
+  {
+    "slug": "pokhara-university",
+    "name": "Pokhara University",
+    "category": "university",
+    "locationsOnSite": [
+      "Home marquee (Row 1)",
+      "/universities & /colleges (3D carousel + scroll gallery)",
+      "/notes sidebar",
+      "/resources sidebar",
+      "Hero university dropdown",
+      "/about-bba strip",
+      "/results & /result desks + OfficialSourcesList",
+      "Footer links"
+    ],
+    "currentLogoPath": "/pu-logo.jpg",
+    "proposedFile": "frontend/public/logos/pokhara-university.svg",
+    "approvedFile": "frontend/public/logos/pokhara-university.svg",
+    "dimensions": "331x301 (JPEG)",
+    "aspectRatio": 1.1,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/pokhara-university.svg"
+    ],
+    "notes": "Official vector SVG. Clean rendering on all backgrounds."
+  },
+  {
+    "slug": "kathmandu-university",
+    "name": "Kathmandu University",
+    "category": "university",
+    "locationsOnSite": [
+      "Home marquee (Row 1)",
+      "/universities & /colleges (3D carousel + scroll gallery)",
+      "/notes sidebar",
+      "/resources sidebar",
+      "Hero university dropdown",
+      "/about-bba strip",
+      "/results & /result desks + OfficialSourcesList",
+      "Footer links"
+    ],
+    "currentLogoPath": "/ku-logo.svg",
+    "proposedFile": "frontend/public/logos/kathmandu-university.svg",
+    "approvedFile": "frontend/public/logos/kathmandu-university.svg",
+    "dimensions": "316.2x316.2 (SVG viewBox 200.97x200.97)",
+    "aspectRatio": 1,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/kathmandu-university.svg"
+    ],
+    "notes": "Official vector SVG. Clean rendering on all backgrounds."
+  },
+  {
+    "slug": "purbanchal-university",
+    "name": "Purbanchal University",
+    "category": "university",
+    "locationsOnSite": [
+      "Home marquee (Row 1)",
+      "/universities & /colleges (3D carousel + scroll gallery)",
+      "/notes sidebar",
+      "/resources sidebar",
+      "Hero university dropdown",
+      "/about-bba strip",
+      "/results & /result desks + OfficialSourcesList",
+      "Footer links"
+    ],
+    "currentLogoPath": "/purbanchal-logo.png",
+    "proposedFile": "frontend/public/logos/purbanchal-university.png",
+    "approvedFile": "frontend/public/logos/purbanchal-university.png",
+    "dimensions": "317x318 (PNG)",
+    "aspectRatio": 0.997,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/purbanchal-university.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "kusom",
+    "name": "KUSOM",
+    "category": "constituent-campus",
+    "locationsOnSite": [
+      "Home marquee (Row 1)",
+      "/universities & /colleges (3D carousel + scroll gallery)",
+      "/about-bba strip (text only)"
+    ],
+    "currentLogoPath": "/ku-logo.svg",
+    "proposedFile": "frontend/public/logos/kusom.png",
+    "approvedFile": "frontend/public/logos/kusom.png",
+    "dimensions": "228x232 (PNG)",
+    "aspectRatio": 0.983,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/kusom.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "sdc",
+    "name": "Shanker Dev Campus",
+    "category": "constituent-campus",
+    "locationsOnSite": [
+      "Home marquee (Row 1)",
+      "/universities & /colleges (3D carousel + scroll gallery)"
+    ],
+    "currentLogoPath": "/tu-logo.svg",
+    "proposedFile": "frontend/public/logos/sdc.png",
+    "approvedFile": "frontend/public/logos/sdc.png",
+    "dimensions": "600x709 (PNG)",
+    "aspectRatio": 0.846,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/sdc.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "pyc",
+    "name": "Public Youth Campus",
+    "category": "constituent-campus",
+    "locationsOnSite": [
+      "Home marquee (Row 1)",
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": "/tu-logo.svg",
+    "proposedFile": "frontend/public/logos/pyc.png",
+    "approvedFile": "frontend/public/logos/pyc.png",
+    "dimensions": "168x188 (PNG)",
+    "aspectRatio": 0.894,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/pyc.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "apex",
+    "name": "Apex College",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)",
+      "/about-bba strip (text only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/apex.png",
+    "approvedFile": "frontend/public/logos/apex.png",
+    "dimensions": "600x123 (PNG)",
+    "aspectRatio": 4.878,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/apex.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "ace",
+    "name": "Ace Institute of Management",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)",
+      "/about-bba strip (text only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/ace.png",
+    "approvedFile": "frontend/public/logos/ace.png",
+    "dimensions": "112x112 (PNG)",
+    "aspectRatio": 1,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/ace.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "thames",
+    "name": "Thames International College",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)",
+      "/about-bba strip (text only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/thames.png",
+    "approvedFile": "frontend/public/logos/thames.png",
+    "dimensions": "600x617 (PNG)",
+    "aspectRatio": 0.972,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/thames.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "kcm",
+    "name": "Kathmandu College of Management",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/about-bba strip (text only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/kcm.svg",
+    "approvedFile": "frontend/public/logos/kcm.svg",
+    "dimensions": null,
+    "aspectRatio": null,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/kcm.svg"
+    ],
+    "notes": "Official vector SVG. Clean rendering on all backgrounds."
+  },
+  {
+    "slug": "kings",
+    "name": "King's College",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/kings.png",
+    "approvedFile": "frontend/public/logos/kings.png",
+    "dimensions": "600x326 (PNG)",
+    "aspectRatio": 1.84,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/kings.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "quest",
+    "name": "Quest International College",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/quest.webp",
+    "approvedFile": "frontend/public/logos/quest.webp",
+    "dimensions": "500x134 (WEBP)",
+    "aspectRatio": 3.731,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/quest.webp"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "dav",
+    "name": "DAV College of Management",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/dav.png",
+    "approvedFile": "frontend/public/logos/dav.png",
+    "dimensions": "135x119 (PNG)",
+    "aspectRatio": 1.134,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/dav.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "saim",
+    "name": "SAIM College",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/saim.png",
+    "approvedFile": "frontend/public/logos/saim.png",
+    "dimensions": "600x167 (PNG)",
+    "aspectRatio": 3.593,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/saim.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "uniglobe",
+    "name": "Uniglobe College",
+    "category": "college",
+    "locationsOnSite": [
+      "Home marquee (Row 2, badge only)",
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/uniglobe.jpg",
+    "approvedFile": "frontend/public/logos/uniglobe.jpg",
+    "dimensions": "600x300 (JPEG)",
+    "aspectRatio": 2,
+    "transparent": false,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/uniglobe.jpg"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "jmc",
+    "name": "Janapriya Multiple Campus",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/jmc.png",
+    "approvedFile": "frontend/public/logos/jmc.png",
+    "dimensions": "91x86 (PNG)",
+    "aspectRatio": 1.058,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/jmc.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "lacm",
+    "name": "Little Angels' College of Management",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/lacm.png",
+    "approvedFile": "frontend/public/logos/lacm.png",
+    "dimensions": "600x462 (PNG)",
+    "aspectRatio": 1.299,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/lacm.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "stxaviers",
+    "name": "St. Xavier's College",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/stxaviers.png",
+    "approvedFile": "frontend/public/logos/stxaviers.png",
+    "dimensions": "600x687 (PNG)",
+    "aspectRatio": 0.873,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/stxaviers.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "kist",
+    "name": "KIST College",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/kist.jpg",
+    "approvedFile": "frontend/public/logos/kist.jpg",
+    "dimensions": "200x200 (JPEG)",
+    "aspectRatio": 1,
+    "transparent": false,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/kist.jpg"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "ncc",
+    "name": "Nepal Commerce Campus",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/ncc.png",
+    "approvedFile": "frontend/public/logos/ncc.png",
+    "dimensions": "600x709 (PNG)",
+    "aspectRatio": 0.846,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/ncc.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "kmc",
+    "name": "Kathmandu Model College",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/kmc.jpg",
+    "approvedFile": "frontend/public/logos/kmc.jpg",
+    "dimensions": "600x87 (JPEG)",
+    "aspectRatio": 6.897,
+    "transparent": false,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/kmc.jpg"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "prime",
+    "name": "Prime College",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/prime.svg",
+    "approvedFile": "frontend/public/logos/prime.svg",
+    "dimensions": null,
+    "aspectRatio": null,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/prime.svg"
+    ],
+    "notes": "Official vector SVG. Clean rendering on all backgrounds."
+  },
+  {
+    "slug": "boston",
+    "name": "Boston International College",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/boston.png",
+    "approvedFile": "frontend/public/logos/boston.png",
+    "dimensions": "506x354 (PNG)",
+    "aspectRatio": 1.429,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/boston.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "nccs",
+    "name": "NCCS College",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/nccs.png",
+    "approvedFile": "frontend/public/logos/nccs.png",
+    "dimensions": "175x75 (PNG)",
+    "aspectRatio": 2.333,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/nccs.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "pnc",
+    "name": "Prithvi Narayan Campus",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/pnc.png",
+    "approvedFile": "frontend/public/logos/pnc.png",
+    "dimensions": "600x709 (PNG)",
+    "aspectRatio": 0.846,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/pnc.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "patan",
+    "name": "Patan Multiple Campus",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/patan.png",
+    "approvedFile": "frontend/public/logos/patan.png",
+    "dimensions": "600x709 (PNG)",
+    "aspectRatio": 0.846,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/patan.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  },
+  {
+    "slug": "padmakanya",
+    "name": "Padmakanya Multiple Campus",
+    "category": "college",
+    "locationsOnSite": [
+      "/universities & /colleges (scroll gallery photo only)"
+    ],
+    "currentLogoPath": null,
+    "proposedFile": "frontend/public/logos/padmakanya.png",
+    "approvedFile": "frontend/public/logos/padmakanya.png",
+    "dimensions": "600x709 (PNG)",
+    "aspectRatio": 0.846,
+    "transparent": true,
+    "confidence": "high",
+    "status": "APPROVED",
+    "candidateFiles": [
+      "frontend/public/logos/padmakanya.png"
+    ],
+    "notes": "Official logo sourced from verified institution domain, optimized to max 600px width with natural aspect ratio preserved."
+  }
+]

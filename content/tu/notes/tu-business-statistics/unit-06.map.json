@@ -1,0 +1,20 @@
+{
+  "topics": [
+    {
+      "topic": "discrete probability distributions (Binomial",
+      "heading": "Discrete Probability Distributions and the Binomial Distribution"
+    },
+    {
+      "topic": "Poisson)",
+      "heading": "The Poisson Distribution and Rare Events"
+    },
+    {
+      "topic": "continuous normal distribution",
+      "heading": "Continuous Normal Distribution and Standard Normal Z-Scores"
+    },
+    {
+      "topic": "statistical problems using Excel",
+      "heading": "Statistical Distribution Modeling in Microsoft Excel"
+    }
+  ]
+}

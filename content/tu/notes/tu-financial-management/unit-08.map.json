@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "multinational corporations",
+      "heading": "Multinational Corporations (MNCs) and International Financial Environment"
+    },
+    {
+      "topic": "foreign exchange markets",
+      "heading": "Foreign Exchange Markets: Spot, Forward, and Futures Markets"
+    },
+    {
+      "topic": "exchange rate quotations",
+      "heading": "Exchange Rate Quotations: Direct vs Indirect and Bid-Ask Spreads"
+    },
+    {
+      "topic": "cross rates",
+      "heading": "Cross Rates Calculation and Currency Arbitrage"
+    },
+    {
+      "topic": "currency risk management",
+      "heading": "Currency Risk Management: Transaction, Economic, and Translation Exposures"
+    }
+  ]
+}

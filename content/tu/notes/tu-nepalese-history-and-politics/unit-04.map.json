@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "executive",
+      "heading": "The Executive Branch: Presidency and Federal Council of Ministers"
+    },
+    {
+      "topic": "legislative",
+      "heading": "The Legislative Branch: Federal Bicameral Parliament"
+    },
+    {
+      "topic": "judicial branches",
+      "heading": "The Judicial Branch: Courts System and Judicial Review"
+    },
+    {
+      "topic": "federal restructuring (three tiers of government)",
+      "heading": "Federal Restructuring: Three Tiers of Government"
+    },
+    {
+      "topic": "civil administration",
+      "heading": "Civil Administration: Civil Service and Bureaucratic Reforms"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "unitNumber": 2,
+  "topics": [
+    {
+      "topic": "GDP",
+      "heading": "Gross Domestic Product (GDP)"
+    },
+    {
+      "topic": "GNP",
+      "heading": "Gross National Product (GNP)"
+    },
+    {
+      "topic": "NNP",
+      "heading": "Net National Product (NNP) and National Income Aggregates"
+    },
+    {
+      "topic": "national income measurement methods",
+      "heading": "National Income Measurement Methods"
+    },
+    {
+      "topic": "nominal versus real GDP",
+      "heading": "Nominal versus Real GDP"
+    },
+    {
+      "topic": "GDP deflator",
+      "heading": "GDP Deflator and Price Indices"
+    },
+    {
+      "topic": "measurement difficulties",
+      "heading": "Measurement Difficulties in National Income Accounting"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "present",
+      "heading": "Present Value Fundamentals"
+    },
+    {
+      "topic": "future value of single cash flows",
+      "heading": "Future Value of Single Cash Flows"
+    },
+    {
+      "topic": "annuities",
+      "heading": "Annuities: Ordinary Annuity and Annuity Due"
+    },
+    {
+      "topic": "perpetuities",
+      "heading": "Perpetuities and Growing Perpetuities"
+    },
+    {
+      "topic": "uneven cash flows",
+      "heading": "Uneven Cash Flows and Stream Valuation"
+    },
+    {
+      "topic": "compounding periods",
+      "heading": "Compounding Periods and Effective Annual Rates"
+    },
+    {
+      "topic": "amortization schedules",
+      "heading": "Amortization Schedules and Loan Repayment"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "sourceFiles": [
+    {
+      "fileName": "BBA.jpg",
+      "relativePath": "content/resources/Exam Notice/BBA.jpg",
+      "copiedPublicPath": "/notices/tu-bba-exam-routine-2026.jpg",
+      "format": "image/jpeg",
+      "program": "Bachelor of Business Administration (B.B.A.)",
+      "programNepali": "व्याचलर अफ विजनेश एडमिनिस्ट्रेशन (B.B.A.)"
+    },
+    {
+      "fileName": "907582943_1818334422837629_5984808353518732397_n.jpg",
+      "relativePath": "content/resources/Exam Notice/907582943_1818334422837629_5984808353518732397_n.jpg",
+      "copiedPublicPath": "/notices/tu-bbaf-exam-routine-2026.jpg",
+      "format": "image/jpeg",
+      "program": "Bachelor of Business Administration - Finance (BBA-F)",
+      "programNepali": "व्याचलर अफ विजनेश एडमिनिस्ट्रेशन - फाईनान्स (BBA-F)"
+    }
+  ],
+  "issuingBody": {
+    "nepali": "त्रिभुवन विश्वविद्यालय, व्यवस्थापन संकाय, डीनको कार्यालय, त्रि.वि., कीर्तिपुर",
+    "english": "Tribhuvan University, Faculty of Management, Office of the Dean, TU, Kirtipur",
+    "signatory": "Assistant Dean"
+  },
+  "issueDate": {
+    "bs": "2083/07/28",
+    "nepaliText": "तालिका प्रकाशित मिति : २०८३ । ०७ । २८",
+    "ad": null
+  },
+  "generalNotes": [
+    "पुनश्च : १) परीक्षा समय र परीक्षा केन्द्रको सम्बन्धमा पछि जानकारी गराइनेछ । (Information regarding examination time and examination centre will be informed later.)",
+    "२) तोकिएको परीक्षाको मितिमा कुनै आकस्मिक विदा पर्न गएमा यस कार्यालयको पूर्व सूचना वेगर स्थगन हुने छैन ।",
+    "३) परीक्षार्थीले परीक्षाहालमा मोबाईल, डिजिटल वाच जस्ता Electronic Devices साथमा लान पाईने छैन ।",
+    "४) परीक्षाको लागि चाहिने लगबुक, ग्राफ पेपर, चार्ट आदि सामग्रीहरु परीक्षार्थीहरु आफैले ल्याई केन्द्राध्यक्षको पूर्व स्वीकृति लिई प्रयोग गर्नुपर्नेछ ।",
+    "५) प्रवेश-पत्र बिना परीक्षार्थीलाई परीक्षामा सम्मिलित गराइने छैन ।"
+  ],
+  "schedules": [
+    {
+      "program": "BBA",
+      "programFull": "Bachelor of Business Administration (B.B.A.)",
+      "semester": 6,
+      "examTime": "needs check: Exam time not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "examCentre": "needs check: Exam centre not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "entries": [
+        {
+          "date": "2nd December 2026",
+          "dateBs": "Mangsir 16, 2083",
+          "weekday": "Wednesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "IT 204 / IT 204",
+          "subject": "E-Commerce (OC) / E-Commerce (NC)"
+        },
+        {
+          "date": "4th December 2026",
+          "dateBs": "Mangsir 18, 2083",
+          "weekday": "Friday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "MGT 237",
+          "subject": "Entrepreneurship & Business Resource Mapping (NC)"
+        },
+        {
+          "date": "7th December 2026",
+          "dateBs": "Mangsir 21, 2083",
+          "weekday": "Monday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "RCH 201 / RCH 201",
+          "subject": "Business Research Methods (OC) / Business Research Methods (NC)"
+        },
+        {
+          "date": "9th December 2026",
+          "dateBs": "Mangsir 23, 2083",
+          "weekday": "Wednesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "SOC 204",
+          "subject": "Nepalese History and Politics (NC)"
+        },
+        {
+          "date": "11th December 2026",
+          "dateBs": "Mangsir 25, 2083",
+          "weekday": "Friday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "MGT 203 / FIN 208",
+          "subject": "Organizational Behavior (OC) / Financial Markets & Services (NC)"
+        }
+      ]
+    },
+    {
+      "program": "BBA",
+      "programFull": "Bachelor of Business Administration (B.B.A.)",
+      "semester": 8,
+      "examTime": "needs check: Exam time not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "examCentre": "needs check: Exam centre not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "entries": [
+        {
+          "date": "1st December 2026",
+          "dateBs": "Mangsir 15, 2083",
+          "weekday": "Tuesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "MGT 208 / MGT 240",
+          "subject": "Business Strategy (OC) / Strategic Management (NC)"
+        },
+        {
+          "date": "3rd December 2026",
+          "dateBs": "Mangsir 17, 2083",
+          "weekday": "Thursday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "BNK 202 / BNK 202 / MKM 209 / ACS 205",
+          "subject": "Financial Derivatives (OC) / Financial Derivatives (NC) / Retail Marketing (NC) / Corporate Auditing (NC)"
+        },
+        {
+          "date": "6th December 2026",
+          "dateBs": "Mangsir 20, 2083",
+          "weekday": "Sunday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "BNK 221 / MKM 211 / ACS 208",
+          "subject": "Corporate Financing Decision (NC) / Internet Marketing (NC) / Accounting for Financial Analysis (NC)"
+        },
+        {
+          "date": "8th December 2026",
+          "dateBs": "Mangsir 22, 2083",
+          "weekday": "Tuesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "BNK 208 / MKM 210 / ACS 206",
+          "subject": "Microfinance Management (NC) / Marketing Research (NC) / Accounting for Business (NC)"
+        },
+        {
+          "date": "10th December 2026",
+          "dateBs": "Mangsir 24, 2083",
+          "weekday": "Thursday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "BNK 209 / MKM 208",
+          "subject": "Insurance and Risk Management (NC) / Public Relations and Media Management (NC)"
+        },
+        {
+          "date": "13th December 2026",
+          "dateBs": "Mangsir 27, 2083",
+          "weekday": "Sunday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "MKM 204",
+          "subject": "Services Marketing (NC)"
+        },
+        {
+          "date": "14th December 2026",
+          "dateBs": "Mangsir 28, 2083",
+          "weekday": "Monday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "MKM 212",
+          "subject": "Branding (NC)"
+        }
+      ]
+    },
+    {
+      "program": "BBA-F",
+      "programFull": "Bachelor of Business Administration - Finance (BBA-F)",
+      "semester": 6,
+      "examTime": "needs check: Exam time not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "examCentre": "needs check: Exam centre not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "entries": [
+        {
+          "date": "2nd December 2026",
+          "dateBs": "Mangsir 16, 2083",
+          "weekday": "Wednesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "FIN 207",
+          "subject": "Marketing of Financial Services"
+        },
+        {
+          "date": "4th December 2026",
+          "dateBs": "Mangsir 18, 2083",
+          "weekday": "Friday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "ACC 204",
+          "subject": "Taxation and Auditing"
+        },
+        {
+          "date": "7th December 2026",
+          "dateBs": "Mangsir 21, 2083",
+          "weekday": "Monday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "FIN 208",
+          "subject": "Municipal Finance"
+        },
+        {
+          "date": "9th December 2026",
+          "dateBs": "Mangsir 23, 2083",
+          "weekday": "Wednesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "FIN 209",
+          "subject": "Fundamentals of Financial Derivatives"
+        }
+      ]
+    },
+    {
+      "program": "BBA-F",
+      "programFull": "Bachelor of Business Administration - Finance (BBA-F)",
+      "semester": 8,
+      "examTime": "needs check: Exam time not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "examCentre": "needs check: Exam centre not specified on notice (Note 1 states exam time and centre will be informed later)",
+      "entries": [
+        {
+          "date": "1st December 2026",
+          "dateBs": "Mangsir 15, 2083",
+          "weekday": "Tuesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "MGT 227",
+          "subject": "Business Ethics and Corporate Governance"
+        },
+        {
+          "date": "3rd December 2026",
+          "dateBs": "Mangsir 17, 2083",
+          "weekday": "Thursday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "BNK 210",
+          "subject": "Concentration Area Course: Treasury Management"
+        },
+        {
+          "date": "6th December 2026",
+          "dateBs": "Mangsir 20, 2083",
+          "weekday": "Sunday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "INS 203",
+          "subject": "Elective Course: Principles and Practices of General Insurance"
+        },
+        {
+          "date": "8th December 2026",
+          "dateBs": "Mangsir 22, 2083",
+          "weekday": "Tuesday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "ELE 230 / ELE 234",
+          "subject": "Elective Course: Principles of Social Work / Project Management"
+        },
+        {
+          "date": "10th December 2026",
+          "dateBs": "Mangsir 24, 2083",
+          "weekday": "Thursday",
+          "time": "needs check: Not specified on notice (Note 1 states time will be informed later)",
+          "courseCode": "FIN 217",
+          "subject": "Concentration Area Course: Market Efficiency and Behavioral Finance",
+          "notes": "needs check: Notice explicitly prints typo 'Beavioral Finance'"
+        }
+      ]
+    }
+  ]
+}

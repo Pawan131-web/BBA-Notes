@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "unauthorized access",
+      "heading": "Unauthorized Access and Identity Theft"
+    },
+    {
+      "topic": "computer crime",
+      "heading": "Computer Crime and Cyber Threats"
+    },
+    {
+      "topic": "viruses",
+      "heading": "Computer Viruses and Infection Vectors"
+    },
+    {
+      "topic": "malware",
+      "heading": "Malware Categories: Worms, Trojans, and Ransomware"
+    },
+    {
+      "topic": "cyber law",
+      "heading": "Cyber Law and the Nepal Electronic Transactions Act"
+    },
+    {
+      "topic": "network security",
+      "heading": "Network Security Architecture and Access Controls"
+    },
+    {
+      "topic": "firewalls",
+      "heading": "Firewalls and Intrusion Prevention Systems"
+    },
+    {
+      "topic": "encryption methods",
+      "heading": "Cryptography and Encryption Methods"
+    }
+  ]
+}

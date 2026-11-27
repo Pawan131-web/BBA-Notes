@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "interpersonal",
+      "heading": "Interpersonal Communication Skills"
+    },
+    {
+      "topic": "organizational communication skills",
+      "heading": "Organizational Communication Skills"
+    },
+    {
+      "topic": "leadership communication",
+      "heading": "Leadership Communication"
+    },
+    {
+      "topic": "professionalism",
+      "heading": "Professionalism in Business Communication"
+    },
+    {
+      "topic": "writing",
+      "heading": "Writing Skills in Business"
+    },
+    {
+      "topic": "listening",
+      "heading": "Listening Skills in Business"
+    },
+    {
+      "topic": "ethics",
+      "heading": "Ethics in Business Communication"
+    }
+  ]
+}

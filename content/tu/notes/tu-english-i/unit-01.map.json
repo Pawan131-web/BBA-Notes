@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "personal traits",
+      "heading": "Personal Traits: What Are You Like?"
+    },
+    {
+      "topic": "customs",
+      "heading": "Customs in Cultural Context"
+    },
+    {
+      "topic": "traditions",
+      "heading": "Traditions and Social Transmission"
+    },
+    {
+      "topic": "looking ahead",
+      "heading": "Looking Ahead: Future Perspectives and Planning"
+    },
+    {
+      "topic": "wild nature",
+      "heading": "Wild Nature: Environmental Realities and Human Encounters"
+    },
+    {
+      "topic": "health matters",
+      "heading": "Health Matters: Wellness, Medicine, and Mind"
+    },
+    {
+      "topic": "surprising facts",
+      "heading": "Surprising Facts: Evaluating Unusual Claims"
+    },
+    {
+      "topic": "historical traces",
+      "heading": "Historical Traces: Heritage, Memory, and Material Culture"
+    }
+  ]
+}

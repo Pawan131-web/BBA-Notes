@@ -1,0 +1,40 @@
+{
+  "topics": [
+    {
+      "topic": "uses",
+      "heading": "Uses of Statistics in Business"
+    },
+    {
+      "topic": "scope of statistics in business",
+      "heading": "Scope of Statistics in Business"
+    },
+    {
+      "topic": "frequency distributions",
+      "heading": "Frequency Distributions"
+    },
+    {
+      "topic": "stem-and-leaf plots",
+      "heading": "Stem-and-Leaf Plots"
+    },
+    {
+      "topic": "bar",
+      "heading": "Bar Diagrams"
+    },
+    {
+      "topic": "pie diagrams",
+      "heading": "Pie Diagrams"
+    },
+    {
+      "topic": "histograms",
+      "heading": "Histograms"
+    },
+    {
+      "topic": "ogive curves",
+      "heading": "Ogive Curves"
+    },
+    {
+      "topic": "Excel problems",
+      "heading": "Excel Problems and Computational Applications"
+    }
+  ]
+}

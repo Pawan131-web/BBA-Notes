@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "ratio analysis (liquidity",
+      "heading": "Ratio Analysis: Liquidity Ratios"
+    },
+    {
+      "topic": "leverage",
+      "heading": "Leverage and Financial Solvency Ratios"
+    },
+    {
+      "topic": "activity",
+      "heading": "Activity, Efficiency, and Turnover Ratios"
+    },
+    {
+      "topic": "profitability)",
+      "heading": "Profitability Ratios and Shareholder Returns"
+    },
+    {
+      "topic": "DuPont system of analysis",
+      "heading": "DuPont System of Analysis and Decomposition of ROE"
+    },
+    {
+      "topic": "financial reporting limitations",
+      "heading": "Limitations of Financial Statement Analysis"
+    }
+  ]
+}

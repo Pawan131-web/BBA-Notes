@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "introduction to Psychology \u2013 concepts",
+      "heading": "Introduction to Psychology and Core Concepts"
+    },
+    {
+      "topic": "The roots of Psychology",
+      "heading": "The Historical Roots of Psychology"
+    },
+    {
+      "topic": "goals of psychology",
+      "heading": "Goals of Modern Psychology"
+    },
+    {
+      "topic": "major perspectives in psychology (behavioral",
+      "heading": "Major Behavioral Perspective in Psychology"
+    },
+    {
+      "topic": "cognitive",
+      "heading": "Cognitive Perspective in Psychology"
+    },
+    {
+      "topic": "biological",
+      "heading": "Biological Perspective in Psychology"
+    },
+    {
+      "topic": "evolutionary",
+      "heading": "Evolutionary Perspective in Psychology"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "topics": [
+    {
+      "topic": "New product",
+      "heading": "New Product"
+    },
+    {
+      "topic": "service development process",
+      "heading": "Service Development Process"
+    },
+    {
+      "topic": "Designing value propositions",
+      "heading": "Designing Value Propositions"
+    },
+    {
+      "topic": "unique selling propositions",
+      "heading": "Unique Selling Propositions"
+    },
+    {
+      "topic": "Branding for startups",
+      "heading": "Branding For Startups"
+    },
+    {
+      "topic": "SMEs",
+      "heading": "Smes"
+    },
+    {
+      "topic": "Managing innovation",
+      "heading": "Managing Innovation"
+    },
+    {
+      "topic": "product life cycles",
+      "heading": "Product Life Cycles"
+    },
+    {
+      "topic": "Co-creation",
+      "heading": "Co-creation"
+    },
+    {
+      "topic": "customer participation in product development",
+      "heading": "Customer Participation In Product Development"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "working capital policies",
+      "heading": "Working Capital Policies and Financing Strategies"
+    },
+    {
+      "topic": "cash",
+      "heading": "Cash Management Objectives and the Baumol Model"
+    },
+    {
+      "topic": "marketable securities management",
+      "heading": "Marketable Securities Management and Yield Selection"
+    },
+    {
+      "topic": "inventory control models",
+      "heading": "Inventory Control Models: Economic Order Quantity (EOQ)"
+    },
+    {
+      "topic": "credit management policies",
+      "heading": "Credit Management Policies and Accounts Receivable"
+    }
+  ]
+}

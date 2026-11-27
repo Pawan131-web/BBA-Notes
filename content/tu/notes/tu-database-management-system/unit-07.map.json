@@ -1,0 +1,25 @@
+{
+  "unitNumber": 7,
+  "topics": [
+    {
+      "topic": "recovery concepts",
+      "heading": "Core Database Recovery Concepts"
+    },
+    {
+      "topic": "deferred update",
+      "heading": "Deferred Update Recovery Technique"
+    },
+    {
+      "topic": "immediate update",
+      "heading": "Immediate Update Recovery Technique"
+    },
+    {
+      "topic": "shadow paging",
+      "heading": "Shadow Paging Architecture"
+    },
+    {
+      "topic": "database backup strategies",
+      "heading": "Database Backup Strategies and Disaster Recovery"
+    }
+  ]
+}

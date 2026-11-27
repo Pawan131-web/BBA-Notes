@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "measurement scales (nominal",
+      "heading": "Measurement Scales: Nominal Scale Foundations"
+    },
+    {
+      "topic": "ordinal",
+      "heading": "Ordinal Measurement Scales"
+    },
+    {
+      "topic": "interval",
+      "heading": "Interval Measurement Scales and Likert Scaling"
+    },
+    {
+      "topic": "ratio)",
+      "heading": "Ratio Measurement Scales and Mathematical Properties"
+    },
+    {
+      "topic": "reliability",
+      "heading": "Scale Reliability and Internal Consistency"
+    },
+    {
+      "topic": "validity",
+      "heading": "Construct Validity and Measurement Rigor"
+    },
+    {
+      "topic": "sampling designs",
+      "heading": "Probability and Non-Probability Sampling Designs"
+    },
+    {
+      "topic": "sample size decisions",
+      "heading": "Statistical Sample Size Determination"
+    }
+  ]
+}

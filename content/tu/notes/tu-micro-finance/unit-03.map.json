@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "client screening",
+      "heading": "Client Screening"
+    },
+    {
+      "topic": "poverty assessment tools",
+      "heading": "Poverty Assessment Tools"
+    },
+    {
+      "topic": "loan underwriting",
+      "heading": "Loan Underwriting"
+    },
+    {
+      "topic": "disbursement cycles",
+      "heading": "Disbursement Cycles"
+    },
+    {
+      "topic": "loan monitoring mechanisms",
+      "heading": "Loan Monitoring Mechanisms"
+    }
+  ]
+}

@@ -1,0 +1,3866 @@
+[
+  {
+    "subjectSlug": "tu-business-mathematics-i",
+    "semester": 1,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-i",
+    "semester": 1,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-i",
+    "semester": 1,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-i",
+    "semester": 1,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-i",
+    "semester": 1,
+    "unitNumber": 5,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-i",
+    "semester": 1,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-i",
+    "semester": 1,
+    "unitNumber": 1,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-i",
+    "semester": 1,
+    "unitNumber": 2,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-i",
+    "semester": 1,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-i",
+    "semester": 1,
+    "unitNumber": 4,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-foundation-of-business-management",
+    "semester": 1,
+    "unitNumber": 9,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 6,
+    "topicCount": 10,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 7,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 9,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-it-and-applications",
+    "semester": 1,
+    "unitNumber": 10,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-economics-for-business",
+    "semester": 1,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-economics-for-business",
+    "semester": 1,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-economics-for-business",
+    "semester": 1,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-economics-for-business",
+    "semester": 1,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-economics-for-business",
+    "semester": 1,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-economics-for-business",
+    "semester": 1,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-ii",
+    "semester": 2,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-ii",
+    "semester": 2,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-ii",
+    "semester": 2,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-ii",
+    "semester": 2,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-ii",
+    "semester": 2,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-mathematics-ii",
+    "semester": 2,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 4,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-database-management-system",
+    "semester": 2,
+    "unitNumber": 8,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 6,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-english-ii",
+    "semester": 2,
+    "unitNumber": 8,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-accounting",
+    "semester": 2,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-macro-economics-for-business",
+    "semester": 2,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-macro-economics-for-business",
+    "semester": 2,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-macro-economics-for-business",
+    "semester": 2,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-macro-economics-for-business",
+    "semester": 2,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-macro-economics-for-business",
+    "semester": 2,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-seminar-on-contemporary-issues-of-macro-economics",
+    "semester": 2,
+    "unitNumber": 1,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-seminar-on-contemporary-issues-of-macro-economics",
+    "semester": 2,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-communication",
+    "semester": 3,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-communication",
+    "semester": 3,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-communication",
+    "semester": 3,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-communication",
+    "semester": 3,
+    "unitNumber": 4,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-communication",
+    "semester": 3,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-communication",
+    "semester": 3,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-communication",
+    "semester": 3,
+    "unitNumber": 7,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 1,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 2,
+    "topicCount": 10,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 5,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 7,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 8,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-statistics",
+    "semester": 3,
+    "unitNumber": 9,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 4,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 6,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 8,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cost-and-management-accounting",
+    "semester": 3,
+    "unitNumber": 9,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 3,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 5,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 6,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 8,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-finance",
+    "semester": 3,
+    "unitNumber": 9,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 1,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 7,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-seminar-in-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-seminar-in-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-seminar-in-leadership-and-organizational-behavior",
+    "semester": 3,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 5,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-management",
+    "semester": 4,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 3,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-marketing",
+    "semester": 4,
+    "unitNumber": 9,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 2,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 4,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-human-resource-management-and-technology",
+    "semester": 4,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-legal-environment-for-business-in-nepal",
+    "semester": 4,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-legal-environment-for-business-in-nepal",
+    "semester": 4,
+    "unitNumber": 2,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-legal-environment-for-business-in-nepal",
+    "semester": 4,
+    "unitNumber": 3,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-legal-environment-for-business-in-nepal",
+    "semester": 4,
+    "unitNumber": 4,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-legal-environment-for-business-in-nepal",
+    "semester": 4,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-legal-environment-for-business-in-nepal",
+    "semester": 4,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 2,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 4,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 7,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sociology-for-business-management",
+    "semester": 4,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-environment",
+    "semester": 5,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-environment",
+    "semester": 5,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-environment",
+    "semester": 5,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-environment",
+    "semester": 5,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-environment",
+    "semester": 5,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-environment",
+    "semester": 5,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 4,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 6,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 7,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-information-system",
+    "semester": 5,
+    "unitNumber": 8,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 2,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 7,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 8,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-operations-management",
+    "semester": 5,
+    "unitNumber": 9,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 2,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 8,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 9,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-psychology",
+    "semester": 5,
+    "unitNumber": 10,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 2,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 7,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 8,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-and-auditing",
+    "semester": 5,
+    "unitNumber": 9,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-research-methods",
+    "semester": 6,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-research-methods",
+    "semester": 6,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-research-methods",
+    "semester": 6,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-research-methods",
+    "semester": 6,
+    "unitNumber": 4,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-research-methods",
+    "semester": 6,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-research-methods",
+    "semester": 6,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 1,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 2,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 4,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-e-commerce",
+    "semester": 6,
+    "unitNumber": 8,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-entrepreneurship-and-business-resource-mapping",
+    "semester": 6,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-entrepreneurship-and-business-resource-mapping",
+    "semester": 6,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-entrepreneurship-and-business-resource-mapping",
+    "semester": 6,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-entrepreneurship-and-business-resource-mapping",
+    "semester": 6,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-entrepreneurship-and-business-resource-mapping",
+    "semester": 6,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-entrepreneurship-and-business-resource-mapping",
+    "semester": 6,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-entrepreneurship-and-business-resource-mapping",
+    "semester": 6,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 7,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-markets-and-services",
+    "semester": 6,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-nepalese-history-and-politics",
+    "semester": 6,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-nepalese-history-and-politics",
+    "semester": 6,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-nepalese-history-and-politics",
+    "semester": 6,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-nepalese-history-and-politics",
+    "semester": 6,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-nepalese-history-and-politics",
+    "semester": 6,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 9,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-insurance",
+    "semester": 7,
+    "unitNumber": 10,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 9,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-budgeting",
+    "semester": 7,
+    "unitNumber": 10,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-ethics-and-corporate-governance",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-plan-for-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-plan-for-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-plan-for-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-plan-for-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-business-plan-for-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 9,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 10,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-commercial-banks-management",
+    "semester": 7,
+    "unitNumber": 11,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-consumer-behavior",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-accounting",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-accounting",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-accounting",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-accounting",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-accounting",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-accounting",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-distribution-management",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-advertising",
+    "semester": 7,
+    "unitNumber": 9,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-cooperative-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-cooperative-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-cooperative-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-cooperative-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-cooperative-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-cooperative-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-cooperative-management",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-fundamentals-of-selling",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-investment-analysis",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-management-of-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-management-of-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-management-of-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-management-of-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-management-of-micro-enterprise",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-finance",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-finance",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-finance",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-finance",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-finance",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-insurance",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-insurance",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-insurance",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-insurance",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-micro-insurance",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-productivity-management",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-management",
+    "semester": 7,
+    "unitNumber": 9,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-sales-management",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-service-operations-and-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-service-operations-and-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-service-operations-and-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-service-operations-and-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-service-operations-and-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-supply-chain-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-supply-chain-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-supply-chain-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-supply-chain-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-supply-chain-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-supply-chain-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 8,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-taxation-in-nepal",
+    "semester": 7,
+    "unitNumber": 9,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-working-capital-management",
+    "semester": 7,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-working-capital-management",
+    "semester": 7,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-working-capital-management",
+    "semester": 7,
+    "unitNumber": 3,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-working-capital-management",
+    "semester": 7,
+    "unitNumber": 4,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-working-capital-management",
+    "semester": 7,
+    "unitNumber": 5,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-working-capital-management",
+    "semester": 7,
+    "unitNumber": 6,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-working-capital-management",
+    "semester": 7,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 11,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 9,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 10,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 11,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-banking",
+    "semester": 8,
+    "unitNumber": 12,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 9,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 9,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-business",
+    "semester": 8,
+    "unitNumber": 10,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-financial-analysis",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-financial-analysis",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-financial-analysis",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-financial-analysis",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-financial-analysis",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-accounting-for-financial-analysis",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-branding",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-branding",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-branding",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-branding",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-branding",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-branding",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-branding",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cooperative-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cooperative-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cooperative-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cooperative-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-cooperative-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 9,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-auditing",
+    "semester": 8,
+    "unitNumber": 10,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-financing-decision",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-financing-decision",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-financing-decision",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-financing-decision",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-financing-decision",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-financing-decision",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-corporate-financing-decision",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-creativity-and-innovation-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-creativity-and-innovation-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-creativity-and-innovation-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-creativity-and-innovation-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-creativity-and-innovation-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-employability-skills-management",
+    "semester": 8,
+    "unitNumber": 9,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-financial-derivatives",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-industrial-relations",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-industrial-relations",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-industrial-relations",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-industrial-relations",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-industrial-relations",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-insurance-and-risk-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-insurance-and-risk-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-insurance-and-risk-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-insurance-and-risk-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-insurance-and-risk-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-insurance-and-risk-management",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-insurance-and-risk-management",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-internet-marketing",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-internet-marketing",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-internet-marketing",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-internet-marketing",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-internet-marketing",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-marketing-research",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-marketing-research",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-marketing-research",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-marketing-research",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-marketing-research",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-marketing-research",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-microfinance-management",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-project-planning-and-entrepreneurial-marketing",
+    "semester": 8,
+    "unitNumber": 9,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-public-relations-and-media-management",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 7,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 8,
+    "topicCount": 8,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-retail-marketing",
+    "semester": 8,
+    "unitNumber": 9,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-services-marketing",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-services-marketing",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-services-marketing",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 3,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-services-marketing",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-services-marketing",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-services-marketing",
+    "semester": 8,
+    "unitNumber": 6,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-social-entrepreneurship",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-social-entrepreneurship",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-social-entrepreneurship",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-social-entrepreneurship",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-social-entrepreneurship",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-strategic-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 2,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-strategic-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-strategic-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 4,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-strategic-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-strategic-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 1,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-total-quality-management",
+    "semester": 8,
+    "unitNumber": 1,
+    "topicCount": 6,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-total-quality-management",
+    "semester": 8,
+    "unitNumber": 2,
+    "topicCount": 5,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-total-quality-management",
+    "semester": 8,
+    "unitNumber": 3,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-total-quality-management",
+    "semester": 8,
+    "unitNumber": 4,
+    "topicCount": 7,
+    "status": "published"
+  },
+  {
+    "subjectSlug": "tu-total-quality-management",
+    "semester": 8,
+    "unitNumber": 5,
+    "topicCount": 5,
+    "status": "published"
+  }
+]

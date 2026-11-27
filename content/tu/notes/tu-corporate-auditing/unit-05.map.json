@@ -1,0 +1,44 @@
+{
+  "topics": [
+    {
+      "topic": "Capital expenditure",
+      "heading": "Capital Expenditure"
+    },
+    {
+      "topic": "revenue expenditure",
+      "heading": "Revenue Expenditure"
+    },
+    {
+      "topic": "deferred expenditure",
+      "heading": "Deferred Expenditure"
+    },
+    {
+      "topic": "Outstanding expenses",
+      "heading": "Outstanding Expenses"
+    },
+    {
+      "topic": "income",
+      "heading": "Income"
+    },
+    {
+      "topic": "repairs",
+      "heading": "Repairs"
+    },
+    {
+      "topic": "renewals",
+      "heading": "Renewals"
+    },
+    {
+      "topic": "Prepaid expenses",
+      "heading": "Prepaid Expenses"
+    },
+    {
+      "topic": "contingent liabilities",
+      "heading": "Contingent Liabilities"
+    },
+    {
+      "topic": "assets",
+      "heading": "Assets"
+    }
+  ]
+}

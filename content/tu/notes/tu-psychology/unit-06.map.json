@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "memory \u2013 concept",
+      "heading": "Concept and Nature of Memory"
+    },
+    {
+      "topic": "memory process (encoding",
+      "heading": "Memory Process: Encoding Stage"
+    },
+    {
+      "topic": "storage",
+      "heading": "Memory Storage Systems and Retention"
+    },
+    {
+      "topic": "retrieval) The foundations of Memory: short term memory",
+      "heading": "Retrieval and Foundations of Short-Term Memory"
+    },
+    {
+      "topic": "working memory",
+      "heading": "Working Memory Architecture"
+    },
+    {
+      "topic": "long-term memory modules: declarative",
+      "heading": "Long-Term Memory Modules and Declarative Systems"
+    }
+  ]
+}

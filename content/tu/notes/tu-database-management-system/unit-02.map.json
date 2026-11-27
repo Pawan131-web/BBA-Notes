@@ -1,0 +1,33 @@
+{
+  "unitNumber": 2,
+  "topics": [
+    {
+      "topic": "high-level conceptual data models",
+      "heading": "High-Level Conceptual Data Models"
+    },
+    {
+      "topic": "ER diagrams",
+      "heading": "Entity-Relationship (ER) Diagrams"
+    },
+    {
+      "topic": "entity types",
+      "heading": "Entity Types and Entity Sets"
+    },
+    {
+      "topic": "attributes",
+      "heading": "Attributes and Attribute Classification"
+    },
+    {
+      "topic": "relationships",
+      "heading": "Relationships and Degree of Relationship"
+    },
+    {
+      "topic": "weak entities",
+      "heading": "Weak Entities and Identifying Relationships"
+    },
+    {
+      "topic": "structural constraints",
+      "heading": "Structural Constraints and Cardinality Ratios"
+    }
+  ]
+}

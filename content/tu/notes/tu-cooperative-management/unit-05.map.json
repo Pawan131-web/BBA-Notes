@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "daybook",
+      "heading": "Daybook"
+    },
+    {
+      "topic": "ledger accounting",
+      "heading": "Ledger Accounting"
+    },
+    {
+      "topic": "financial statement preparation",
+      "heading": "Financial Statement Preparation"
+    },
+    {
+      "topic": "statutory auditing rules",
+      "heading": "Statutory Auditing Rules"
+    },
+    {
+      "topic": "transparency compliance",
+      "heading": "Transparency Compliance"
+    }
+  ]
+}

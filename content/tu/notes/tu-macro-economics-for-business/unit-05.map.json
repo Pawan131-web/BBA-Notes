@@ -1,0 +1,29 @@
+{
+  "unitNumber": 5,
+  "topics": [
+    {
+      "topic": "demand-pull",
+      "heading": "Demand-Pull Inflation"
+    },
+    {
+      "topic": "cost-push inflation",
+      "heading": "Cost-Push Inflation and Structural Causes"
+    },
+    {
+      "topic": "unemployment types",
+      "heading": "Unemployment Types and Natural Rate of Unemployment"
+    },
+    {
+      "topic": "Phillips curve",
+      "heading": "The Phillips Curve - Inflation and Unemployment Trade-off"
+    },
+    {
+      "topic": "business cycles phases",
+      "heading": "Business Cycles and Economic Fluctuations"
+    },
+    {
+      "topic": "external sector equilibrium",
+      "heading": "External Sector Equilibrium and Balance of Payments"
+    }
+  ]
+}

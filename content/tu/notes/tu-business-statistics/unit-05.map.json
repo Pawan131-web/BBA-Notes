@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "sample space",
+      "heading": "Sample Space and Random Experiments"
+    },
+    {
+      "topic": "events",
+      "heading": "Events and Event Typologies"
+    },
+    {
+      "topic": "probability concepts",
+      "heading": "Classical, Empirical, and Subjective Probability Concepts"
+    },
+    {
+      "topic": "addition",
+      "heading": "Addition Laws of Probability"
+    },
+    {
+      "topic": "multiplication laws of probability",
+      "heading": "Multiplication Laws of Probability"
+    },
+    {
+      "topic": "conditional probability",
+      "heading": "Conditional Probability and Bayes' Theorem"
+    },
+    {
+      "topic": "problems using Excel",
+      "heading": "Probability Modeling in Microsoft Excel"
+    }
+  ]
+}

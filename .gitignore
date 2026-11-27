@@ -1,0 +1,41 @@
+# Environment variables (NEVER commit secrets)
+.env
+.env.*
+*.env
+!.env.example
+!.env.test.example
+
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Next.js and build artifacts
+.next/
+frontend/.next/
+out/
+frontend/out/
+build/
+dist/
+
+# Test reports
+playwright-report/
+test-results/
+frontend/playwright-report/
+frontend/test-results/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Temp scratch and backups
+scratch/
+uploads/
+content/backups/
+
+.git-bak/

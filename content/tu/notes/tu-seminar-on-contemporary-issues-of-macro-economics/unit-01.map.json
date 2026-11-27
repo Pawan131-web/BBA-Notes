@@ -1,0 +1,41 @@
+{
+  "unitNumber": 1,
+  "topics": [
+    {
+      "topic": "Concept of seminar",
+      "heading": "Concept of Seminar and Academic Forums"
+    },
+    {
+      "topic": "webinar",
+      "heading": "Webinars and Virtual Scholarly Platforms"
+    },
+    {
+      "topic": "workshop",
+      "heading": "Workshops and Interactive Skill Sessions"
+    },
+    {
+      "topic": "symposium",
+      "heading": "Symposia and Panel Discussions"
+    },
+    {
+      "topic": "conference",
+      "heading": "Conferences and Conventions"
+    },
+    {
+      "topic": "training; Seminar paper",
+      "heading": "Training Programs and Seminar Paper Formulation"
+    },
+    {
+      "topic": "its structure; Procedure for article searching",
+      "heading": "Seminar Paper Structure and Article Searching Procedures"
+    },
+    {
+      "topic": "article reading",
+      "heading": "Academic Article Reading and Critical Evaluation"
+    },
+    {
+      "topic": "dr",
+      "heading": "Drafting and Refining Macroeconomic Research Papers"
+    }
+  ]
+}

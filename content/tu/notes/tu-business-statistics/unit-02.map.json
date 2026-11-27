@@ -1,0 +1,44 @@
+{
+  "topics": [
+    {
+      "topic": "central tendency (mean",
+      "heading": "Central Tendency and Arithmetic Mean"
+    },
+    {
+      "topic": "median",
+      "heading": "Median and Positional Averages"
+    },
+    {
+      "topic": "mode)",
+      "heading": "Mode and Most Frequent Values"
+    },
+    {
+      "topic": "partition values",
+      "heading": "Partition Values (Quartiles, Deciles, and Percentiles)"
+    },
+    {
+      "topic": "variation measures",
+      "heading": "Measures of Dispersion and Variation"
+    },
+    {
+      "topic": "skewness",
+      "heading": "Skewness and Asymmetry Analysis"
+    },
+    {
+      "topic": "kurtosis",
+      "heading": "Kurtosis and Peakedness of Distributions"
+    },
+    {
+      "topic": "five-number summary",
+      "heading": "Five-Number Summary"
+    },
+    {
+      "topic": "box-and-whisker plot",
+      "heading": "Box-and-Whisker Plots"
+    },
+    {
+      "topic": "Excel",
+      "heading": "Statistical Analysis in Excel"
+    }
+  ]
+}

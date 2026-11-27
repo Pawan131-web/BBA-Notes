@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "causes of variation",
+      "heading": "Causes Of Variation"
+    },
+    {
+      "topic": "control charts for variables (X-bar",
+      "heading": "Control Charts For Variables (x-bar"
+    },
+    {
+      "topic": "R)",
+      "heading": "R)"
+    },
+    {
+      "topic": "attributes (p",
+      "heading": "Attributes (p"
+    },
+    {
+      "topic": "c)",
+      "heading": "C)"
+    },
+    {
+      "topic": "process capability (Cp",
+      "heading": "Process Capability (cp"
+    },
+    {
+      "topic": "Cpk) analysis",
+      "heading": "Cpk) Analysis"
+    }
+  ]
+}

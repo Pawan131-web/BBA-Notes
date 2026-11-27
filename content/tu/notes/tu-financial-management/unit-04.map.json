@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "cash flow estimation",
+      "heading": "Cash Flow Estimation and Incremental Cash Flows"
+    },
+    {
+      "topic": "payback period",
+      "heading": "Payback Period (PBP) and Discounted Payback Period (DPBP)"
+    },
+    {
+      "topic": "net present value (NPV)",
+      "heading": "Net Present Value (NPV) Decision Rule and Project Evaluation"
+    },
+    {
+      "topic": "internal rate of return (IRR)",
+      "heading": "Internal Rate of Return (IRR) and Modified IRR (MIRR)"
+    },
+    {
+      "topic": "profitability index evaluation",
+      "heading": "Profitability Index (PI) Evaluation and Capital Rationing"
+    }
+  ]
+}

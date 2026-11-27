@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "inventory holding objectives",
+      "heading": "Inventory Holding Objectives and Motives"
+    },
+    {
+      "topic": "economic order quantity (EOQ)",
+      "heading": "Economic Order Quantity (EOQ) Models"
+    },
+    {
+      "topic": "stock levels",
+      "heading": "Stock Level Setting: Reorder, Minimum, Maximum, and Danger Levels"
+    },
+    {
+      "topic": "perpetual inventory system",
+      "heading": "Perpetual Inventory System and Bin Cards"
+    },
+    {
+      "topic": "ABC analysis",
+      "heading": "Selective Inventory Control: ABC Analysis and VED Analysis"
+    },
+    {
+      "topic": "just-in-time inventory",
+      "heading": "Just-in-Time (JIT) Inventory System"
+    }
+  ]
+}

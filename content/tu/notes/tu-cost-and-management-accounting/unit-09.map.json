@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "relevant",
+      "heading": "Relevant Information and Relevant Cost Concepts"
+    },
+    {
+      "topic": "irrelevant costs",
+      "heading": "Irrelevant Costs: Sunk Costs and Committed Costs"
+    },
+    {
+      "topic": "avoidable costs",
+      "heading": "Avoidable and Unavoidable Costs"
+    },
+    {
+      "topic": "opportunity cost",
+      "heading": "Opportunity Cost in Decision-Making"
+    },
+    {
+      "topic": "decision-making for drop or continue",
+      "heading": "Decision-Making for Dropping or Continuing Product Lines"
+    },
+    {
+      "topic": "special orders",
+      "heading": "Decision-Making for Special Orders and Price Concessions"
+    },
+    {
+      "topic": "make or buy",
+      "heading": "Make or Buy Decisions and Outsourcing Analysis"
+    }
+  ]
+}

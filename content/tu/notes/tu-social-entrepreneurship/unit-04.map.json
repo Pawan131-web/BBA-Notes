@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "philanthropic grants",
+      "heading": "Philanthropic Grants"
+    },
+    {
+      "topic": "impact investing",
+      "heading": "Impact Investing"
+    },
+    {
+      "topic": "social venture capital",
+      "heading": "Social Venture Capital"
+    },
+    {
+      "topic": "crowdfunding",
+      "heading": "Crowdfunding"
+    },
+    {
+      "topic": "community-based financing mechanisms",
+      "heading": "Community-based Financing Mechanisms"
+    }
+  ]
+}

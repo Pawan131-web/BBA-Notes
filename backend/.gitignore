@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Keep environment variables out of version control
+.env
+.env.*
+!.env.example
+
+# Generated and build outputs
+/generated/prisma
+dist/
+build/
+
+# Logs
+npm-debug.log*
+
+# Backups
+content/backups/
+content/backups
+
+# Uploads
+uploads/
+../uploads
+
+

@@ -1,0 +1,52 @@
+{
+  "topics": [
+    {
+      "topic": "Basic accounting principles",
+      "heading": "Basic Accounting Principles"
+    },
+    {
+      "topic": "assumptions",
+      "heading": "Assumptions"
+    },
+    {
+      "topic": "conventions",
+      "heading": "Conventions"
+    },
+    {
+      "topic": "accounting rules",
+      "heading": "Accounting Rules"
+    },
+    {
+      "topic": "classifications of accounts",
+      "heading": "Classifications Of Accounts"
+    },
+    {
+      "topic": "procedures",
+      "heading": "Procedures"
+    },
+    {
+      "topic": "functions",
+      "heading": "Functions"
+    },
+    {
+      "topic": "users of accounting",
+      "heading": "Users Of Accounting"
+    },
+    {
+      "topic": "double entry system of book keeping",
+      "heading": "Double Entry System Of Book Keeping"
+    },
+    {
+      "topic": "journal",
+      "heading": "Journal"
+    },
+    {
+      "topic": "ledger",
+      "heading": "Ledger"
+    },
+    {
+      "topic": "trial balance",
+      "heading": "Trial Balance"
+    }
+  ]
+}

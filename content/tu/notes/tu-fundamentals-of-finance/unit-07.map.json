@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "common stock features",
+      "heading": "Common Stock Features and Shareholder Rights"
+    },
+    {
+      "topic": "dividend discount models (zero growth",
+      "heading": "Dividend Discount Models: Zero Growth Model"
+    },
+    {
+      "topic": "normal growth",
+      "heading": "Normal (Constant) Growth Gordon Model"
+    },
+    {
+      "topic": "non-constant growth)",
+      "heading": "Non-Constant (Supernormal) Growth Model"
+    },
+    {
+      "topic": "preferred stock valuation",
+      "heading": "Preferred Stock Characteristics and Valuation"
+    }
+  ]
+}

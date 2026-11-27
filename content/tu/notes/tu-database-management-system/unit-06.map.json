@@ -1,0 +1,29 @@
+{
+  "unitNumber": 6,
+  "topics": [
+    {
+      "topic": "ACID properties",
+      "heading": "ACID Properties of Database Transactions"
+    },
+    {
+      "topic": "transaction states",
+      "heading": "Transaction States and Lifecycle"
+    },
+    {
+      "topic": "schedules",
+      "heading": "Transaction Schedules and Serializability"
+    },
+    {
+      "topic": "serializability",
+      "heading": "Conflict and View Serializability"
+    },
+    {
+      "topic": "lock-based protocols",
+      "heading": "Lock-Based Concurrency Control Protocols"
+    },
+    {
+      "topic": "deadlock management",
+      "heading": "Deadlock Management"
+    }
+  ]
+}

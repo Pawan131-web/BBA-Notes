@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "Human resources: Skills",
+      "heading": "Human Resources: Skills Inventory and Talent Acquisition"
+    },
+    {
+      "topic": "teams",
+      "heading": "Venture Teams: Composition, Cohesion, and Roles"
+    },
+    {
+      "topic": "leadership; Financial resources: Funding sources",
+      "heading": "Entrepreneurial Leadership and Financial Resources: Funding Sources"
+    },
+    {
+      "topic": "budgeting",
+      "heading": "Budgeting: Operating and Capital Cash Budgets"
+    },
+    {
+      "topic": "financial planning; Physical resources: Infrastructure",
+      "heading": "Financial Planning and Physical Resources: Infrastructure"
+    },
+    {
+      "topic": "tec",
+      "heading": "Technology Resources and Information Infrastructure"
+    }
+  ]
+}

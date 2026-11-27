@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "Deming's 14 points",
+      "heading": "Deming's 14 Points"
+    },
+    {
+      "topic": "Juran's trilogy",
+      "heading": "Juran's Trilogy"
+    },
+    {
+      "topic": "Crosby's zero defects",
+      "heading": "Crosby's Zero Defects"
+    },
+    {
+      "topic": "Ishikawa's cause-and-effect",
+      "heading": "Ishikawa's Cause-and-effect"
+    },
+    {
+      "topic": "Taguchi's loss function",
+      "heading": "Taguchi's Loss Function"
+    }
+  ]
+}

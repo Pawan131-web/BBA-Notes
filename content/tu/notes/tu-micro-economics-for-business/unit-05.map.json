@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "perfect competition",
+      "heading": "Perfect Competition: Short-Run and Long-Run Equilibrium"
+    },
+    {
+      "topic": "monopoly",
+      "heading": "Monopoly: Pricing, Output, and Welfare Loss"
+    },
+    {
+      "topic": "monopolistic competition",
+      "heading": "Monopolistic Competition: Product Differentiation and Selling Costs"
+    },
+    {
+      "topic": "cartels",
+      "heading": "Oligopoly and Cartels: Collusion and Joint Profit Maximization"
+    },
+    {
+      "topic": "basic game theory",
+      "heading": "Game Theory: Dominant Strategies, Nash Equilibrium, and Prisoner's Dilemma"
+    },
+    {
+      "topic": "practical pricing strategies",
+      "heading": "Practical Business Pricing Strategies and Real-World Practices"
+    }
+  ]
+}

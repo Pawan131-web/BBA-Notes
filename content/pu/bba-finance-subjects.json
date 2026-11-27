@@ -1,0 +1,82 @@
+{
+  "university": "Pokhara University",
+  "faculty": "Faculty of Management Studies",
+  "program": "BBA-Finance",
+  "subjects": [
+    {
+      "semester": 4,
+      "order": 5,
+      "name": "Corporate Finance",
+      "courseCode": "FIN 310",
+      "creditHours": 3,
+      "courseType": "Core",
+      "domain": "Finance",
+      "slug": "pu-corporate-finance",
+      "coverStyle": "B",
+      "assignedTemplate": "T2",
+      "tagline": "Capital structure theory, valuation matrices, and financial decision-making.",
+      "accentColor": "#D97706",
+      "coverImage": "/subjects/fm.jpg"
+    },
+    {
+      "semester": 4,
+      "order": 6,
+      "name": "Management Information System",
+      "courseCode": "MIS 110",
+      "creditHours": 3,
+      "courseType": "Core",
+      "domain": "Information Technology",
+      "slug": "pu-finance-management-information-system",
+      "coverStyle": "D",
+      "assignedTemplate": "T5",
+      "tagline": "Financial databases, ERP systems, decision support, and IT infrastructure.",
+      "accentColor": "#0284C7",
+      "coverImage": "/subjects/mis.jpg"
+    },
+    {
+      "semester": 5,
+      "order": 3,
+      "name": "Financial Institutions & Market",
+      "courseCode": "FIN 317",
+      "creditHours": 3,
+      "courseType": "Core",
+      "domain": "Finance",
+      "slug": "pu-financial-institutions-and-market",
+      "coverStyle": "B",
+      "assignedTemplate": "T2",
+      "tagline": "Commercial banking structure, money markets, capital instruments, and regulation in Nepal.",
+      "accentColor": "#047857",
+      "coverImage": "/subjects/fa-cover.jpg"
+    },
+    {
+      "semester": 6,
+      "order": 1,
+      "name": "Fundamentals of Investment Management",
+      "courseCode": "FIN 313",
+      "creditHours": 3,
+      "courseType": "Core",
+      "domain": "Finance",
+      "slug": "pu-fundamentals-of-investment-management",
+      "coverStyle": "B",
+      "assignedTemplate": "T2",
+      "tagline": "Portfolio diversification, security analysis, risk modeling, and asset valuation.",
+      "accentColor": "#10B981",
+      "coverImage": "/subjects/inv.jpg"
+    },
+    {
+      "semester": 7,
+      "order": 3,
+      "name": "Financial Law",
+      "courseCode": "LAW 211",
+      "creditHours": 3,
+      "courseType": "Business Law",
+      "domain": "Business Law",
+      "slug": "pu-financial-law",
+      "coverStyle": "E",
+      "assignedTemplate": "T1",
+      "tagline": "Banking regulation, securities acts, negotiable instruments, and financial compliance in Nepal.",
+      "accentColor": "#0F172A",
+      "coverImage": "/subjects/bl-editorial-cover.jpg"
+    }
+  ]
+}

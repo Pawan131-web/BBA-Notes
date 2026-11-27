@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "CPU",
+      "heading": "Central Processing Unit Architecture and Processing Cycle"
+    },
+    {
+      "topic": "memory units",
+      "heading": "Memory Units and Hierarchy"
+    },
+    {
+      "topic": "storage devices",
+      "heading": "Secondary Storage Devices and Media"
+    },
+    {
+      "topic": "input",
+      "heading": "Input Hardware and Direct Data Capture"
+    },
+    {
+      "topic": "output hardware",
+      "heading": "Output Hardware: Softcopy and Hardcopy Displays"
+    },
+    {
+      "topic": "ports",
+      "heading": "Peripheral Ports and Connectivity Interfaces"
+    },
+    {
+      "topic": "internal computer cabinet components",
+      "heading": "Internal Computer Cabinet Components and Motherboard System"
+    }
+  ]
+}

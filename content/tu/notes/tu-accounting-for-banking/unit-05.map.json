@@ -1,0 +1,44 @@
+{
+  "topics": [
+    {
+      "topic": "Remittance: concept",
+      "heading": "Remittance: Concept"
+    },
+    {
+      "topic": "importance",
+      "heading": "Importance"
+    },
+    {
+      "topic": "types",
+      "heading": "Types"
+    },
+    {
+      "topic": "Services rendered by remittance",
+      "heading": "Services Rendered By Remittance"
+    },
+    {
+      "topic": "Parties involved in remittance",
+      "heading": "Parties Involved In Remittance"
+    },
+    {
+      "topic": "Demand draft",
+      "heading": "Demand Draft"
+    },
+    {
+      "topic": "accounting for advice received",
+      "heading": "Accounting For Advice Received"
+    },
+    {
+      "topic": "un-received demand draft",
+      "heading": "Un-received Demand Draft"
+    },
+    {
+      "topic": "Account payee draft",
+      "heading": "Account Payee Draft"
+    },
+    {
+      "topic": "Branch reconciliation",
+      "heading": "Branch Reconciliation"
+    }
+  ]
+}

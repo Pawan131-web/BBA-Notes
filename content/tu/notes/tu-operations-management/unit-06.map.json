@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "introduction to decision making environment; Decision making under uncertainty: Criterion of maximax",
+      "heading": "Decision Making Environment and the Maximax Criterion"
+    },
+    {
+      "topic": "maximin",
+      "heading": "The Maximin Criterion for Risk-Averse Decision Making"
+    },
+    {
+      "topic": "minimax regret",
+      "heading": "Minimax Regret Criterion and Opportunity Loss Analysis"
+    },
+    {
+      "topic": "Laplace",
+      "heading": "The Laplace Principle of Equal Likelihood"
+    },
+    {
+      "topic": "Hurwitz\u2019s; Decision making",
+      "heading": "Hurwicz Realism Criterion and Decision Trees Under Risk"
+    }
+  ]
+}

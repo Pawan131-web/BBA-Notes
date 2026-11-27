@@ -1,0 +1,29 @@
+{
+  "unitNumber": 5,
+  "topics": [
+    {
+      "topic": "functional dependencies",
+      "heading": "Functional Dependencies and Inference Rules"
+    },
+    {
+      "topic": "informal design guidelines",
+      "heading": "Informal Design Guidelines for Relational Schemas"
+    },
+    {
+      "topic": "first",
+      "heading": "First Normal Form (1NF)"
+    },
+    {
+      "topic": "second",
+      "heading": "Second Normal Form (2NF)"
+    },
+    {
+      "topic": "third normal forms",
+      "heading": "Third Normal Form (3NF)"
+    },
+    {
+      "topic": "Boyce-Codd normal form (BCNF)",
+      "heading": "Boyce-Codd Normal Form (BCNF)"
+    }
+  ]
+}

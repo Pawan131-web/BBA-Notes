@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "Fundamentals of equity valuations",
+      "heading": "Fundamentals Of Equity Valuations"
+    },
+    {
+      "topic": "Intrinsic value versus market price",
+      "heading": "Intrinsic Value Versus Market Price"
+    },
+    {
+      "topic": "Dividend discount models: the constant-growth",
+      "heading": "Dividend Discount Models: The Constant-growth"
+    },
+    {
+      "topic": "multistage growth models",
+      "heading": "Multistage Growth Models"
+    },
+    {
+      "topic": "Price–earnings ratios",
+      "heading": "Price–earnings Ratios"
+    },
+    {
+      "topic": "pitfalls in P/E analysis",
+      "heading": "Pitfalls In P/E Analysis"
+    }
+  ]
+}

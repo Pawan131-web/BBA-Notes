@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "internal",
+      "heading": "Internal"
+    },
+    {
+      "topic": "external innovation sources",
+      "heading": "External Innovation Sources"
+    },
+    {
+      "topic": "market trend scanning",
+      "heading": "Market Trend Scanning"
+    },
+    {
+      "topic": "opportunity evaluation",
+      "heading": "Opportunity Evaluation"
+    },
+    {
+      "topic": "concept testing",
+      "heading": "Concept Testing"
+    },
+    {
+      "topic": "rapid prototyping",
+      "heading": "Rapid Prototyping"
+    }
+  ]
+}

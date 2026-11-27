@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "population",
+      "heading": "Population and Census Concepts"
+    },
+    {
+      "topic": "sample",
+      "heading": "Sample Concepts and Sample Selection"
+    },
+    {
+      "topic": "sampling objectives",
+      "heading": "Objectives of Business Sampling"
+    },
+    {
+      "topic": "techniques",
+      "heading": "Probability and Non-Probability Sampling Techniques"
+    },
+    {
+      "topic": "sampling",
+      "heading": "Sampling Errors"
+    },
+    {
+      "topic": "non-sampling errors",
+      "heading": "Non-Sampling Errors"
+    },
+    {
+      "topic": "standard error",
+      "heading": "Standard Error and Sampling Distributions"
+    },
+    {
+      "topic": "central limit theorem",
+      "heading": "Central Limit Theorem and Practical Applications"
+    }
+  ]
+}

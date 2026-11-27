@@ -1,0 +1,33 @@
+{
+  "unitNumber": 8,
+  "topics": [
+    {
+      "topic": "performance tuning",
+      "heading": "Database Performance Tuning and Indexing"
+    },
+    {
+      "topic": "security",
+      "heading": "Database Security and Access Authorization"
+    },
+    {
+      "topic": "parallel",
+      "heading": "Parallel Database Architectures"
+    },
+    {
+      "topic": "distributed databases",
+      "heading": "Distributed Databases and Replication"
+    },
+    {
+      "topic": "data warehousing",
+      "heading": "Data Warehousing and OLAP Architecture"
+    },
+    {
+      "topic": "big data",
+      "heading": "Big Data Characteristics and Technologies"
+    },
+    {
+      "topic": "NoSQL databases",
+      "heading": "NoSQL Databases and Distributed Systems"
+    }
+  ]
+}

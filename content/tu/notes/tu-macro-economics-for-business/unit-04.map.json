@@ -1,0 +1,25 @@
+{
+  "unitNumber": 4,
+  "topics": [
+    {
+      "topic": "objectives",
+      "heading": "Objectives of Macroeconomic Policy"
+    },
+    {
+      "topic": "instruments",
+      "heading": "Macroeconomic Policy Instruments"
+    },
+    {
+      "topic": "transmission mechanisms of fiscal policy",
+      "heading": "Transmission Mechanisms of Fiscal Policy"
+    },
+    {
+      "topic": "monetary policy",
+      "heading": "Monetary Policy and Central Bank Operations"
+    },
+    {
+      "topic": "public debt implications",
+      "heading": "Public Debt Implications and Fiscal Sustainability"
+    }
+  ]
+}

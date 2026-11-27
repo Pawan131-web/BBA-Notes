@@ -1,0 +1,41 @@
+{
+  "unitNumber": 8,
+  "topics": [
+    {
+      "topic": "rhetorical strategies",
+      "heading": "Rhetorical Strategies and Argumentative Modes"
+    },
+    {
+      "topic": "philosophical arguments in essays by Thomas",
+      "heading": "Philosophical Arguments in Lewis Thomas's Essays"
+    },
+    {
+      "topic": "Chief Seattle",
+      "heading": "Chief Seattle's Environmental Oration and Indigenous Wisdom"
+    },
+    {
+      "topic": "Baker",
+      "heading": "Russell Baker's Satirical Social Commentary"
+    },
+    {
+      "topic": "Taylor",
+      "heading": "Deems Taylor's Critique of Artistic Genius"
+    },
+    {
+      "topic": "Erdoes",
+      "heading": "Richard Erdoes's Cultural Ethnography"
+    },
+    {
+      "topic": "Holt",
+      "heading": "John Holt's Critique of Compulsory Schooling"
+    },
+    {
+      "topic": "Camus",
+      "heading": "Albert Camus's Philosophy of the Absurd and Existential Revolt"
+    },
+    {
+      "topic": "others",
+      "heading": "Comparative Rhetorical Analysis of Contemporary Essayists"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "simultaneous linear equations",
+      "heading": "Simultaneous Linear Equations and Matrix Methods"
+    },
+    {
+      "topic": "market equilibrium",
+      "heading": "Multi-Market Equilibrium and Two-Commodity Models"
+    },
+    {
+      "topic": "break-even points",
+      "heading": "Break-Even Points and Contribution Margin Analysis"
+    },
+    {
+      "topic": "consumer",
+      "heading": "Consumer Surplus and Welfare Evaluation"
+    },
+    {
+      "topic": "producer surplus",
+      "heading": "Producer Surplus and Market Gains"
+    },
+    {
+      "topic": "the IS-LM model",
+      "heading": "The IS-LM Model of Macroeconomic Equilibrium"
+    }
+  ]
+}

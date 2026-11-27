@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "Digital skills",
+      "heading": "Digital Skills"
+    },
+    {
+      "topic": "competency for the modern workplace",
+      "heading": "Competency For The Modern Workplace"
+    },
+    {
+      "topic": "Productivity",
+      "heading": "Productivity"
+    },
+    {
+      "topic": "collaboration tools",
+      "heading": "Collaboration Tools"
+    },
+    {
+      "topic": "Professional networking",
+      "heading": "Professional Networking"
+    },
+    {
+      "topic": "Cybersecurity",
+      "heading": "Cybersecurity"
+    },
+    {
+      "topic": "digital ethics",
+      "heading": "Digital Ethics"
+    },
+    {
+      "topic": "responsible online behavior",
+      "heading": "Responsible Online Behavior"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "unitNumber": 4,
+  "topics": [
+    {
+      "topic": "Functions of several variables",
+      "heading": "Functions of Several Variables"
+    },
+    {
+      "topic": "Applications of functions of two variables in business",
+      "heading": "Applications of Functions of Two Variables in Business"
+    },
+    {
+      "topic": "economics",
+      "heading": "Economic Applications of Multi-Variable Functions"
+    },
+    {
+      "topic": "Partial differentiation",
+      "heading": "Partial Differentiation"
+    },
+    {
+      "topic": "Applications of partial different",
+      "heading": "Applications of Partial Differentiation and Optimization"
+    }
+  ]
+}

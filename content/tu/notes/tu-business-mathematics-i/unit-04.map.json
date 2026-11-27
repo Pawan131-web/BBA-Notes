@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "polynomial",
+      "heading": "Polynomial Functions: Cubic and Higher-Order Curves"
+    },
+    {
+      "topic": "exponential",
+      "heading": "Exponential Functions and Growth Models"
+    },
+    {
+      "topic": "logarithmic functions",
+      "heading": "Logarithmic Functions and Natural Scale Transformations"
+    },
+    {
+      "topic": "hyperbolic forms",
+      "heading": "Hyperbolic Forms and Rectangular Hyperbolas"
+    },
+    {
+      "topic": "bisection method",
+      "heading": "Bisection Method for Numerical Root Finding"
+    },
+    {
+      "topic": "Newton-Raphson equation solving",
+      "heading": "Newton-Raphson Equation Solving and Iterative Convergence"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "Banking software",
+      "heading": "Banking Software"
+    },
+    {
+      "topic": "Card operation",
+      "heading": "Card Operation"
+    },
+    {
+      "topic": "Tele banking",
+      "heading": "Tele Banking"
+    },
+    {
+      "topic": "Mobile banking",
+      "heading": "Mobile Banking"
+    },
+    {
+      "topic": "Internet banking",
+      "heading": "Internet Banking"
+    },
+    {
+      "topic": "e banking",
+      "heading": "E Banking"
+    },
+    {
+      "topic": "Branchless banking",
+      "heading": "Branchless Banking"
+    }
+  ]
+}

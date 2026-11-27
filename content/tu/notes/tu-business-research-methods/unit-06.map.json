@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "data editing",
+      "heading": "Field Data Editing and Verification"
+    },
+    {
+      "topic": "coding",
+      "heading": "Data Coding, Classification, and Tabulation"
+    },
+    {
+      "topic": "statistical testing",
+      "heading": "Statistical Hypothesis Testing and Inferential Analytics"
+    },
+    {
+      "topic": "interpretation of findings",
+      "heading": "Interpretation of Statistical Findings"
+    },
+    {
+      "topic": "research report formatting",
+      "heading": "Research Report Formatting and Structure"
+    },
+    {
+      "topic": "executive presentations",
+      "heading": "Executive Presentations and Academic Defense"
+    }
+  ]
+}

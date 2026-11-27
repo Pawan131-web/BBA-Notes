@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "company incorporation",
+      "heading": "Company Incorporation and Legal Status"
+    },
+    {
+      "topic": "memorandum",
+      "heading": "Memorandum of Association (MOA)"
+    },
+    {
+      "topic": "articles",
+      "heading": "Articles of Association (AOA)"
+    },
+    {
+      "topic": "prospectus",
+      "heading": "Prospectus and Public Capital Raising"
+    },
+    {
+      "topic": "management roles",
+      "heading": "Corporate Management Roles and Directors' Duties"
+    },
+    {
+      "topic": "shareholders' rights",
+      "heading": "Shareholders' Rights and Minority Protections"
+    },
+    {
+      "topic": "meetings",
+      "heading": "Corporate Meetings: AGM and EGM"
+    },
+    {
+      "topic": "winding up",
+      "heading": "Winding Up and Dissolution of Companies"
+    }
+  ]
+}

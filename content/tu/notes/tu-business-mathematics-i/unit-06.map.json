@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "limits",
+      "heading": "Limits and Continuity of Functions"
+    },
+    {
+      "topic": "rules of differentiation",
+      "heading": "Rules of Differentiation"
+    },
+    {
+      "topic": "marginal revenue",
+      "heading": "Marginal Revenue and Cost Analysis"
+    },
+    {
+      "topic": "cost analysis",
+      "heading": "Cost Analysis Using Derivatives"
+    },
+    {
+      "topic": "optimization of functions",
+      "heading": "Optimization of Functions and Economic Applications"
+    },
+    {
+      "topic": "elasticity of demand",
+      "heading": "Elasticity of Demand and the Derivative"
+    }
+  ]
+}

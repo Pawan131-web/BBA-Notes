@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "search engine algorithms",
+      "heading": "Search Engine Algorithms"
+    },
+    {
+      "topic": "on-page",
+      "heading": "On-page"
+    },
+    {
+      "topic": "off-page SEO",
+      "heading": "Off-page SEO"
+    },
+    {
+      "topic": "keyword research",
+      "heading": "Keyword Research"
+    },
+    {
+      "topic": "pay-per-click (PPC) paid search advertising",
+      "heading": "Pay-per-click (PPC) Paid Search Advertising"
+    }
+  ]
+}

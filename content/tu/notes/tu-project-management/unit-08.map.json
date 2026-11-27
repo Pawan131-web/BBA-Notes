@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "Concept of project evaluation",
+      "heading": "Concept Of Project Evaluation"
+    },
+    {
+      "topic": "control",
+      "heading": "Control"
+    },
+    {
+      "topic": "General model of control cycle",
+      "heading": "General Model Of Control Cycle"
+    },
+    {
+      "topic": "Monitoring project performance",
+      "heading": "Monitoring Project Performance"
+    },
+    {
+      "topic": "Earned value management",
+      "heading": "Earned Value Management"
+    },
+    {
+      "topic": "Using earned value to manage a portfolio of projects",
+      "heading": "Using Earned Value To Manage A Portfolio Of Projects"
+    },
+    {
+      "topic": "Human factors in project evaluation",
+      "heading": "Human Factors In Project Evaluation"
+    }
+  ]
+}

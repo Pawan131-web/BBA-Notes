@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "labour cost control",
+      "heading": "Labour Cost Control and Time Keeping/Booking"
+    },
+    {
+      "topic": "time",
+      "heading": "Time-Based Wage Payment Systems"
+    },
+    {
+      "topic": "piece wage systems",
+      "heading": "Piece Rate Wage Payment Systems: Straight and Differential"
+    },
+    {
+      "topic": "premium bonus plans including Halsey",
+      "heading": "Halsey Premium Bonus Plan"
+    },
+    {
+      "topic": "Rowan",
+      "heading": "Rowan Premium Bonus Plan"
+    },
+    {
+      "topic": "Taylor",
+      "heading": "Taylor's Differential Piece Rate System"
+    },
+    {
+      "topic": "Gantt task",
+      "heading": "Gantt Task and Bonus System"
+    },
+    {
+      "topic": "bonus systems",
+      "heading": "Other Incentive and Group Bonus Systems"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "topics": [
+    {
+      "topic": "Internet architecture",
+      "heading": "Internet Architecture and Global Infrastructure"
+    },
+    {
+      "topic": "DNS",
+      "heading": "Domain Name System Resolution and Name Servers"
+    },
+    {
+      "topic": "HTTP",
+      "heading": "Hypertext Transfer Protocol and Secure Web Transfer"
+    },
+    {
+      "topic": "email",
+      "heading": "Electronic Mail Protocols and Client-Server Services"
+    },
+    {
+      "topic": "FTP",
+      "heading": "File Transfer Protocol and Remote Data Exchange"
+    },
+    {
+      "topic": "world wide web",
+      "heading": "The World Wide Web and Web Browsing"
+    },
+    {
+      "topic": "e-commerce",
+      "heading": "Electronic Commerce Frameworks and Transaction Models"
+    },
+    {
+      "topic": "static",
+      "heading": "Static Web Pages and Client-Side Scripting"
+    },
+    {
+      "topic": "dynamic web pages",
+      "heading": "Dynamic Web Pages and Server-Side Applications"
+    },
+    {
+      "topic": "intranet/extranet",
+      "heading": "Intranet and Extranet Enterprise Deployments"
+    }
+  ]
+}

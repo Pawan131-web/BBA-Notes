@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "new product launch",
+      "heading": "New Product Launch"
+    },
+    {
+      "topic": "adoption life cycles",
+      "heading": "Adoption Life Cycles"
+    },
+    {
+      "topic": "protecting innovations through patents",
+      "heading": "Protecting Innovations Through Patents"
+    },
+    {
+      "topic": "trademarks",
+      "heading": "Trademarks"
+    },
+    {
+      "topic": "copyrights",
+      "heading": "Copyrights"
+    },
+    {
+      "topic": "trade secrets",
+      "heading": "Trade Secrets"
+    }
+  ]
+}

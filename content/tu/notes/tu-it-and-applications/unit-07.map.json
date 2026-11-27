@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "multimedia system elements",
+      "heading": "Multimedia System Elements and Interactive Media"
+    },
+    {
+      "topic": "graphics",
+      "heading": "Computer Graphics: Raster and Vector Formats"
+    },
+    {
+      "topic": "audio",
+      "heading": "Digital Audio Processing and Sound Compression"
+    },
+    {
+      "topic": "image file formats",
+      "heading": "Image File Formats and Graphic Standards"
+    },
+    {
+      "topic": "web-based multimedia",
+      "heading": "Web-Based Multimedia and Streaming Technologies"
+    },
+    {
+      "topic": "business applications of media",
+      "heading": "Business Applications of Multimedia Systems"
+    }
+  ]
+}

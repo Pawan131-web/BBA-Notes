@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "Cost concept",
+      "heading": "Cost Concept"
+    },
+    {
+      "topic": "classification",
+      "heading": "Classification"
+    },
+    {
+      "topic": "Segregation of semi-variable cost using the point method",
+      "heading": "Segregation Of Semi-variable Cost Using The Point Method"
+    },
+    {
+      "topic": "regression method",
+      "heading": "Regression Method"
+    },
+    {
+      "topic": "Measurement of correlation",
+      "heading": "Measurement Of Correlation"
+    },
+    {
+      "topic": "coefficient of determination",
+      "heading": "Coefficient Of Determination"
+    },
+    {
+      "topic": "testing of significance with ‘t’ value",
+      "heading": "Testing Of Significance With ‘t’ Value"
+    },
+    {
+      "topic": "Reporting based on marginal costing",
+      "heading": "Reporting Based On Marginal Costing"
+    }
+  ]
+}

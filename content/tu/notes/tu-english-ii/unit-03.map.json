@@ -1,0 +1,25 @@
+{
+  "unitNumber": 3,
+  "topics": [
+    {
+      "topic": "analytical reading",
+      "heading": "Analytical Reading of Technical Prose"
+    },
+    {
+      "topic": "expository writing on architectural innovations",
+      "heading": "Expository Writing on Architectural Innovations and Urban Design"
+    },
+    {
+      "topic": "renewable energy",
+      "heading": "Renewable Energy Transitions and Resource Economics"
+    },
+    {
+      "topic": "aesthetic design",
+      "heading": "Aesthetic Design and Visual Rhetoric in Corporate Branding"
+    },
+    {
+      "topic": "societal impacts of aging",
+      "heading": "Societal Impacts of Aging and Demographic Shifts"
+    }
+  ]
+}

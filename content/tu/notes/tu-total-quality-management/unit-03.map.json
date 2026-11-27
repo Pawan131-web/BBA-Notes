@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "PDCA cycle",
+      "heading": "PDCA Cycle"
+    },
+    {
+      "topic": "Kaizen philosophy",
+      "heading": "Kaizen Philosophy"
+    },
+    {
+      "topic": "the seven basic QC tools: check sheets",
+      "heading": "The Seven Basic QC Tools: Check Sheets"
+    },
+    {
+      "topic": "histograms",
+      "heading": "Histograms"
+    },
+    {
+      "topic": "Pareto charts",
+      "heading": "Pareto Charts"
+    },
+    {
+      "topic": "scatter",
+      "heading": "Scatter"
+    },
+    {
+      "topic": "flowcharts",
+      "heading": "Flowcharts"
+    }
+  ]
+}

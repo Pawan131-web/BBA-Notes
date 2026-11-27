@@ -1,0 +1,20 @@
+{
+  "topics": [
+    {
+      "topic": "The Internet: Technology Background; Internet Infrastructure",
+      "heading": "The Internet: Technology Background and Infrastructure Layers"
+    },
+    {
+      "topic": "Access; The Web; The Internet",
+      "heading": "Internet Access Providers, Protocols, and the World Wide Web"
+    },
+    {
+      "topic": "Web: Features",
+      "heading": "Web Features and Client-Server Architecture"
+    },
+    {
+      "topic": "Services; Mobile Apps",
+      "heading": "Internet Services, Cloud Computing, and Mobile Apps"
+    }
+  ]
+}

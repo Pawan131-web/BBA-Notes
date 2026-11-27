@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "simple linear regression models",
+      "heading": "Simple Linear Regression Models"
+    },
+    {
+      "topic": "assumptions",
+      "heading": "Assumptions of Simple Linear Regression"
+    },
+    {
+      "topic": "line of best fit",
+      "heading": "Line of Best Fit and Scatter Visualization"
+    },
+    {
+      "topic": "least-squares estimation",
+      "heading": "Least-Squares Estimation Method"
+    },
+    {
+      "topic": "properties of regression coefficients",
+      "heading": "Properties of Regression Coefficients"
+    },
+    {
+      "topic": "Excel problems",
+      "heading": "Regression Analysis in Microsoft Excel"
+    }
+  ]
+}

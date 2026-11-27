@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build-covers": "node scripts/buildCoverImages.mjs",
+    "check-book-images": "node scripts/checkBookImages.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^14.9.0"
+  }
+}

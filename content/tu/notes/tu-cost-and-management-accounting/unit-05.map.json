@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "overhead classification",
+      "heading": "Overhead Classification by Element, Function, and Behavior"
+    },
+    {
+      "topic": "allocation",
+      "heading": "Overhead Cost Allocation"
+    },
+    {
+      "topic": "apportionment",
+      "heading": "Overhead Cost Apportionment: Primary and Secondary Distribution"
+    },
+    {
+      "topic": "absorption based on production volume",
+      "heading": "Overhead Absorption Based on Production Volume"
+    },
+    {
+      "topic": "direct labour hours",
+      "heading": "Overhead Absorption Based on Direct Labour Hours"
+    },
+    {
+      "topic": "machine hours",
+      "heading": "Overhead Absorption Based on Machine Hours and Predetermined Rates"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+[
+  {
+    "key": "welcome-post",
+    "kind": "post",
+    "title": "Welcome to BBA EasyNotes – Learn Smart. Score Better.",
+    "body": "Welcome to our site! 🎓 Welcome to BBA EasyNotes – Learn Smart. Score Better. Your all-in-one resource hub for verified BBA notes, 10-year question archives, syllabus outlines, and model exams. Bookmark this site and let's ace your board exams together! 📚✨",
+    "tag": "Welcome",
+    "imagePath": "/notices/updatedsitelogo.png",
+    "videoUrl": null,
+    "pinned": true,
+    "publishedAtOffsetHours": 48,
+    "approved": true,
+    "flags": [
+      "unbacked-claim: 'verified BBA notes' (no independent verification body or formal university accreditation)",
+      "unbacked-claim: '10-year question archives' (platform does not currently host 10 consecutive years of archives across subjects)",
+      "unbacked-claim: 'Official Portal' location and '#OfficialLaunch' tag (bbaeasynotes is an independent student platform, not an official university entity)",
+      "removed-fake-metrics: original contained hardcoded likes: 3840, comments: 298, shares: 215, and fake user comments"
+    ]
+  },
+  {
+    "key": "official-logo-reveal",
+    "kind": "post",
+    "title": "Welcome to BBA Easy Notes 🎬",
+    "body": "Built from the ground up for BBA scholars across Nepal. Explore notes, model question papers, and syllabus resources to help you learn smart and score better! 🚀✨",
+    "tag": "Update",
+    "imagePath": null,
+    "videoUrl": "/videos/Animated_logo_reveal_for_BBA_d0a9b72c_1080p.mp4",
+    "pinned": false,
+    "publishedAtOffsetHours": 24,
+    "approved": true,
+    "flags": [
+      "clean-caption: updated title and body to natural platform welcome, removed 'logo reveal' phrasing",
+      "exclusive-video: cleared imagePath so video plays without redundant image",
+      "removed-fake-metrics: original contained hardcoded likes: 3120, comments: 245, shares: 180"
+    ]
+  },
+  {
+    "key": "community-feedback-request",
+    "kind": "post",
+    "title": "Notice to Students: Help Us Improve BBA Easy Notes!",
+    "body": "If anything on the site is missing, incomplete, or portrayed incorrectly, please feel free to contact us! We genuinely want your honest feedback on what is lacking.\n\nAlso, if you have question papers, syllabus files, formula sheets, or topper summaries from your college, we invite you to share them with us. Your contributions help us build the best, most comprehensive learning platform for all BBA students across Nepal! Tap '+ Request Post' at the top or reach out to us anytime.",
+    "tag": "Info",
+    "imagePath": "/notices/megaphone.png",
+    "videoUrl": null,
+    "pinned": false,
+    "publishedAtOffsetHours": 12,
+    "approved": true,
+    "flags": [
+      "unbacked-claim: 'best, most comprehensive learning platform for all BBA students across Nepal' (unsupported promotional superlative)",
+      "feature-mention: mentions 'Tap + Request Post at the top' (only accessible in feed header or drawer options, not main site navigation)",
+      "removed-fake-metrics: original contained hardcoded likes: 2150, comments: 116, shares: 84, and fake user comments"
+    ]
+  },
+  {
+    "key": "campus-life-study-sessions",
+    "kind": "post",
+    "title": "Campus Life & Study Sessions 🏛️📚",
+    "body": "Campus Life & Study Sessions 🏛️📚 Collaborative study sessions in action! Share your notes with friends, practice mock sets together, and conquer the exams. You've got this! 🙌⚡",
+    "tag": "News",
+    "imagePath": null,
+    "videoUrl": "/videos/Students_studying_on_college_campus_d8cd440d_1080p.mp4",
+    "pinned": false,
+    "publishedAtOffsetHours": 8,
+    "approved": true,
+    "flags": [
+      "staged-media: stock/promotional footage rather than documented Nepali BBA college study groups",
+      "exclusive-video: cleared imagePath so video plays without redundant image",
+      "removed-fake-metrics: original contained hardcoded likes: 2680, comments: 164, shares: 112"
+    ]
+  },
+  {
+    "key": "comic-intro-animation",
+    "kind": "post",
+    "title": "Creative BBA Study Resources 💥",
+    "body": "Study materials don't have to be boring. Keeping your exam prep creative, engaging, and easy! 📚⚡",
+    "tag": "Info",
+    "imagePath": null,
+    "videoUrl": "/videos/Comic_logo_intro_animation_ce9d7018_1080p.mp4",
+    "pinned": false,
+    "publishedAtOffsetHours": 4,
+    "approved": true,
+    "flags": [
+      "clean-caption: updated title to focus on study resources",
+      "exclusive-video: cleared imagePath so video plays without redundant image",
+      "removed-fake-metrics: original contained hardcoded likes: 2290, comments: 132, shares: 95"
+    ]
+  },
+  {
+    "key": "story-welcome",
+    "kind": "story",
+    "title": "Welcome",
+    "body": "Welcome to BBA EasyNotes – Learn Smart. Score Better. Your resource hub for notes, questions, and syllabus outlines.",
+    "tag": "Welcome",
+    "imagePath": "/notices/updatedsitelogo.png",
+    "videoUrl": null,
+    "pinned": false,
+    "publishedAtOffsetHours": 48,
+    "approved": true,
+    "flags": [
+      "story-item: original story highlight from FEED_STORIES ('story-welcome')",
+      "promotional: introductory platform welcome card"
+    ]
+  },
+  {
+    "key": "story-logo-reveal",
+    "kind": "story",
+    "title": "Welcome Clip",
+    "body": "Welcome to the BBA Easy Notes learning experience for scholars across Nepal.",
+    "tag": "Update",
+    "imagePath": "/notices/bbaeasynoteslogo.png",
+    "videoUrl": "/videos/Animated_logo_reveal_for_BBA_d0a9b72c_1080p.mp4",
+    "pinned": false,
+    "publishedAtOffsetHours": 24,
+    "approved": true,
+    "flags": [
+      "story-item: original story highlight from FEED_STORIES ('story-reveal')",
+      "clean-caption: renamed to 'Welcome Clip'"
+    ]
+  },
+  {
+    "key": "story-campus-life",
+    "kind": "story",
+    "title": "Campus Life",
+    "body": "Collaborative study sessions in action! Share notes with friends and conquer your exams.",
+    "tag": "Info",
+    "imagePath": "/notices/bba-life-1.jpg",
+    "videoUrl": "/videos/Students_studying_on_college_campus_d8cd440d_1080p.mp4",
+    "pinned": false,
+    "publishedAtOffsetHours": 8,
+    "approved": true,
+    "flags": [
+      "story-item: original story highlight from FEED_STORIES ('story-campus')",
+      "staged-media: stock/promotional campus image"
+    ]
+  },
+  {
+    "key": "story-comic-intro",
+    "kind": "story",
+    "title": "Comic Intro",
+    "body": "Study materials don't have to be boring. Keeping your exam prep creative, engaging, and easy!",
+    "tag": "Info",
+    "imagePath": "/notices/bbaeasynoteslogo.jpg",
+    "videoUrl": "/videos/Comic_logo_intro_animation_ce9d7018_1080p.mp4",
+    "pinned": false,
+    "publishedAtOffsetHours": 4,
+    "approved": true,
+    "flags": [
+      "story-item: original story highlight from FEED_STORIES ('story-comic')",
+      "promotional: comic animation clip"
+    ]
+  },
+  {
+    "key": "story-feedback",
+    "kind": "story",
+    "title": "Feedback",
+    "body": "Help us improve BBA Easy Notes! Share question papers, syllabus files, and suggestions.",
+    "tag": "Info",
+    "imagePath": "/notices/megaphone.png",
+    "videoUrl": null,
+    "pinned": false,
+    "publishedAtOffsetHours": 2,
+    "approved": true,
+    "flags": [
+      "story-item: original story highlight from FEED_STORIES ('story-feedback')",
+      "community-request: solicitation for student notes and papers"
+    ]
+  }
+]

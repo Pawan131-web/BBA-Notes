@@ -1,0 +1,16 @@
+{
+  "topics": [
+    {
+      "topic": "introduction",
+      "heading": "Introduction and Mathematical Formulation of Assignment Problems"
+    },
+    {
+      "topic": "objectives of assignment problem; Solution of minimization",
+      "heading": "Objectives and Solution of Minimization Problems via Hungarian Method"
+    },
+    {
+      "topic": "maximization problem",
+      "heading": "Solution of Maximization Assignment Problems and Unbalanced Variations"
+    }
+  ]
+}

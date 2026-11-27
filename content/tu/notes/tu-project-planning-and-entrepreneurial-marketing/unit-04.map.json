@@ -1,0 +1,56 @@
+{
+  "topics": [
+    {
+      "topic": "Scheduling tools",
+      "heading": "Scheduling Tools"
+    },
+    {
+      "topic": "techniques: Gantt chart",
+      "heading": "Techniques: Gantt Chart"
+    },
+    {
+      "topic": "PERT",
+      "heading": "PERT"
+    },
+    {
+      "topic": "CPM",
+      "heading": "CPM"
+    },
+    {
+      "topic": "Time",
+      "heading": "Time"
+    },
+    {
+      "topic": "resource estimation",
+      "heading": "Resource Estimation"
+    },
+    {
+      "topic": "Resource allocation",
+      "heading": "Resource Allocation"
+    },
+    {
+      "topic": "balancing",
+      "heading": "Balancing"
+    },
+    {
+      "topic": "Identifying project risks",
+      "heading": "Identifying Project Risks"
+    },
+    {
+      "topic": "uncertainties",
+      "heading": "Uncertainties"
+    },
+    {
+      "topic": "Risk assessment",
+      "heading": "Risk Assessment"
+    },
+    {
+      "topic": "mitigation planning",
+      "heading": "Mitigation Planning"
+    },
+    {
+      "topic": "Project planning software",
+      "heading": "Project Planning Software"
+    }
+  ]
+}

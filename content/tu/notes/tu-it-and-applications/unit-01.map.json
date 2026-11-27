@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "computer characteristics",
+      "heading": "Computer Characteristics and Functional Capabilities"
+    },
+    {
+      "topic": "digital",
+      "heading": "Digital Systems and Binary Logic"
+    },
+    {
+      "topic": "analog systems",
+      "heading": "Analog Systems and Hybrid Computing"
+    },
+    {
+      "topic": "computer history",
+      "heading": "Computer History and Evolutionary Milestones"
+    },
+    {
+      "topic": "generations",
+      "heading": "Generations of Computers (First to Fifth)"
+    },
+    {
+      "topic": "classification",
+      "heading": "Classification of Computers by Size and Capacity"
+    },
+    {
+      "topic": "business applications",
+      "heading": "Business Applications and Enterprise Use Cases"
+    }
+  ]
+}

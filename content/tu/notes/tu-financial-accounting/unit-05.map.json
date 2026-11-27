@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "inventory concepts",
+      "heading": "Inventory Concepts and Valuation Principles"
+    },
+    {
+      "topic": "periodic",
+      "heading": "Periodic Inventory System"
+    },
+    {
+      "topic": "perpetual inventory systems",
+      "heading": "Perpetual Inventory Systems and Recording"
+    },
+    {
+      "topic": "costing methods including FIFO",
+      "heading": "Costing Methods Including FIFO"
+    },
+    {
+      "topic": "LIFO",
+      "heading": "LIFO Costing Method and NFRS Restrictions"
+    },
+    {
+      "topic": "weighted average",
+      "heading": "Weighted Average Cost Method"
+    }
+  ]
+}

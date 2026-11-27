@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "financial statement analysis tools",
+      "heading": "Financial Statement Analysis Tools and Horizontal/Vertical Analysis"
+    },
+    {
+      "topic": "liquidity",
+      "heading": "Liquidity Ratios: Current and Quick Ratios"
+    },
+    {
+      "topic": "asset management",
+      "heading": "Asset Management and Activity Ratios"
+    },
+    {
+      "topic": "debt",
+      "heading": "Debt Management and Financial Leverage Ratios"
+    },
+    {
+      "topic": "profitability",
+      "heading": "Profitability Ratios: Margin and Return Measures"
+    },
+    {
+      "topic": "market ratios",
+      "heading": "Market Value and Investor Ratios"
+    },
+    {
+      "topic": "Du-Pont equation",
+      "heading": "Du-Pont System of Financial Analysis"
+    },
+    {
+      "topic": "benchmarking",
+      "heading": "Financial Benchmarking and Limitations of Ratio Analysis"
+    }
+  ]
+}

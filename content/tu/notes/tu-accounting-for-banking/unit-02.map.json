@@ -1,0 +1,76 @@
+{
+  "topics": [
+    {
+      "topic": "Account Opening",
+      "heading": "Account Opening"
+    },
+    {
+      "topic": "operations",
+      "heading": "Operations"
+    },
+    {
+      "topic": "closure of bank account",
+      "heading": "Closure Of Bank Account"
+    },
+    {
+      "topic": "Concept",
+      "heading": "Concept"
+    },
+    {
+      "topic": "types of deposit: current",
+      "heading": "Types Of Deposit: Current"
+    },
+    {
+      "topic": "saving",
+      "heading": "Saving"
+    },
+    {
+      "topic": "time or fixed account",
+      "heading": "Time Or Fixed Account"
+    },
+    {
+      "topic": "hybrid or flexi deposit",
+      "heading": "Hybrid Or Flexi Deposit"
+    },
+    {
+      "topic": "calls deposit account",
+      "heading": "Calls Deposit Account"
+    },
+    {
+      "topic": "margin account",
+      "heading": "Margin Account"
+    },
+    {
+      "topic": "foreign currency account",
+      "heading": "Foreign Currency Account"
+    },
+    {
+      "topic": "special foreign currency account",
+      "heading": "Special Foreign Currency Account"
+    },
+    {
+      "topic": "Process of opening accounts",
+      "heading": "Process Of Opening Accounts"
+    },
+    {
+      "topic": "Inter bank borrowing from other banks",
+      "heading": "Inter Bank Borrowing From Other Banks"
+    },
+    {
+      "topic": "short term borrowing from NRB",
+      "heading": "Short Term Borrowing From NRB"
+    },
+    {
+      "topic": "Substitutes for vouchers: pay in slip",
+      "heading": "Substitutes For Vouchers: Pay In Slip"
+    },
+    {
+      "topic": "its meaning",
+      "heading": "Its Meaning"
+    },
+    {
+      "topic": "Electronic cheque clearing (ECC)",
+      "heading": "Electronic Cheque Clearing (ECC)"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "classification of costs by function",
+      "heading": "Classification of Costs by Function"
+    },
+    {
+      "topic": "behavior",
+      "heading": "Classification of Costs by Behavior: Fixed, Variable, and Semi-Variable"
+    },
+    {
+      "topic": "controllability",
+      "heading": "Classification of Costs by Controllability"
+    },
+    {
+      "topic": "period",
+      "heading": "Period Costs versus Product Costs"
+    },
+    {
+      "topic": "product cost",
+      "heading": "Product Cost Components and Cost Sheet Structure"
+    },
+    {
+      "topic": "cost segregation methods including two-point",
+      "heading": "Cost Segregation Methods: Two-Point (High-Low) Method"
+    },
+    {
+      "topic": "least squares",
+      "heading": "Cost Segregation Methods: Method of Least Squares Regression"
+    }
+  ]
+}

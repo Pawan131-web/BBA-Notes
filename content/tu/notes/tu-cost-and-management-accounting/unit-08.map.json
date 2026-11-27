@@ -1,0 +1,40 @@
+{
+  "topics": [
+    {
+      "topic": "standard costing",
+      "heading": "Standard Costing Framework and Variance Analysis"
+    },
+    {
+      "topic": "material variances (price",
+      "heading": "Material Cost Variances: Material Price Variance (MPV)"
+    },
+    {
+      "topic": "usage",
+      "heading": "Material Usage (Quantity) Variance (MUV)"
+    },
+    {
+      "topic": "mix",
+      "heading": "Material Mix Variance (MMV)"
+    },
+    {
+      "topic": "yield)",
+      "heading": "Material Yield Variance (MYV)"
+    },
+    {
+      "topic": "labour variances (rate",
+      "heading": "Labour Cost Variances: Labour Rate Variance (LRV)"
+    },
+    {
+      "topic": "efficiency",
+      "heading": "Labour Efficiency Variance (LEV)"
+    },
+    {
+      "topic": "idle time)",
+      "heading": "Labour Idle Time Variance (ITV)"
+    },
+    {
+      "topic": "overhead variance analysis",
+      "heading": "Overhead Variance Analysis: Variable and Fixed Overheads"
+    }
+  ]
+}

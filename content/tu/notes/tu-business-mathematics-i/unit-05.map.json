@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "arithmetic",
+      "heading": "Arithmetic Sequences and Series"
+    },
+    {
+      "topic": "geometric series",
+      "heading": "Geometric Sequences and Series"
+    },
+    {
+      "topic": "compound interest",
+      "heading": "Compound Interest and Annual Percentage Rates"
+    },
+    {
+      "topic": "depreciation",
+      "heading": "Depreciation Methods and Asset Devaluation"
+    },
+    {
+      "topic": "net present value",
+      "heading": "Net Present Value and Investment Appraisal"
+    },
+    {
+      "topic": "internal rate of return",
+      "heading": "Internal Rate of Return and Project Selection"
+    },
+    {
+      "topic": "annuities",
+      "heading": "Annuities, Debt Repayments, and Sinking Funds"
+    },
+    {
+      "topic": "bonds",
+      "heading": "Bonds and Interest Rate Relationships"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "GAAP",
+      "heading": "GAAP and Its Features"
+    },
+    {
+      "topic": "basic accounting concepts",
+      "heading": "Basic Accounting Concepts"
+    },
+    {
+      "topic": "conventions",
+      "heading": "Basic Accounting Conventions"
+    },
+    {
+      "topic": "accrual versus cash accounting",
+      "heading": "Differences between Accrual Basis and Cash Basis of Accounting"
+    },
+    {
+      "topic": "Nepal Accounting Standards (NAS/NFRS)",
+      "heading": "Accounting Standards and NFRS Framework in Nepal"
+    },
+    {
+      "topic": "Differences between Accounting and Accountancy",
+      "heading": "Differences between Accounting and Accountancy"
+    },
+    {
+      "topic": "Concept of NASs, IASs, NFRSs and IFRSs",
+      "heading": "Concept of NASs, IASs, NFRSs and IFRSs"
+    },
+    {
+      "topic": "Disclosures Required as per NFRS",
+      "heading": "Disclosures Required as per NFRS"
+    }
+  ]
+}

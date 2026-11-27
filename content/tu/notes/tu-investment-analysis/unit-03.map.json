@@ -1,0 +1,64 @@
+{
+  "topics": [
+    {
+      "topic": "Concepts of risk",
+      "heading": "Concepts Of Risk"
+    },
+    {
+      "topic": "return",
+      "heading": "Return"
+    },
+    {
+      "topic": "Measuring investment returns: holding period return",
+      "heading": "Measuring Investment Returns: Holding Period Return"
+    },
+    {
+      "topic": "returns over multiple periods",
+      "heading": "Returns Over Multiple Periods"
+    },
+    {
+      "topic": "annualizing rates of return",
+      "heading": "Annualizing Rates Of Return"
+    },
+    {
+      "topic": "expected return",
+      "heading": "Expected Return"
+    },
+    {
+      "topic": "time series of return",
+      "heading": "Time Series Of Return"
+    },
+    {
+      "topic": "Inflation",
+      "heading": "Inflation"
+    },
+    {
+      "topic": "real rates of return",
+      "heading": "Real Rates Of Return"
+    },
+    {
+      "topic": "Measuring risk: variance",
+      "heading": "Measuring Risk: Variance"
+    },
+    {
+      "topic": "standard deviation",
+      "heading": "Standard Deviation"
+    },
+    {
+      "topic": "coefficient of variation",
+      "heading": "Coefficient Of Variation"
+    },
+    {
+      "topic": "Portfolio return",
+      "heading": "Portfolio Return"
+    },
+    {
+      "topic": "risk of a portfolio of risky",
+      "heading": "Risk Of A Portfolio Of Risky"
+    },
+    {
+      "topic": "risk-free assets",
+      "heading": "Risk-free Assets"
+    }
+  ]
+}

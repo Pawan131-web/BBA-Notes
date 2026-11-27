@@ -1,0 +1,16 @@
+{
+  "topics": [
+    {
+      "topic": "introduction",
+      "heading": "Introduction and Nature of the Transportation Problem"
+    },
+    {
+      "topic": "generating initial basic feasible solution",
+      "heading": "Generating Initial Basic Feasible Solutions Using NWCM, LCM, and VAM"
+    },
+    {
+      "topic": "testing optimality condition; Solution of minimization problem (excluding loop formation)",
+      "heading": "Testing Optimality and Solution of Minimization Problems"
+    }
+  ]
+}

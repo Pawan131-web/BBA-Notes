@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "properties of good estimators (consistency",
+      "heading": "Properties of Good Estimators and Consistency"
+    },
+    {
+      "topic": "unbiasedness",
+      "heading": "Unbiasedness in Statistical Estimation"
+    },
+    {
+      "topic": "efficiency",
+      "heading": "Efficiency and Minimum Variance"
+    },
+    {
+      "topic": "sufficiency)",
+      "heading": "Sufficiency of Estimators"
+    },
+    {
+      "topic": "point",
+      "heading": "Point Estimation"
+    },
+    {
+      "topic": "interval estimates",
+      "heading": "Interval Estimates and Margin of Error"
+    },
+    {
+      "topic": "confidence intervals",
+      "heading": "Confidence Intervals for Means and Proportions"
+    },
+    {
+      "topic": "sample size",
+      "heading": "Sample Size Determination"
+    }
+  ]
+}

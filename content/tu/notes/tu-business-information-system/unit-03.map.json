@@ -1,0 +1,16 @@
+{
+  "topics": [
+    {
+      "topic": "Introduction; Managing Data; Database Approach; Big Data; Data Warehouses",
+      "heading": "Managing Data, the Database Approach, and Big Data Architecture"
+    },
+    {
+      "topic": "Data Mart",
+      "heading": "Data Marts and Analytical Data Repositories"
+    },
+    {
+      "topic": "Knowledge Management",
+      "heading": "Knowledge Management Systems and Organizational Learning"
+    }
+  ]
+}

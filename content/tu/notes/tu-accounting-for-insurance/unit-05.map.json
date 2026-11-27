@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "Terms",
+      "heading": "Terms"
+    },
+    {
+      "topic": "techniques used in insurance",
+      "heading": "Techniques Used In Insurance"
+    },
+    {
+      "topic": "their computation",
+      "heading": "Their Computation"
+    },
+    {
+      "topic": "accounting: Underwriting results",
+      "heading": "Accounting: Underwriting Results"
+    },
+    {
+      "topic": "premium register",
+      "heading": "Premium Register"
+    },
+    {
+      "topic": "written premium",
+      "heading": "Written Premium"
+    },
+    {
+      "topic": "earned premium",
+      "heading": "Earned Premium"
+    },
+    {
+      "topic": "catastrophic premium etc",
+      "heading": "Catastrophic Premium Etc"
+    }
+  ]
+}

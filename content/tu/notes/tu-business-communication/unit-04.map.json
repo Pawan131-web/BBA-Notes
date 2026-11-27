@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "writing business messages including memos",
+      "heading": "Writing Business Messages Including Memos"
+    },
+    {
+      "topic": "notices",
+      "heading": "Notices and Agendas"
+    },
+    {
+      "topic": "formal letters",
+      "heading": "Formal Letters and Correspondence"
+    },
+    {
+      "topic": "emails",
+      "heading": "Professional Email Communication"
+    },
+    {
+      "topic": "press releases",
+      "heading": "Press Releases and Media Statements"
+    },
+    {
+      "topic": "business plans",
+      "heading": "Business Plans and Feasibility Documents"
+    },
+    {
+      "topic": "proposals",
+      "heading": "Business Proposals and Bids"
+    },
+    {
+      "topic": "reports",
+      "heading": "Formal Business and Technical Reports"
+    }
+  ]
+}

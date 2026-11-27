@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "balance sheet",
+      "heading": "Balance Sheet and Statement of Financial Position"
+    },
+    {
+      "topic": "profit",
+      "heading": "Statement of Profit and Loss: Operating and Comprehensive Income"
+    },
+    {
+      "topic": "loss account",
+      "heading": "Expense Recognition, Loss Accounting and Tax Measurement"
+    },
+    {
+      "topic": "cash flow statement under conventional formats",
+      "heading": "Cash Flow Statement under Conventional and Modern Formats"
+    },
+    {
+      "topic": "NAS/NFRS frameworks",
+      "heading": "Financial Reporting Architecture under NAS and NFRS"
+    }
+  ]
+}

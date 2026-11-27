@@ -1,0 +1,33 @@
+{
+  "unitNumber": 1,
+  "topics": [
+    {
+      "topic": "Concept of integration",
+      "heading": "Concept of Integration"
+    },
+    {
+      "topic": "Techniques of integration (Standard form",
+      "heading": "Techniques of Integration - Standard Form"
+    },
+    {
+      "topic": "substitution method",
+      "heading": "Integration by Substitution Method"
+    },
+    {
+      "topic": "integration by parts)",
+      "heading": "Integration by Parts"
+    },
+    {
+      "topic": "Integration of algebraic",
+      "heading": "Integration of Algebraic Functions"
+    },
+    {
+      "topic": "logarithmic",
+      "heading": "Integration of Logarithmic Functions"
+    },
+    {
+      "topic": "expon",
+      "heading": "Integration of Exponential Functions and Economic Applications"
+    }
+  ]
+}

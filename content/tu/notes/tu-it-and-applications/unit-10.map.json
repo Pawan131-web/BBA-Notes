@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "digital marketing",
+      "heading": "Digital Marketing and Online Customer Channels"
+    },
+    {
+      "topic": "data warehousing",
+      "heading": "Data Warehousing and Analytical Processing"
+    },
+    {
+      "topic": "big data",
+      "heading": "Big Data Engineering and the Five V Characteristics"
+    },
+    {
+      "topic": "artificial intelligence",
+      "heading": "Artificial Intelligence Foundations and Cognitive Computing"
+    },
+    {
+      "topic": "machine learning",
+      "heading": "Machine Learning Paradigms and Predictive Algorithms"
+    },
+    {
+      "topic": "cloud computing",
+      "heading": "Cloud Computing Service and Deployment Models"
+    },
+    {
+      "topic": "IoT",
+      "heading": "Internet of Things Architecture and Smart Devices"
+    },
+    {
+      "topic": "Web 3.0",
+      "heading": "Web 3.0, Decentralization, and Blockchain Technologies"
+    }
+  ]
+}

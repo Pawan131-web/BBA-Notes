@@ -1,0 +1,48 @@
+{
+  "topics": [
+    {
+      "topic": "Team dynamics",
+      "heading": "Team Dynamics"
+    },
+    {
+      "topic": "collaboration skills",
+      "heading": "Collaboration Skills"
+    },
+    {
+      "topic": "Roles",
+      "heading": "Roles"
+    },
+    {
+      "topic": "responsibilities within a team (Belbin’s team roles)",
+      "heading": "Responsibilities Within A Team (belbin’s Team Roles)"
+    },
+    {
+      "topic": "Conflict management",
+      "heading": "Conflict Management"
+    },
+    {
+      "topic": "problem-solving in teams",
+      "heading": "Problem-solving In Teams"
+    },
+    {
+      "topic": "Leadership theories",
+      "heading": "Leadership Theories"
+    },
+    {
+      "topic": "situational leadership",
+      "heading": "Situational Leadership"
+    },
+    {
+      "topic": "Building trust",
+      "heading": "Building Trust"
+    },
+    {
+      "topic": "accountability",
+      "heading": "Accountability"
+    },
+    {
+      "topic": "influence",
+      "heading": "Influence"
+    }
+  ]
+}

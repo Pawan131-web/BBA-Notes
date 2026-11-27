@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "database concepts",
+      "heading": "Database Concepts and Data Independence"
+    },
+    {
+      "topic": "DBMS architecture",
+      "heading": "DBMS Architecture and Three-Schema Framework"
+    },
+    {
+      "topic": "database versus file systems",
+      "heading": "Database Systems Versus Traditional File Systems"
+    },
+    {
+      "topic": "data models",
+      "heading": "Data Models: Hierarchical, Network, and Relational"
+    },
+    {
+      "topic": "database applications",
+      "heading": "Database Applications and Enterprise Information Systems"
+    }
+  ]
+}

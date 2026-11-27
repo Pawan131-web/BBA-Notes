@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Tribhuvan University",
+    "shortName": "TU",
+    "slug": "tribhuvan-university",
+    "logoUrl": "/tu-logo.svg",
+    "description": "Public university in Nepal offering a four-year, eight-semester Bachelor of Business Administration (BBA) program under the Faculty of Management.",
+    "type": "university"
+  },
+  {
+    "name": "Pokhara University",
+    "shortName": "PU",
+    "slug": "pokhara-university",
+    "logoUrl": "/pu-logo.jpg",
+    "description": "University based in Pokhara, Nepal, offering an eight-semester Bachelor of Business Administration (BBA) program under the Faculty of Management Studies.",
+    "type": "university"
+  },
+  {
+    "name": "Kathmandu University",
+    "shortName": "KU",
+    "slug": "kathmandu-university",
+    "logoUrl": "/ku-logo.svg",
+    "description": "University in Nepal offering a Bachelor of Business Administration (BBA) program through the Kathmandu University School of Management (KUSOM) and affiliated colleges.",
+    "type": "university"
+  },
+  {
+    "name": "Purbanchal University",
+    "shortName": "PU-East",
+    "slug": "purbanchal-university",
+    "logoUrl": "/purbanchal-logo.png",
+    "description": "University based in Biratnagar, Nepal, offering an eight-semester Bachelor of Business Administration (BBA) program under the Faculty of Management Studies.",
+    "type": "university"
+  }
+]

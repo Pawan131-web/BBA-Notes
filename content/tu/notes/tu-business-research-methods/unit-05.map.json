@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "primary",
+      "heading": "Primary Data Sources and Direct Fieldwork"
+    },
+    {
+      "topic": "secondary data sources",
+      "heading": "Secondary Data Sources and Archival Records"
+    },
+    {
+      "topic": "questionnaire design",
+      "heading": "Principles of Questionnaire Design"
+    },
+    {
+      "topic": "interview schedules",
+      "heading": "Structured and Unstructured Interview Schedules"
+    },
+    {
+      "topic": "observation techniques",
+      "heading": "Observational Research Techniques"
+    },
+    {
+      "topic": "fieldwork controls",
+      "heading": "Fieldwork Supervision and Quality Controls"
+    }
+  ]
+}

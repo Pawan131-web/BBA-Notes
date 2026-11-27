@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "contract definition",
+      "heading": "Contract Definition and Legal Concepts"
+    },
+    {
+      "topic": "essential elements",
+      "heading": "Essential Elements of a Valid Contract"
+    },
+    {
+      "topic": "offer",
+      "heading": "Rules Regarding Valid Offer and Proposal"
+    },
+    {
+      "topic": "acceptance",
+      "heading": "Rules Regarding Valid Acceptance"
+    },
+    {
+      "topic": "consideration",
+      "heading": "Doctrine of Lawful Consideration"
+    },
+    {
+      "topic": "free consent",
+      "heading": "Free Consent: Coercion, Undue Influence, Fraud, Misrepresentation, and Mistake"
+    },
+    {
+      "topic": "legality of object",
+      "heading": "Legality of Object and Consideration and Void Agreements"
+    },
+    {
+      "topic": "breach remedies",
+      "heading": "Remedies for Breach of Contract"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "unitNumber": 1,
+  "topics": [
+    {
+      "topic": "database concepts",
+      "heading": "Fundamental Database Concepts"
+    },
+    {
+      "topic": "DBMS architecture",
+      "heading": "DBMS Component Architecture"
+    },
+    {
+      "topic": "three-schema architecture",
+      "heading": "Three-Schema Architecture"
+    },
+    {
+      "topic": "data independence",
+      "heading": "Logical and Physical Data Independence"
+    },
+    {
+      "topic": "database languages",
+      "heading": "Database Languages"
+    },
+    {
+      "topic": "interfaces",
+      "heading": "Database User Interfaces"
+    }
+  ]
+}

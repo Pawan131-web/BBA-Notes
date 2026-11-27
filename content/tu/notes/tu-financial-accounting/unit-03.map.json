@@ -1,0 +1,48 @@
+{
+  "topics": [
+    {
+      "topic": "accounting events",
+      "heading": "Accounting Events of Business: Concept and Types"
+    },
+    {
+      "topic": "accounting equations",
+      "heading": "Accounting Equation for Analyzing Transactions"
+    },
+    {
+      "topic": "debit",
+      "heading": "Debit and Credit Concepts and Rules"
+    },
+    {
+      "topic": "credit rules",
+      "heading": "Debit and Credit Rules and Applications"
+    },
+    {
+      "topic": "journal entries",
+      "heading": "Journal: Concept, Format and Journalizing Entries"
+    },
+    {
+      "topic": "ledger posting",
+      "heading": "Ledger: Concept, Posting and Account Balancing"
+    },
+    {
+      "topic": "trial balance",
+      "heading": "Trial Balance: Concept, Objectives and Limitations"
+    },
+    {
+      "topic": "Opening and Closing Entries",
+      "heading": "Opening and Closing Entries"
+    },
+    {
+      "topic": "Adjusting Entries: Concept and Types",
+      "heading": "Adjusting Entries: Concept and Types"
+    },
+    {
+      "topic": "Prepaid and Outstanding Items",
+      "heading": "Prepaid and Outstanding Items"
+    },
+    {
+      "topic": "Adjusted Trial Balance",
+      "heading": "Adjusted Trial Balance"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "Developing the project network",
+      "heading": "Developing The Project Network"
+    },
+    {
+      "topic": "From work package to network",
+      "heading": "From Work Package To Network"
+    },
+    {
+      "topic": "Constructing a project network",
+      "heading": "Constructing A Project Network"
+    },
+    {
+      "topic": "Activity-on-node (AON) fundamentals",
+      "heading": "Activity-on-node (AON) Fundamentals"
+    },
+    {
+      "topic": "Using the forward",
+      "heading": "Using The Forward"
+    },
+    {
+      "topic": "backward pass information",
+      "heading": "Backward Pass Information"
+    },
+    {
+      "topic": "Extended network techniques to come closer to reality",
+      "heading": "Extended Network Techniques To Come Closer To Reality"
+    }
+  ]
+}

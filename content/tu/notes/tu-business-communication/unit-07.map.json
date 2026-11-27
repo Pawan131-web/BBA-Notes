@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "planning",
+      "heading": "Planning and Career Strategy"
+    },
+    {
+      "topic": "conducting job searches",
+      "heading": "Conducting Job Searches"
+    },
+    {
+      "topic": "writing résumés",
+      "heading": "Writing Professional Résumés"
+    },
+    {
+      "topic": "cover letters",
+      "heading": "Cover Letters and Application Correspondence"
+    },
+    {
+      "topic": "reference preparation",
+      "heading": "Reference Preparation and Recommendation Letters"
+    },
+    {
+      "topic": "mastering group discussions",
+      "heading": "Mastering Group Discussions"
+    },
+    {
+      "topic": "interviews",
+      "heading": "Employment Interviews and Follow-Up"
+    }
+  ]
+}

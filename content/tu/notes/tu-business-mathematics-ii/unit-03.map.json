@@ -1,0 +1,29 @@
+{
+  "unitNumber": 3,
+  "topics": [
+    {
+      "topic": "Introduction to matrices",
+      "heading": "Introduction to Matrices"
+    },
+    {
+      "topic": "types of matrices",
+      "heading": "Types of Matrices"
+    },
+    {
+      "topic": "Operation on matrices: Addition",
+      "heading": "Matrix Operations - Addition and Subtraction"
+    },
+    {
+      "topic": "subtraction of matrices",
+      "heading": "Matrix Subtraction Properties"
+    },
+    {
+      "topic": "Scalar multiplication of a matrix",
+      "heading": "Scalar Multiplication of a Matrix"
+    },
+    {
+      "topic": "Multiplication o",
+      "heading": "Matrix Multiplication and Applications"
+    }
+  ]
+}

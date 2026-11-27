@@ -1,0 +1,21 @@
+{
+  "unitNumber": 6,
+  "topics": [
+    {
+      "topic": "Introduction to difference equations",
+      "heading": "Introduction to Difference Equations"
+    },
+    {
+      "topic": "Solution of first order difference equations (homogeneous",
+      "heading": "Solution of Homogeneous First-Order Difference Equations"
+    },
+    {
+      "topic": "nonhomogeneous)",
+      "heading": "Solution of Nonhomogeneous First-Order Difference Equations"
+    },
+    {
+      "topic": "Economic applications of first order differ",
+      "heading": "Economic Applications of First-Order Difference Equations and Cobweb Model"
+    }
+  ]
+}

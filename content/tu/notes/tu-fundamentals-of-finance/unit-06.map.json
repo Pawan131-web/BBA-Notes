@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "bond characteristics",
+      "heading": "Bond Characteristics and Terminology"
+    },
+    {
+      "topic": "valuation of perpetual",
+      "heading": "Valuation of Perpetual Bonds"
+    },
+    {
+      "topic": "coupon bonds",
+      "heading": "Coupon Bonds Valuation and Pricing"
+    },
+    {
+      "topic": "bond yield calculations (YTM",
+      "heading": "Bond Yield Calculations: Yield to Maturity (YTM)"
+    },
+    {
+      "topic": "YTC",
+      "heading": "Yield to Call (YTC)"
+    },
+    {
+      "topic": "current yield)",
+      "heading": "Current Yield and Capital Gains Yield"
+    },
+    {
+      "topic": "price risk",
+      "heading": "Price Risk and Reinvestment Rate Risk"
+    }
+  ]
+}

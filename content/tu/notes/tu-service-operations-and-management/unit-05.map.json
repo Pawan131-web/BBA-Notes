@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "Concept",
+      "heading": "Concept"
+    },
+    {
+      "topic": "capacity management",
+      "heading": "Capacity Management"
+    },
+    {
+      "topic": "operations planning",
+      "heading": "Operations Planning"
+    },
+    {
+      "topic": "control",
+      "heading": "Control"
+    },
+    {
+      "topic": "managing bottlenecks",
+      "heading": "Managing Bottlenecks"
+    },
+    {
+      "topic": "queues",
+      "heading": "Queues"
+    },
+    {
+      "topic": "managing the capacity zone",
+      "heading": "Managing The Capacity Zone"
+    },
+    {
+      "topic": "benchmarking",
+      "heading": "Benchmarking"
+    }
+  ]
+}

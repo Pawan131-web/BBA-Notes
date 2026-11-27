@@ -1,0 +1,21 @@
+{
+  "unitNumber": 2,
+  "topics": [
+    {
+      "topic": "Linear Inequalities in two variables",
+      "heading": "Linear Inequalities in Two Variables"
+    },
+    {
+      "topic": "Introduction to linear programming problem",
+      "heading": "Introduction to Linear Programming Problem"
+    },
+    {
+      "topic": "Formulation of linear programming problem",
+      "heading": "Formulation of Linear Programming Problems"
+    },
+    {
+      "topic": "Methods of solving linear programin",
+      "heading": "Methods of Solving Linear Programming Problems"
+    }
+  ]
+}

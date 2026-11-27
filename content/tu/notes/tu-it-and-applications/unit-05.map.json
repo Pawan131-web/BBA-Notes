@@ -1,0 +1,24 @@
+{
+  "topics": [
+    {
+      "topic": "networking fundamentals",
+      "heading": "Networking Fundamentals and Data Communication Systems"
+    },
+    {
+      "topic": "transmission media",
+      "heading": "Guided and Unguided Transmission Media"
+    },
+    {
+      "topic": "network topologies",
+      "heading": "Network Topologies and Physical Configurations"
+    },
+    {
+      "topic": "communication protocols",
+      "heading": "Communication Protocols and the OSI/TCP-IP Models"
+    },
+    {
+      "topic": "network hardware",
+      "heading": "Network Hardware and Interconnectivity Devices"
+    }
+  ]
+}

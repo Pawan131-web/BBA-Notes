@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "hypothesis testing steps",
+      "heading": "Steps in Statistical Hypothesis Testing"
+    },
+    {
+      "topic": "significance level",
+      "heading": "Level of Significance and Errors in Testing"
+    },
+    {
+      "topic": "critical region",
+      "heading": "Critical Region and Decision Rules"
+    },
+    {
+      "topic": "one/two-tailed tests",
+      "heading": "One-Tailed and Two-Tailed Hypothesis Tests"
+    },
+    {
+      "topic": "p-value approach",
+      "heading": "The P-Value Approach to Hypothesis Testing"
+    },
+    {
+      "topic": "Z-test for means",
+      "heading": "Z-Test for Single Mean and Difference Between Two Means"
+    },
+    {
+      "topic": "proportions",
+      "heading": "Z-Test for Single Proportion and Two Proportions"
+    },
+    {
+      "topic": "Excel",
+      "heading": "Hypothesis Testing in Microsoft Excel"
+    }
+  ]
+}

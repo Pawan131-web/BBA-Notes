@@ -1,0 +1,40 @@
+{
+  "topics": [
+    {
+      "topic": "Financial distress",
+      "heading": "Financial Distress"
+    },
+    {
+      "topic": "Bankruptcy liquidation",
+      "heading": "Bankruptcy Liquidation"
+    },
+    {
+      "topic": "Bankruptcy reorganization",
+      "heading": "Bankruptcy Reorganization"
+    },
+    {
+      "topic": "Going private",
+      "heading": "Going Private"
+    },
+    {
+      "topic": "leveraged buyouts",
+      "heading": "Leveraged Buyouts"
+    },
+    {
+      "topic": "Leveraged recapitalizations",
+      "heading": "Leveraged Recapitalizations"
+    },
+    {
+      "topic": "Bankruptcy",
+      "heading": "Bankruptcy"
+    },
+    {
+      "topic": "liquidation",
+      "heading": "Liquidation"
+    },
+    {
+      "topic": "reorganization in Nepal",
+      "heading": "Reorganization In Nepal"
+    }
+  ]
+}

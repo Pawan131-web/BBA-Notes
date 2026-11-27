@@ -1,0 +1,48 @@
+{
+  "topics": [
+    {
+      "topic": "Cost management: Direct versus indirect costs",
+      "heading": "Cost Management: Direct Versus Indirect Costs"
+    },
+    {
+      "topic": "recurring versus nonrecurring costs",
+      "heading": "Recurring Versus Nonrecurring Costs"
+    },
+    {
+      "topic": "fixed versus variable costs",
+      "heading": "Fixed Versus Variable Costs"
+    },
+    {
+      "topic": "normal versus expedited costs",
+      "heading": "Normal Versus Expedited Costs"
+    },
+    {
+      "topic": "Cost estimation: Cost estimation methods",
+      "heading": "Cost Estimation: Cost Estimation Methods"
+    },
+    {
+      "topic": "learning curves in cost estimation",
+      "heading": "Learning Curves In Cost Estimation"
+    },
+    {
+      "topic": "Problems with cost estimation",
+      "heading": "Problems With Cost Estimation"
+    },
+    {
+      "topic": "Creating a project budget: top-down budgeting",
+      "heading": "Creating A Project Budget: Top-down Budgeting"
+    },
+    {
+      "topic": "bottom-up budgeting",
+      "heading": "Bottom-up Budgeting"
+    },
+    {
+      "topic": "activity-based costing",
+      "heading": "Activity-based Costing"
+    },
+    {
+      "topic": "Developing budget contingencies",
+      "heading": "Developing Budget Contingencies"
+    }
+  ]
+}

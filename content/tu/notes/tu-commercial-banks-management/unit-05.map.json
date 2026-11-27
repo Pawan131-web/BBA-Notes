@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "Cash management",
+      "heading": "Cash Management"
+    },
+    {
+      "topic": "Security of vault",
+      "heading": "Security Of Vault"
+    },
+    {
+      "topic": "Cash insurance",
+      "heading": "Cash Insurance"
+    },
+    {
+      "topic": "Cash counter",
+      "heading": "Cash Counter"
+    },
+    {
+      "topic": "Roles",
+      "heading": "Roles"
+    },
+    {
+      "topic": "responsibilities of cashier",
+      "heading": "Responsibilities Of Cashier"
+    },
+    {
+      "topic": "Intra-bank",
+      "heading": "Intra-bank"
+    },
+    {
+      "topic": "interbank fund transfer",
+      "heading": "Interbank Fund Transfer"
+    }
+  ]
+}

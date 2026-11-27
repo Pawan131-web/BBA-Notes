@@ -1,0 +1,28 @@
+{
+  "topics": [
+    {
+      "topic": "production functions",
+      "heading": "Production Functions: Short-Run and Long-Run Input Analysis"
+    },
+    {
+      "topic": "Cobb-Douglas models",
+      "heading": "Cobb-Douglas Production Models and Empirical Properties"
+    },
+    {
+      "topic": "laws of return",
+      "heading": "Laws of Return: Variable Proportions and Returns to Scale"
+    },
+    {
+      "topic": "cost curves",
+      "heading": "Cost Curves: Short-Run and Long-Run Derivations and Relationships"
+    },
+    {
+      "topic": "economies of scale",
+      "heading": "Economies and Diseconomies of Scale"
+    },
+    {
+      "topic": "business versus economic profit",
+      "heading": "Business Profit versus Economic Profit Analysis"
+    }
+  ]
+}

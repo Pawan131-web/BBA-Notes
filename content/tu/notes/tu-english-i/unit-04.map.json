@@ -1,0 +1,32 @@
+{
+  "topics": [
+    {
+      "topic": "short stories",
+      "heading": "Short Stories: Narrative Structures and Conflict"
+    },
+    {
+      "topic": "poems",
+      "heading": "Poetic Visions: Metaphor, Tone, and Social Commentary"
+    },
+    {
+      "topic": "essays including Popular Mechanics",
+      "heading": "Essays and Raymond Carver's Popular Mechanics"
+    },
+    {
+      "topic": "The Fly",
+      "heading": "The Fly by Katherine Mansfield: Grief, Power, and Mortality"
+    },
+    {
+      "topic": "The Lunatic",
+      "heading": "The Lunatic by Laxmi Prasad Devkota: Passion, Rebellion, and Genius"
+    },
+    {
+      "topic": "The Clock Tower",
+      "heading": "The Clock Tower by Bhupi Sherchan: Time, Decay, and Inaction"
+    },
+    {
+      "topic": "Allegory of the Cave",
+      "heading": "Allegory of the Cave by Plato: Illusion, Knowledge, and Enlightenment"
+    }
+  ]
+}

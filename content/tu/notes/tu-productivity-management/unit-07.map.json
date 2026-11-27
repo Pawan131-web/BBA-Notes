@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "topic": "Strategic productivity planning",
+      "heading": "Strategic Productivity Planning"
+    },
+    {
+      "topic": "alignment",
+      "heading": "Alignment"
+    },
+    {
+      "topic": "Business Process Reengineering (BPR)",
+      "heading": "Business Process Reengineering (BPR)"
+    },
+    {
+      "topic": "Production Planning",
+      "heading": "Production Planning"
+    },
+    {
+      "topic": "Control (PPC)",
+      "heading": "Control (PPC)"
+    },
+    {
+      "topic": "Forecasting: quantitative",
+      "heading": "Forecasting: Quantitative"
+    },
+    {
+      "topic": "qualitative",
+      "heading": "Qualitative"
+    },
+    {
+      "topic": "AI-based predictive models",
+      "heading": "Ai-based Predictive Models"
+    }
+  ]
+}
