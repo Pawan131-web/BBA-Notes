@@ -141,7 +141,7 @@ export default function CookingComingSoon() {
 
             {/* Instagram */}
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/bbaeasynotes/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"

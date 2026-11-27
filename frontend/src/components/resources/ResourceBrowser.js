@@ -98,6 +98,198 @@ const TU_SEMESTER_SYLLABUS_CATALOG = [
 ];
 
 /**
+ * Pokhara University (PU) BBA Syllabus Catalog
+ * Covers both BBA General and BBA Finance curricula, with high-resolution course structure charts
+ * and semester-by-semester subject breakdowns based on official PU Faculty of Management Studies schemes.
+ */
+const PU_SEMESTER_SYLLABUS_CATALOG = [
+  {
+    id: "pu-syllabus-bba-general-curriculum",
+    name: "BBA General (Full 8-Semester Structure)",
+    semester: 1,
+    allSemesters: true,
+    program: "BBA General",
+    programType: "General Curriculum",
+    badge: "Full 8 Semesters",
+    cover: "/syllabus/pu/bba-general-curriculum.jpg",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "Official Pokhara University BBA 8-semester course structure chart, 126 credit hour distribution, core management and practicum courses.",
+    totalCredits: "126 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-bba-finance-curriculum",
+    name: "BBA Finance (Specialized Curriculum)",
+    semester: 4,
+    allSemesters: true,
+    program: "BBA Finance",
+    programType: "Finance Specialization",
+    badge: "Finance Track",
+    cover: "/syllabus/pu/bba-finance-curriculum.jpg",
+    imageUrl: "/syllabus/pu/bba-finance-curriculum.jpg",
+    url: "/syllabus/pu/bba-finance-curriculum.jpg",
+    description: "Official Pokhara University BBA-Finance specialized course framework chart featuring investment, corporate finance, and banking tracks.",
+    totalCredits: "Specialization Track",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-1",
+    name: "Semester 1",
+    semester: 1,
+    program: "BBA General",
+    cover: "/covers/syllabus/semester-1-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "6 Courses: English, Basic Mathematics, IT for Business, Behavioral Science, Principles of Management, Software Skills Practicum.",
+    subjects: [
+      { code: "ENG 110", name: "English", credits: 3, type: "General" },
+      { code: "MTH 110", name: "Basic Mathematics", credits: 3, type: "Core" },
+      { code: "ICT 110", name: "IT for Business", credits: 3, type: "Core" },
+      { code: "BHS 110", name: "Behavioral Science", credits: 3, type: "Core" },
+      { code: "MGT 111", name: "Principles of Management", credits: 3, type: "Core" },
+      { code: "PRC 110", name: "Software Skills Practicum", credits: 1, type: "Practicum" },
+    ],
+    totalCredits: "16 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-2",
+    name: "Semester 2",
+    semester: 2,
+    program: "BBA General",
+    cover: "/covers/syllabus/semester-2-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "6 Courses: Business Communication, Business Mathematics, Microeconomics, Organizational Behavior, Financial Accounting, Soft Skills Practicum.",
+    subjects: [
+      { code: "BUC 201", name: "Business Communication", credits: 3, type: "General" },
+      { code: "MTH 111", name: "Business Mathematics", credits: 3, type: "Core" },
+      { code: "ECO 110", name: "Introduction to Microeconomics", credits: 3, type: "Core" },
+      { code: "MGT 112", name: "Fundamentals of Organizational Behavior", credits: 3, type: "Core" },
+      { code: "ACC 110", name: "Financial Accounting", credits: 3, type: "Core" },
+      { code: "PRC 111", name: "Soft Skills Practicum", credits: 1, type: "Practicum" },
+    ],
+    totalCredits: "16 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-3",
+    name: "Semester 3",
+    semester: 3,
+    program: "BBA General",
+    cover: "/covers/syllabus/semester-3-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "6 Courses: Business Statistics, Macroeconomics, Cost & Management Accounting, Essentials of Finance, Principles of Marketing, Digital Marketing Practicum.",
+    subjects: [
+      { code: "STT 110", name: "Business Statistics", credits: 3, type: "Core" },
+      { code: "ECO 111", name: "Introduction to Macroeconomics", credits: 3, type: "Core" },
+      { code: "ACC 111", name: "Cost & Management Accounting", credits: 3, type: "Core" },
+      { code: "FIN 110", name: "Essentials of Finance", credits: 3, type: "Core" },
+      { code: "MKT 110", name: "Principles of Marketing", credits: 3, type: "Core" },
+      { code: "PRC 112", name: "Digital Marketing Practicum", credits: 1, type: "Practicum" },
+    ],
+    totalCredits: "16 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-4",
+    name: "Semester 4",
+    semester: 4,
+    program: "BBA General / Finance",
+    cover: "/covers/syllabus/semester-4-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "6 Courses: Data Analysis & Modeling, Business & Society, Business Research Methods, HRM, Financial Management, Academic Writing.",
+    subjects: [
+      { code: "STT 111", name: "Data Analysis and Modeling", credits: 3, type: "Core" },
+      { code: "MGT 113", name: "Business and Society", credits: 3, type: "General" },
+      { code: "RCH 110", name: "Business Research Methods", credits: 3, type: "Core" },
+      { code: "MGT 114", name: "Human Resource Management", credits: 3, type: "Core" },
+      { code: "FIN 111", name: "Introduction to Financial Management", credits: 3, type: "Core" },
+      { code: "PRC 114", name: "Academic Writing", credits: 1, type: "Practicum" },
+    ],
+    totalCredits: "16 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-5",
+    name: "Semester 5",
+    semester: 5,
+    program: "BBA General",
+    cover: "/covers/syllabus/semester-5-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "5 Courses: Entrepreneurship and Innovation, Operations Management, MIS, Project Management, Fintech Practicum.",
+    subjects: [
+      { code: "MGT 115", name: "Entrepreneurship and Innovation", credits: 3, type: "Core" },
+      { code: "MGT 116", name: "Fundamentals of Operations Management", credits: 3, type: "Core" },
+      { code: "MIS 110", name: "Management Information System", credits: 3, type: "Core" },
+      { code: "MGT 117", name: "Project Management", credits: 3, type: "Core" },
+      { code: "PRC 113", name: "Fintech Practicum", credits: 1, type: "Practicum" },
+    ],
+    totalCredits: "13 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-6",
+    name: "Semester 6",
+    semester: 6,
+    program: "BBA General",
+    cover: "/covers/syllabus/semester-6-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "4 Courses: Essentials of e-Business, International Business, Project Work, Business Development Project.",
+    subjects: [
+      { code: "MIS 111", name: "Essentials of e-Business", credits: 3, type: "Core" },
+      { code: "MGT 118", name: "International Business", credits: 3, type: "Core" },
+      { code: "PRJ 110", name: "Project Work", credits: 3, type: "Project" },
+      { code: "PRJ 111", name: "Business Development Project", credits: 3, type: "Project" },
+    ],
+    totalCredits: "12 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-7",
+    name: "Semester 7",
+    semester: 7,
+    program: "BBA General",
+    cover: "/covers/syllabus/semester-7-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "5 Courses: Strategic Management, Business Law, Business Environment, Management of Technology, Community Engagement Project.",
+    subjects: [
+      { code: "MGT 119", name: "Strategic Management", credits: 3, type: "Core" },
+      { code: "LAW 110", name: "Business Law", credits: 3, type: "Core" },
+      { code: "MGT 120", name: "Business Environment", credits: 3, type: "Core" },
+      { code: "MOT 110", name: "Management of Technology", credits: 3, type: "Core" },
+      { code: "PRJ 112", name: "Community Engagement Project", credits: 3, type: "Project" },
+    ],
+    totalCredits: "15 Credit Hours",
+    isPuSyllabus: true,
+  },
+  {
+    id: "pu-syllabus-sem-8",
+    name: "Semester 8",
+    semester: 8,
+    program: "BBA General",
+    cover: "/covers/syllabus/semester-8-syllabus.webp",
+    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
+    url: "/syllabus/pu/bba-general-curriculum.jpg",
+    description: "Practical Immersion: Graduate Internship (INT 110), Report Defense, and Specialization Electives.",
+    subjects: [
+      { code: "INT 110", name: "Internship (Graduation Requirement)", credits: 3, type: "Internship" },
+      { code: "ELC 401", name: "Concentration Elective I", credits: 3, type: "Elective" },
+      { code: "ELC 402", name: "Concentration Elective II", credits: 3, type: "Elective" },
+      { code: "VIV 110", name: "Comprehensive Viva Voce", credits: 3, type: "Evaluation" },
+    ],
+    totalCredits: "12 Credit Hours",
+    isPuSyllabus: true,
+  },
+];
+
+/**
  * TU BBA Semester Questions Catalog
  * Features bespoke high-impact academic volume covers explicitly marking Semesters 1 - 8.
  */
@@ -196,6 +388,17 @@ export default function ResourceBrowser({
   const [papersSummary, setPapersSummary] = useState(initialPapersSummary);
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState(null);
+  const [puModalItem, setPuModalItem] = useState(null);
+
+  // Close PU modal on Escape key
+  useEffect(() => {
+    if (!puModalItem) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setPuModalItem(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [puModalItem]);
 
   // Synchronize papers summary for active university in past questions mode
   useEffect(() => {
@@ -352,13 +555,19 @@ export default function ResourceBrowser({
       dbItems.map((item) => normalizeResourceUrl(item.url)).filter(Boolean),
     );
 
-    // 3. Static catalog entries: only apply for Tribhuvan University (or when no university filter is set)
+    // 3. Static catalog entries: TU and PU support
     let staticItems = [];
     if (!selectedUniObj || selectedUniObj.slug === "tribhuvan-university") {
-      staticItems = baseCatalog
+      // If user is searching specifically for Pokhara University or PU while on "All Universities"
+      const isPuSearch = !selectedUniObj && type === "syllabus" && urlSearch && 
+        (urlSearch.toLowerCase().includes("pokhara") || urlSearch.toLowerCase().includes("pu"));
+
+      const catalogToUse = isPuSearch ? PU_SEMESTER_SYLLABUS_CATALOG : baseCatalog;
+
+      staticItems = catalogToUse
         .filter((item) => {
           // Semester filter
-          if (selectedSemester && String(item.semester) !== selectedSemester) {
+          if (selectedSemester && String(item.semester) !== selectedSemester && !item.allSemesters) {
             return false;
           }
           // Search filter
@@ -369,12 +578,42 @@ export default function ResourceBrowser({
 
             const matchesName = item.name.toLowerCase().includes(q);
             const matchesNum = targetNum !== null && item.semester === targetNum;
-            if (!matchesName && !matchesNum) return false;
+            const matchesDesc = item.description?.toLowerCase().includes(q);
+            const matchesSubjects = item.subjects?.some(
+              (s) => s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)
+            );
+            if (!matchesName && !matchesNum && !matchesDesc && !matchesSubjects) return false;
           }
           return true;
         })
         .filter((item) => {
           // De-duplicate: If database already has an entry with the same normalized URL, skip static entry
+          return !dbNormalizedUrls.has(normalizeResourceUrl(item.url));
+        });
+    } else if (selectedUniObj.slug === "pokhara-university" && type === "syllabus") {
+      staticItems = PU_SEMESTER_SYLLABUS_CATALOG
+        .filter((item) => {
+          // Semester filter
+          if (selectedSemester && String(item.semester) !== selectedSemester && !item.allSemesters) {
+            return false;
+          }
+          // Search filter
+          if (urlSearch) {
+            const q = urlSearch.toLowerCase().trim();
+            const numMatch = q.match(/\b([1-8])\b/) || q.match(/([1-8])/);
+            const targetNum = numMatch ? parseInt(numMatch[1], 10) : null;
+
+            const matchesName = item.name.toLowerCase().includes(q);
+            const matchesNum = targetNum !== null && item.semester === targetNum;
+            const matchesDesc = item.description?.toLowerCase().includes(q);
+            const matchesSubjects = item.subjects?.some(
+              (s) => s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)
+            );
+            if (!matchesName && !matchesNum && !matchesDesc && !matchesSubjects) return false;
+          }
+          return true;
+        })
+        .filter((item) => {
           return !dbNormalizedUrls.has(normalizeResourceUrl(item.url));
         });
     }
@@ -676,7 +915,17 @@ export default function ResourceBrowser({
                           <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#12264F] transition-colors leading-snug">
                             {item.name}
                           </h3>
-                          {item.isFromDb ? (
+                          {item.isPuSyllabus ? (
+                            <div className="mt-2 space-y-1">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                                Pokhara University {item.program ? `· ${item.program}` : ""}
+                              </span>
+                              <p className="text-xs text-slate-500 font-medium">
+                                {item.totalCredits}
+                                {Array.isArray(item.subjects) ? ` • ${item.subjects.length} Courses` : ""}
+                              </p>
+                            </div>
+                          ) : item.isFromDb ? (
                             <p className="text-xs text-slate-500 font-medium mt-1">
                               {item.type === "model_paper"
                                 ? "Model Question Paper"
@@ -703,7 +952,29 @@ export default function ResourceBrowser({
                       {/* 3. CARD FOOTER: ACTION BUTTON & QUICK CROSS-LINK    */}
                       {/* ==================================================== */}
                       <div className="p-5 pt-0 flex flex-col gap-2">
-                        {item.isFromDb && hasSafeUrl ? (
+                        {item.isPuSyllabus ? (
+                          <div className="flex flex-col gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setPuModalItem(item)}
+                              className="w-full py-2.5 px-3 rounded-xl bg-[#12264F] hover:bg-[#0E1E45] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-2xs group-hover:shadow-md cursor-pointer"
+                            >
+                              <span>Explore Syllabus &amp; Structure</span>
+                              <span aria-hidden="true">&rarr;</span>
+                            </button>
+                            {item.imageUrl && (
+                              <a
+                                href={item.imageUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                              >
+                                <span>View Official Chart</span>
+                                <span aria-hidden="true">&nearr;</span>
+                              </a>
+                            )}
+                          </div>
+                        ) : item.isFromDb && hasSafeUrl ? (
                           <a
                             href={item.url}
                             target="_blank"
@@ -875,6 +1146,152 @@ export default function ResourceBrowser({
                 onResetFilters={handleReset}
                 totalResultsCount={displayedItems.length}
               />
+            </div>
+          </div>
+        </div>
+      )}
+      {/* ============================================================== */}
+      {/* POKHARA UNIVERSITY (PU) SYLLABUS & STRUCTURE MODAL            */}
+      {/* ============================================================== */}
+      {puModalItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xs overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pu-modal-title"
+          onClick={() => setPuModalItem(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl bg-white border border-slate-200 rounded-3xl shadow-2xl text-slate-900 font-sans overflow-hidden my-auto max-h-[92vh] flex flex-col"
+          >
+            {/* Modal Header */}
+            <div className="p-5 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4 bg-slate-50/90">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">
+                    Pokhara University
+                  </span>
+                  {puModalItem.program && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-xs font-semibold">
+                      {puModalItem.program}
+                    </span>
+                  )}
+                  {puModalItem.totalCredits && (
+                    <span className="text-xs text-slate-500 font-medium">
+                      • {puModalItem.totalCredits}
+                    </span>
+                  )}
+                </div>
+                <h2 id="pu-modal-title" className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  {puModalItem.name}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  {puModalItem.description}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPuModalItem(null)}
+                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center text-sm font-bold transition-colors cursor-pointer shrink-0"
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
+              {/* Course list if semester */}
+              {Array.isArray(puModalItem.subjects) && puModalItem.subjects.length > 0 && (
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center justify-between">
+                    <span>Courses in this Semester ({puModalItem.subjects.length})</span>
+                    <span className="font-normal text-slate-400 lowercase">subject breakdown</span>
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {puModalItem.subjects.map((sub, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3 rounded-xl border border-slate-200/90 bg-slate-50/60 flex items-center justify-between gap-3 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all"
+                      >
+                        <div className="min-w-0">
+                          <span className="text-xs font-mono font-bold text-blue-700 block">
+                            {sub.code}
+                          </span>
+                          <span className="text-xs sm:text-[13px] font-semibold text-slate-900 block truncate">
+                            {sub.name}
+                          </span>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="text-xs font-bold text-slate-800 block">
+                            {sub.credits} {sub.credits === 1 ? "Cr" : "Credits"}
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-medium block">
+                            {sub.type}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Official Structure Chart Image */}
+              {puModalItem.imageUrl && (
+                <div>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Official Pokhara University Curriculum Chart
+                    </h3>
+                    <a
+                      href={puModalItem.imageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-bold text-blue-700 hover:text-blue-900 hover:underline flex items-center gap-1"
+                    >
+                      <span>Open Full Size in New Tab</span>
+                      <span aria-hidden="true">&nearr;</span>
+                    </a>
+                  </div>
+                  <div className="relative w-full rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 flex items-center justify-center p-2 sm:p-4">
+                    <img
+                      src={puModalItem.imageUrl}
+                      alt={`${puModalItem.name} Official Chart`}
+                      className="max-h-[500px] w-auto max-w-full object-contain rounded-lg shadow-xs"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-blue-950 text-xs leading-relaxed">
+                <strong>Curriculum Overview:</strong> Pokhara University BBA requires completion of 126 credit hours across 8 semesters, combining foundational management disciplines, concentration electives, and graduate internships.
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-3">
+              {puModalItem.imageUrl && (
+                <a
+                  href={puModalItem.imageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+                >
+                  <svg className="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  <span>Open Full Resolution Chart</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setPuModalItem(null)}
+                className="ml-auto px-5 py-2.5 rounded-xl bg-[#12264F] hover:bg-[#0E1E45] text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Done
+              </button>
             </div>
           </div>
         </div>

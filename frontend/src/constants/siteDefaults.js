@@ -30,9 +30,9 @@ export const DEFAULT_CONTACT = {
   email: "bbaeasynotess@gmail.com",
   telegramUrl: "https://t.me/bbaeasynotes",
   whatsappUrl: null,
-  facebookUrl: null,
-  instagramUrl: "https://instagram.com",
-  youtubeUrl: "https://youtube.com",
+  facebookUrl: "https://www.facebook.com/bba.easy.notes/",
+  instagramUrl: "https://www.instagram.com/bbaeasynotes/",
+  youtubeUrl: "https://www.youtube.com/@BBAEasyNotes",
 };
 
 export const DEFAULT_FEATURE_FLAGS = {

@@ -262,10 +262,12 @@ export default function Footer({ content }) {
     Array.isArray(content?.linkGroups?.[0]?.links) && content.linkGroups[0].links.length > 0
       ? content.linkGroups[0].links
       : [
-          { name: "Chapter Notes", href: "/resources?type=notes" },
-          { name: "Syllabus Outlines", href: "/resources?type=syllabus" },
-          { name: "Past Question Papers", href: "/resources?type=past_paper" },
+          { name: "Subject Notes & Units", href: "/notes" },
+          { name: "Syllabus Outlines", href: "/resources/syllabus" },
+          { name: "Past Question Papers", href: "/resources/past-questions" },
           { name: "Model Question Sets", href: "/resources?type=model_paper" },
+          { name: "SGPA / CGPA Calculator", href: "/result" },
+          { name: "All Study Resources", href: "/resources" },
         ];
 
   const universityLinks =
@@ -276,6 +278,8 @@ export default function Footer({ content }) {
           { name: "Pokhara University (PU)", href: "/notes?university=pokhara-university" },
           { name: "Kathmandu University (KU)", href: "/notes?university=kathmandu-university" },
           { name: "Purbanchal University (PU)", href: "/notes?university=purbanchal-university" },
+          { name: "BBA Colleges Directory", href: "/colleges" },
+          { name: "Universities in Nepal", href: "/universities" },
         ];
 
   const pageFlags = settings.pageFlags || DEFAULT_PAGE_FLAGS;
@@ -284,10 +288,12 @@ export default function Footer({ content }) {
     Array.isArray(content?.linkGroups?.[2]?.links) && content.linkGroups[2].links.length > 0
       ? content.linkGroups[2].links
       : [
-          { name: "BBA Curriculum", href: "/about-bba" },
-          ...(pageFlags.results !== false ? [{ name: "Board Results Hub", href: "/results" }] : []),
-          { name: "About Our Mission", href: "/about-us" },
-          ...(pageFlags.noticeBoard !== false ? [{ name: "Notice Board", href: "/#notice-board", opensNoticeBoard: true }] : []),
+          { name: "BBA Curriculum Guide", href: "/about-bba" },
+          ...(pageFlags.results !== false ? [{ name: "Board Results Portal", href: "/results" }] : []),
+          { name: "Student Community", href: "/community" },
+          { name: "About BBA Easy Notes", href: "/about-us" },
+          { name: "Support Our Mission", href: "/support" },
+          ...(pageFlags.noticeBoard !== false ? [{ name: "Campus Notice Board", href: "/#notice-board", opensNoticeBoard: true }] : []),
         ];
 
   const mission =
@@ -299,6 +305,11 @@ export default function Footer({ content }) {
       : ["Bagbazar & Putalisadak, Kathmandu", "Bagmati Province, Nepal"];
   const phone = content?.phone || "(+977) 980-0000000";
 
+  const instagramUrl = contact.instagramUrl || DEFAULT_CONTACT.instagramUrl || "https://www.instagram.com/bbaeasynotes/";
+  const facebookUrl = contact.facebookUrl || DEFAULT_CONTACT.facebookUrl || "https://www.facebook.com/bba.easy.notes/";
+  const youtubeUrl = contact.youtubeUrl || DEFAULT_CONTACT.youtubeUrl || "https://www.youtube.com/@BBAEasyNotes";
+  const telegramUrl = contact.telegramUrl || DEFAULT_CONTACT.telegramUrl || "https://t.me/bbaeasynotes";
+
   return (
     <>
       <footer className="relative bg-[#0A0D14] text-white overflow-hidden selection:bg-yellow selection:text-navy border-t border-white/10 font-sans">
@@ -307,19 +318,19 @@ export default function Footer({ content }) {
         <div className="absolute top-0 left-1/3 -translate-y-1/2 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 translate-y-1/3 w-80 h-80 bg-yellow/5 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-18 pb-6 sm:pb-8 relative z-10">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-9 sm:pt-11 pb-4 sm:pb-5 relative z-10">
           
           {/* ============================================================== */}
           {/* TOP SECTION: BRAND INFO + CLEAN 3-COLUMN NAVIGATION           */}
           {/* ============================================================== */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-7 sm:pb-8">
             
-            {/* LEFT SIDE: Brand Logo, Social Icons & Contact Info (lg:col-span-5) */}
-            <div className="lg:col-span-5 space-y-6">
+            {/* LEFT SIDE: Brand Logo, Social Icons & Contact Info (lg:col-span-4) */}
+            <div className="lg:col-span-4 space-y-4">
               
               {/* Logo */}
               <Link href="/" className="inline-block group" title="BBA Easy Notes">
-                <div className="relative h-9 sm:h-10 w-44">
+                <div className="relative h-8 sm:h-9 w-44">
                   <Image
                     src="/bbaeasynoteslogo-white.png"
                     alt="BBA Easy Notes"
@@ -331,15 +342,15 @@ export default function Footer({ content }) {
               </Link>
 
               {/* Social Media Circular Outline Buttons */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 {/* Instagram */}
-                {contact.instagramUrl && (
+                {instagramUrl && (
                   <a
-                    href={contact.instagramUrl}
+                    href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="w-10 h-10 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -347,29 +358,29 @@ export default function Footer({ content }) {
                   </a>
                 )}
 
-                {/* X (Twitter) */}
-                {(contact.twitterUrl || contact.xUrl) && (
+                {/* Facebook */}
+                {facebookUrl && (
                   <a
-                    href={contact.twitterUrl || contact.xUrl}
+                    href={facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="X"
-                    className="w-10 h-10 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                    aria-label="Facebook"
+                    className="w-9 h-9 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                     </svg>
                   </a>
                 )}
 
                 {/* YouTube */}
-                {contact.youtubeUrl && (
+                {youtubeUrl && (
                   <a
-                    href={contact.youtubeUrl}
+                    href={youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
-                    className="w-10 h-10 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
@@ -378,58 +389,28 @@ export default function Footer({ content }) {
                 )}
 
                 {/* Telegram / Community */}
-                {contact.telegramUrl && (
+                {telegramUrl && (
                   <a
-                    href={contact.telegramUrl}
+                    href={telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Telegram"
-                    className="w-10 h-10 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
                     </svg>
                   </a>
                 )}
-
-                {/* Facebook */}
-                {contact.facebookUrl && (
-                  <a
-                    href={contact.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                    className="w-10 h-10 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-                  >
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                    </svg>
-                  </a>
-                )}
-
-                {/* WhatsApp */}
-                {contact.whatsappUrl && (
-                  <a
-                    href={contact.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp"
-                    className="w-10 h-10 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-white hover:bg-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-                  >
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                      <path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.1-.476-.15-.676.15-.2.301-.776.978-.952 1.178-.175.2-.35.226-.651.075-.301-.15-1.272-.469-2.423-1.495-.896-.799-1.501-1.787-1.677-2.088-.175-.301-.019-.464.132-.614.136-.135.301-.35.452-.526.15-.175.2-.301.301-.501.101-.2.05-.376-.025-.526-.075-.15-.676-1.63-.927-2.235-.244-.589-.493-.509-.676-.519-.175-.01-.376-.01-.577-.01-.2 0-.526.075-.802.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.229 3.109.15.2 2.121 3.239 5.14 4.542.718.31 1.279.495 1.716.634.721.23 1.378.197 1.897.12.578-.087 1.78-.727 2.031-1.43.251-.702.251-1.304.175-1.43-.075-.125-.276-.2-.577-.35zM12 2.163c-5.467 0-9.917 4.45-9.917 9.917 0 1.748.455 3.454 1.319 4.962L2 22l5.068-1.33c1.46.797 3.104 1.218 4.78 1.218 5.467 0 9.917-4.45 9.917-9.917 0-5.467-4.45-9.917-9.917-9.917z" />
-                    </svg>
-                  </a>
-                )}
               </div>
 
               {/* Physical Location & Contact Info */}
-              <div className="space-y-1.5 text-xs sm:text-[13px] text-slate-400 font-normal leading-relaxed pt-1">
+              <div className="space-y-1 text-[13px] sm:text-[13.5px] text-slate-400 font-normal leading-relaxed pt-1">
                 {locationLines.map((line, idx) => (
                   <p key={idx}>{line}</p>
                 ))}
                 {contact.email && (
-                  <p className="pt-1 text-slate-300 font-medium hover:text-white transition-colors">
+                  <p className="pt-0.5 text-slate-300 font-medium hover:text-white transition-colors">
                     <a href={`mailto:${contact.email}`}>{contact.email}</a>
                   </p>
                 )}
@@ -440,15 +421,15 @@ export default function Footer({ content }) {
 
             </div>
 
-            {/* RIGHT SIDE: 3 Clean Minimal Columns (lg:col-span-7) */}
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-6 pt-2 lg:pt-0">
+            {/* RIGHT SIDE: 3 Clean Minimal Columns (lg:col-span-8) */}
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 pt-2 lg:pt-0">
               
               {/* Column 1: STUDY */}
-              <div className="space-y-3.5">
-                <span className="text-[11px] font-bold text-white tracking-widest uppercase block">
+              <div className="space-y-3">
+                <span className="text-[12px] sm:text-[13px] font-bold text-white tracking-wider uppercase block">
                   STUDY
                 </span>
-                <ul className="space-y-2.5 text-xs sm:text-[13px]">
+                <ul className="space-y-2 text-[13.5px] sm:text-[14px]">
                   {studyLinks.map((item) => (
                     <li key={item.name}>
                       <Link
@@ -463,11 +444,11 @@ export default function Footer({ content }) {
               </div>
 
               {/* Column 2: UNIVERSITIES */}
-              <div className="space-y-3.5">
-                <span className="text-[11px] font-bold text-white tracking-widest uppercase block">
+              <div className="space-y-3">
+                <span className="text-[12px] sm:text-[13px] font-bold text-white tracking-wider uppercase block">
                   UNIVERSITIES
                 </span>
-                <ul className="space-y-2.5 text-xs sm:text-[13px]">
+                <ul className="space-y-2 text-[13.5px] sm:text-[14px]">
                   {universityLinks.map((item) => (
                     <li key={item.name}>
                       <Link
@@ -482,11 +463,11 @@ export default function Footer({ content }) {
               </div>
 
               {/* Column 3: EXPLORE */}
-              <div className="space-y-3.5 col-span-2 sm:col-span-1">
-                <span className="text-[11px] font-bold text-white tracking-widest uppercase block">
+              <div className="space-y-3 col-span-2 sm:col-span-1">
+                <span className="text-[12px] sm:text-[13px] font-bold text-white tracking-wider uppercase block">
                   EXPLORE
                 </span>
-                <ul className="space-y-2.5 text-xs sm:text-[13px]">
+                <ul className="space-y-2 text-[13.5px] sm:text-[14px]">
                   {exploreLinks.map((item) => (
                     <li key={item.name}>
                       {item.opensNoticeBoard ? (
@@ -497,7 +478,7 @@ export default function Footer({ content }) {
                               new CustomEvent("open-floating-notice-board")
                             );
                           }}
-                          className="text-slate-400 hover:text-white transition-colors duration-150 inline-block py-0.5 cursor-pointer"
+                          className="text-slate-400 hover:text-white transition-colors duration-150 inline-block py-0.5 cursor-pointer text-left"
                         >
                           {item.name}
                         </button>
@@ -521,7 +502,7 @@ export default function Footer({ content }) {
           {/* ============================================================== */}
           {/* DIVIDER LINE WITH RIGHT-DOCKED PILL BUTTON ("Send a Message")   */}
           {/* ============================================================== */}
-          <div className="relative w-full border-t border-white/15 my-6 sm:my-8 flex items-center justify-end">
+          <div className="relative w-full border-t border-white/15 my-4 sm:my-5 flex items-center justify-end">
             <button
               type="button"
               onClick={() => setIsMessageModalOpen(true)}
@@ -543,7 +524,7 @@ export default function Footer({ content }) {
           {/* ============================================================== */}
           {/* MIDDLE ROW: Short Mission Statement & Legal Links               */}
           {/* ============================================================== */}
-          <div className="pt-4 pb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs sm:text-[13px]">
+          <div className="pt-3 pb-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-[13px] sm:text-[13.5px]">
             
             {/* Mission Statement */}
             <p className="text-slate-400 font-normal leading-relaxed max-w-xl">
@@ -551,7 +532,7 @@ export default function Footer({ content }) {
             </p>
 
             {/* Uppercase Legal Links */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] sm:text-xs font-semibold text-slate-400 tracking-wider uppercase shrink-0">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs font-semibold text-slate-400 tracking-wider uppercase shrink-0">
               <Link href="/privacy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>
@@ -573,7 +554,7 @@ export default function Footer({ content }) {
           </div>
 
           {/* Copyright notice line */}
-          <div className="pt-2 pb-6 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+          <div className="pt-3 pb-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
             <p>© <CurrentYear /> BBA Easy Notes. Handcrafted for BBA Students in Nepal 🇳🇵</p>
             <p className="text-slate-400 font-mono text-[11px]">v2.6 · 2026 Ready</p>
           </div>
@@ -581,11 +562,10 @@ export default function Footer({ content }) {
         </div>
 
         {/* ============================================================== */}
-        {/* GIANT ARCHITECTURAL BRAND WATERMARK TYPOGRAPHY ALONG THE BOTTOM */}
-        {/* Matches reference screenshot ("ente. - mome")                  */}
+        {/* COMPACT ARCHITECTURAL BRAND WATERMARK TYPOGRAPHY                */}
         {/* ============================================================== */}
-        <div className="w-full overflow-hidden select-none pointer-events-none -mb-3 sm:-mb-6 md:-mb-10 lg:-mb-14 text-center">
-          <span className="text-[54px] sm:text-[88px] md:text-[124px] lg:text-[168px] xl:text-[208px] 2xl:text-[230px] font-black tracking-tighter text-white/[0.045] sm:text-white/[0.055] leading-none uppercase whitespace-nowrap block">
+        <div className="w-full overflow-hidden select-none pointer-events-none -mb-2 sm:-mb-3 md:-mb-5 text-center">
+          <span className="text-[32px] sm:text-[48px] md:text-[68px] lg:text-[96px] xl:text-[112px] font-black tracking-tighter text-white/[0.045] sm:text-white/[0.055] leading-none uppercase whitespace-nowrap block">
             bbaeasynotes
           </span>
         </div>

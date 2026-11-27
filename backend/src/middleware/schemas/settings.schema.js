@@ -205,11 +205,11 @@ export const SETTINGS_DEFAULTS = {
   },
   contact: {
     email: 'bbaeasynotess@gmail.com',
-    telegramUrl: null,
+    telegramUrl: 'https://t.me/bbaeasynotes',
     whatsappUrl: null,
-    facebookUrl: null,
-    instagramUrl: null,
-    youtubeUrl: null,
+    facebookUrl: 'https://www.facebook.com/bba.easy.notes/',
+    instagramUrl: 'https://www.instagram.com/bbaeasynotes/',
+    youtubeUrl: 'https://www.youtube.com/@BBAEasyNotes',
   },
   featureFlags: {
     contactFormEnabled: true,
