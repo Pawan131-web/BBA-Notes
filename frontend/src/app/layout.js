@@ -16,6 +16,8 @@ import {
   getMetadataBase,
 } from "@/lib/metadata";
 
+export const instant = false;
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,
