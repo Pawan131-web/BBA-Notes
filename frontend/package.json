@@ -10,7 +10,7 @@
     "check-book-images": "node scripts/checkBookImages.mjs",
     "audit:content": "node scripts/auditContent.mjs",
     "test:e2e": "playwright test",
-    "test:e2e:admin": "playwright test e2e/admin --config=playwright.admin.config.js",
+    "test:e2e:admin": "playwright test --config=playwright.admin.config.js",
     "start": "next start",
     "lint": "eslint"
   },

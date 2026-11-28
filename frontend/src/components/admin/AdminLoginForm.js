@@ -45,10 +45,21 @@ export default function AdminLoginForm() {
 
   const otpInputRef = useRef(null);
 
-  // Immediately strip any leaked query parameters from the browser address bar on mount
+  // Strip query parameters on mount and persist gate cookie for admin ease
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.search) {
-      window.history.replaceState({}, document.title, window.location.pathname);
+    if (typeof window !== "undefined") {
+      const search = window.location.search;
+      if (
+        search.includes("gate=") ||
+        search.includes("access=") ||
+        search.includes("key=")
+      ) {
+        document.cookie =
+          "admin_gate=granted; path=/; max-age=2592000; SameSite=Lax";
+      }
+      if (search) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
     }
   }, []);
 

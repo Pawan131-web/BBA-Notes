@@ -17,11 +17,12 @@ export const SOCIAL_IMAGE = {
 };
 
 export function getMetadataBase() {
-  const raw = (process.env.SITE_URL || "http://localhost:3000").trim();
+  const fallback = process.env.NODE_ENV === "production" ? "https://bbaeasynotes.com" : "http://localhost:3000";
+  const raw = (process.env.SITE_URL || fallback).trim();
   try {
     return new URL(raw);
   } catch {
-    return new URL("http://localhost:3000");
+    return new URL("https://bbaeasynotes.com");
   }
 }
 

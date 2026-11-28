@@ -2,7 +2,7 @@ import { getSubjects, getSettings, getPapersSummary } from "@/lib/api";
 import papersManifest from "@/data/papers.manifest.json";
 
 export default async function sitemap() {
-  const siteUrl = (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const siteUrl = (process.env.SITE_URL || "https://bbaeasynotes.com").replace(/\/+$/, "");
 
   let noindexPaths = new Set();
   try {

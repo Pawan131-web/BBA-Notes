@@ -9,6 +9,7 @@ import { UNIVERSITIES } from "@/constants/universities";
 import ResourceFilterPanel from "@/components/resources/ResourceFilterPanel";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
+import PuSyllabusView from "@/components/resources/PuSyllabusView";
 import papersManifest from "@/data/papers.manifest.json";
 import { mergeSummaryCounts } from "@/lib/papersMerge";
 
@@ -131,160 +132,6 @@ const PU_SEMESTER_SYLLABUS_CATALOG = [
     url: "/syllabus/pu/bba-finance-curriculum.jpg",
     description: "Official Pokhara University BBA-Finance specialized course framework chart featuring investment, corporate finance, and banking tracks.",
     totalCredits: "Specialization Track",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-1",
-    name: "Semester 1",
-    semester: 1,
-    program: "BBA General",
-    cover: "/covers/syllabus/semester-1-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "6 Courses: English, Basic Mathematics, IT for Business, Behavioral Science, Principles of Management, Software Skills Practicum.",
-    subjects: [
-      { code: "ENG 110", name: "English", credits: 3, type: "General" },
-      { code: "MTH 110", name: "Basic Mathematics", credits: 3, type: "Core" },
-      { code: "ICT 110", name: "IT for Business", credits: 3, type: "Core" },
-      { code: "BHS 110", name: "Behavioral Science", credits: 3, type: "Core" },
-      { code: "MGT 111", name: "Principles of Management", credits: 3, type: "Core" },
-      { code: "PRC 110", name: "Software Skills Practicum", credits: 1, type: "Practicum" },
-    ],
-    totalCredits: "16 Credit Hours",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-2",
-    name: "Semester 2",
-    semester: 2,
-    program: "BBA General",
-    cover: "/covers/syllabus/semester-2-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "6 Courses: Business Communication, Business Mathematics, Microeconomics, Organizational Behavior, Financial Accounting, Soft Skills Practicum.",
-    subjects: [
-      { code: "BUC 201", name: "Business Communication", credits: 3, type: "General" },
-      { code: "MTH 111", name: "Business Mathematics", credits: 3, type: "Core" },
-      { code: "ECO 110", name: "Introduction to Microeconomics", credits: 3, type: "Core" },
-      { code: "MGT 112", name: "Fundamentals of Organizational Behavior", credits: 3, type: "Core" },
-      { code: "ACC 110", name: "Financial Accounting", credits: 3, type: "Core" },
-      { code: "PRC 111", name: "Soft Skills Practicum", credits: 1, type: "Practicum" },
-    ],
-    totalCredits: "16 Credit Hours",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-3",
-    name: "Semester 3",
-    semester: 3,
-    program: "BBA General",
-    cover: "/covers/syllabus/semester-3-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "6 Courses: Business Statistics, Macroeconomics, Cost & Management Accounting, Essentials of Finance, Principles of Marketing, Digital Marketing Practicum.",
-    subjects: [
-      { code: "STT 110", name: "Business Statistics", credits: 3, type: "Core" },
-      { code: "ECO 111", name: "Introduction to Macroeconomics", credits: 3, type: "Core" },
-      { code: "ACC 111", name: "Cost & Management Accounting", credits: 3, type: "Core" },
-      { code: "FIN 110", name: "Essentials of Finance", credits: 3, type: "Core" },
-      { code: "MKT 110", name: "Principles of Marketing", credits: 3, type: "Core" },
-      { code: "PRC 112", name: "Digital Marketing Practicum", credits: 1, type: "Practicum" },
-    ],
-    totalCredits: "16 Credit Hours",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-4",
-    name: "Semester 4",
-    semester: 4,
-    program: "BBA General / Finance",
-    cover: "/covers/syllabus/semester-4-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "6 Courses: Data Analysis & Modeling, Business & Society, Business Research Methods, HRM, Financial Management, Academic Writing.",
-    subjects: [
-      { code: "STT 111", name: "Data Analysis and Modeling", credits: 3, type: "Core" },
-      { code: "MGT 113", name: "Business and Society", credits: 3, type: "General" },
-      { code: "RCH 110", name: "Business Research Methods", credits: 3, type: "Core" },
-      { code: "MGT 114", name: "Human Resource Management", credits: 3, type: "Core" },
-      { code: "FIN 111", name: "Introduction to Financial Management", credits: 3, type: "Core" },
-      { code: "PRC 114", name: "Academic Writing", credits: 1, type: "Practicum" },
-    ],
-    totalCredits: "16 Credit Hours",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-5",
-    name: "Semester 5",
-    semester: 5,
-    program: "BBA General",
-    cover: "/covers/syllabus/semester-5-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "5 Courses: Entrepreneurship and Innovation, Operations Management, MIS, Project Management, Fintech Practicum.",
-    subjects: [
-      { code: "MGT 115", name: "Entrepreneurship and Innovation", credits: 3, type: "Core" },
-      { code: "MGT 116", name: "Fundamentals of Operations Management", credits: 3, type: "Core" },
-      { code: "MIS 110", name: "Management Information System", credits: 3, type: "Core" },
-      { code: "MGT 117", name: "Project Management", credits: 3, type: "Core" },
-      { code: "PRC 113", name: "Fintech Practicum", credits: 1, type: "Practicum" },
-    ],
-    totalCredits: "13 Credit Hours",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-6",
-    name: "Semester 6",
-    semester: 6,
-    program: "BBA General",
-    cover: "/covers/syllabus/semester-6-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "4 Courses: Essentials of e-Business, International Business, Project Work, Business Development Project.",
-    subjects: [
-      { code: "MIS 111", name: "Essentials of e-Business", credits: 3, type: "Core" },
-      { code: "MGT 118", name: "International Business", credits: 3, type: "Core" },
-      { code: "PRJ 110", name: "Project Work", credits: 3, type: "Project" },
-      { code: "PRJ 111", name: "Business Development Project", credits: 3, type: "Project" },
-    ],
-    totalCredits: "12 Credit Hours",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-7",
-    name: "Semester 7",
-    semester: 7,
-    program: "BBA General",
-    cover: "/covers/syllabus/semester-7-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "5 Courses: Strategic Management, Business Law, Business Environment, Management of Technology, Community Engagement Project.",
-    subjects: [
-      { code: "MGT 119", name: "Strategic Management", credits: 3, type: "Core" },
-      { code: "LAW 110", name: "Business Law", credits: 3, type: "Core" },
-      { code: "MGT 120", name: "Business Environment", credits: 3, type: "Core" },
-      { code: "MOT 110", name: "Management of Technology", credits: 3, type: "Core" },
-      { code: "PRJ 112", name: "Community Engagement Project", credits: 3, type: "Project" },
-    ],
-    totalCredits: "15 Credit Hours",
-    isPuSyllabus: true,
-  },
-  {
-    id: "pu-syllabus-sem-8",
-    name: "Semester 8",
-    semester: 8,
-    program: "BBA General",
-    cover: "/covers/syllabus/semester-8-syllabus.webp",
-    imageUrl: "/syllabus/pu/bba-general-curriculum.jpg",
-    url: "/syllabus/pu/bba-general-curriculum.jpg",
-    description: "Practical Immersion: Graduate Internship (INT 110), Report Defense, and Specialization Electives.",
-    subjects: [
-      { code: "INT 110", name: "Internship (Graduation Requirement)", credits: 3, type: "Internship" },
-      { code: "ELC 401", name: "Concentration Elective I", credits: 3, type: "Elective" },
-      { code: "ELC 402", name: "Concentration Elective II", credits: 3, type: "Elective" },
-      { code: "VIV 110", name: "Comprehensive Viva Voce", credits: 3, type: "Evaluation" },
-    ],
-    totalCredits: "12 Credit Hours",
     isPuSyllabus: true,
   },
 ];
@@ -825,7 +672,13 @@ export default function ResourceBrowser({
               </div>
 
               <span className="text-xs font-semibold text-slate-500">
-                Showing <strong className="text-slate-900">{displayedItems.length}</strong> items
+                {type === "syllabus" && selectedUniObj?.slug === "pokhara-university" ? (
+                  <>Pokhara University BBA Curriculum Structure</>
+                ) : (
+                  <>
+                    Showing <strong className="text-slate-900">{displayedItems.length}</strong> items
+                  </>
+                )}
               </span>
             </div>
 
@@ -834,6 +687,11 @@ export default function ResourceBrowser({
               <div className="mb-6">
                 <ErrorState message={fetchError} onRetry={() => updateUrl({})} />
               </div>
+            ) : type === "syllabus" && selectedUniObj?.slug === "pokhara-university" ? (
+              <PuSyllabusView
+                selectedSemester={selectedSemester}
+                searchQuery={urlSearch}
+              />
             ) : displayedItems.length === 0 ? (
               <div className="py-12 bg-white rounded-2xl border border-slate-200/90 p-8 text-center max-w-lg mx-auto">
                 {selectedUniObj && selectedUniObj.slug !== "tribhuvan-university" ? (

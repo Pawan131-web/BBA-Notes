@@ -79,9 +79,31 @@ export async function loginAdmin(page) {
     {
       name: 'token',
       value: token,
+      url: 'http://localhost:3100',
+      sameSite: 'None',
+      secure: true,
+    },
+    {
+      name: 'token',
+      value: token,
+      url: 'http://localhost:4100',
+      sameSite: 'None',
+      secure: true,
+    },
+    {
+      name: 'token',
+      value: token,
       domain: 'localhost',
       path: '/',
       httpOnly: true,
+      sameSite: 'None',
+      secure: true,
+    },
+    {
+      name: 'admin_gate',
+      value: 'granted',
+      domain: 'localhost',
+      path: '/',
       sameSite: 'Lax',
     },
   ]);

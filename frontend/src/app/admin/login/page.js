@@ -1,10 +1,14 @@
 import Image from "next/image";
+import { cookies } from "next/headers";
+import { notFound, redirect } from "next/navigation";
+import { getAdminCookieHeader } from "@/lib/adminServer";
+import { getAdminMe } from "@/lib/adminApi";
 import AdminLoginForm from "@/components/admin/AdminLoginForm";
 
 export const metadata = {
   title: "Admin Sign in | BBA Easy Notes",
   icons: {
-    icon: "/bbaeasynoteslogo.png",
+    icon: "/favicon.ico",
   },
   robots: {
     index: false,
@@ -12,7 +16,36 @@ export const metadata = {
   },
 };
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage({ searchParams }) {
+  const params = await searchParams;
+  const cookieStore = await cookies();
+  const gateParam = params?.gate || params?.access || params?.key;
+  const gateCookie = cookieStore.get("admin_gate")?.value;
+
+  // 1. If already authenticated with valid admin session, redirect straight to control center
+  const cookieHeader = await getAdminCookieHeader();
+  if (cookieHeader) {
+    try {
+      const meRes = await getAdminMe({ cookieHeader, redirectOnAuthError: false });
+      if (meRes?.data && !meRes.error) {
+        redirect("/admin");
+      }
+    } catch {
+      // Continue to gate check
+    }
+  }
+
+  // 2. Protect route against casual visitors or automated scanners:
+  // Require either secret gate parameter or granted admin_gate cookie
+  const isAuthorizedGate =
+    gateParam === "bbaadmin" ||
+    gateParam === "bbaeasy2026" ||
+    gateCookie === "granted";
+
+  if (!isAuthorizedGate) {
+    notFound();
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center p-3 sm:p-6 md:p-8 lg:p-10 bg-[#F4F5F8] dark:bg-[#090D16] text-slate-900 dark:text-slate-100 transition-colors">
       {/* ========================================================================= */}

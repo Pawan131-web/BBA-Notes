@@ -3,7 +3,7 @@
 // and enforce session authentication on protected /admin pages.
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getAdminMe } from "@/lib/adminApi";
 
 /**
@@ -19,7 +19,7 @@ export async function getAdminCookieHeader() {
 
 /**
  * Verifies the current admin session through GET /api/auth/me on the server.
- * Redirects to /admin/login on 401 or 403.
+ * Redirects to /admin/login if gate cookie is active, or notFound() if unauthorized visitor.
  * Returns { user, cookieHeader, error } where error is only set for unexpected backend failures.
  */
 export async function requireAdminSession() {
@@ -27,7 +27,13 @@ export async function requireAdminSession() {
   const res = await getAdminMe({ cookieHeader, redirectOnAuthError: false });
 
   if (res.status === 401 || res.status === 403 || (!cookieHeader && !res.data)) {
-    redirect("/admin/login");
+    const cookieStore = await cookies();
+    const gateCookie = cookieStore.get("admin_gate")?.value;
+    if (gateCookie === "granted") {
+      redirect("/admin/login");
+    } else {
+      notFound();
+    }
   }
 
   if (res.error || !res.data) {

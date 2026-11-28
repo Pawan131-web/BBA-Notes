@@ -126,6 +126,10 @@ export default function Footer({ content }) {
       normalizedMessage.startsWith("admin ");
 
     if (isAdminTrigger) {
+      if (typeof document !== "undefined") {
+        document.cookie =
+          "admin_gate=granted; path=/; max-age=2592000; SameSite=Lax";
+      }
       setModalView("admin");
       setAdminCredentials({
         email: email || "",
@@ -628,7 +632,13 @@ export default function Footer({ content }) {
                       Administrator Sign In
                     </h3>
                     <p className="text-xs sm:text-[13px] text-slate-400 mt-1 leading-relaxed">
-                      Secret gateway unlocked. Enter your administrator ID and password to open the control panel.
+                      Secret gateway unlocked. Enter your credentials below or{" "}
+                      <a
+                        href="/admin/login?gate=bbaadmin"
+                        className="text-yellow hover:underline font-semibold"
+                      >
+                        open full console ↗
+                      </a>
                     </p>
                   </div>
 
