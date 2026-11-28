@@ -6,9 +6,9 @@ import { resolvePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/notes", {
-    title: "BBA Notes & Study Library",
+    title: "BBA Notes — Chapter-wise Notes for All Subjects & Semesters Nepal",
     description:
-      "Browse BBA subjects, chapter notes, past papers, syllabus outlines, and model questions across Nepali universities.",
+      "Free BBA chapter notes, unit-wise study materials, and subject guides for all 8 semesters. TU BBA notes, PU BBA notes, KU BBA notes — Financial Accounting, Principles of Management, Business Statistics, Marketing, and more.",
   });
 }
 

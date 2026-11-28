@@ -4,9 +4,9 @@ import { getResolvedContent } from "@/lib/content";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/about-bba", {
-    title: "BBA Info & Details",
+    title: "BBA Full Form & Course Details Nepal — TU PU KU Purbanchal University",
     description:
-      "Comprehensive guide to the Bachelor of Business Administration (BBA) in Nepal across TU, PU, KU, and Purbanchal University. Syllabuses, curriculum, core specializations, and career pathways.",
+      "BBA full form is Bachelor of Business Administration. Complete guide to the BBA course in Nepal: BBA syllabus, subjects, semesters, colleges, TU BBA, PU BBA, KU BBA curriculum, career after BBA, and BBA course details for Nepali students.",
   });
 }
 

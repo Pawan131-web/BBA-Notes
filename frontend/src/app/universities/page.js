@@ -4,9 +4,9 @@ import { resolvePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/universities", {
-    title: "Colleges & Universities",
+    title: "BBA Colleges & Universities in Nepal — TU PU KU Purbanchal",
     description:
-      "Explore universities and business colleges offering BBA in Nepal.",
+      "Explore universities and colleges offering BBA in Nepal. Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), and Purbanchal University affiliated BBA colleges — courses, fees, and details.",
   });
 }
 

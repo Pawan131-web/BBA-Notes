@@ -5,9 +5,9 @@ import { resolvePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/resources/syllabus", {
-    title: "BBA Syllabus — Course Outlines by Semester",
+    title: "BBA Syllabus Nepal — TU PU KU Purbanchal University Course Outlines",
     description:
-      "Explore official BBA course outlines, credit hour structures, lecture schemes, and semester marking guides across Nepali universities.",
+      "Official BBA syllabus for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), and Purbanchal University. Download BBA course outlines, credit hour structures, lecture schemes, and semester marking guides for all 8 semesters.",
   });
 }
 

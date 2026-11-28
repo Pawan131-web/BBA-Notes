@@ -4,6 +4,7 @@ import StudyResourcesSection from "@/components/home/StudyResourcesSection";
 import PracticeTestsSection from "@/components/home/PracticeTestsSection";
 import BbaGlanceSection from "@/components/home/BbaGlanceSection";
 import BeforeYouStartSection from "@/components/home/BeforeYouStartSection";
+import SeoTextSection from "@/components/home/SeoTextSection";
 import {
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
@@ -14,8 +15,9 @@ import { getMergedContent } from "@/lib/content";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/", {
-    absoluteTitle: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    absoluteTitle: "BBA Easy Notes — Free BBA Notes, Syllabus & Past Papers Nepal | TU PU KU",
+    description:
+      "Free BBA notes, syllabus, and past question papers for TU, PU, KU & Purbanchal University students in Nepal. BBA (Bachelor of Business Administration) chapter-wise notes, model questions, and exam prep — all free in one place.",
   });
 }
 
@@ -58,6 +60,7 @@ export default async function Home() {
           const blockContent = content[item.id];
           return <Comp key={item.id} content={blockContent} />;
         })}
+        <SeoTextSection />
       </>
     );
   }
@@ -71,6 +74,7 @@ export default async function Home() {
       <PracticeTestsSection content={content.practiceTests} />
       <BbaGlanceSection content={content.bbaGlance} />
       <BeforeYouStartSection content={content.beforeYouStart} />
+      <SeoTextSection />
     </>
   );
 }
