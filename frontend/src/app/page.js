@@ -4,7 +4,6 @@ import StudyResourcesSection from "@/components/home/StudyResourcesSection";
 import PracticeTestsSection from "@/components/home/PracticeTestsSection";
 import BbaGlanceSection from "@/components/home/BbaGlanceSection";
 import BeforeYouStartSection from "@/components/home/BeforeYouStartSection";
-import SeoTextSection from "@/components/home/SeoTextSection";
 import {
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
@@ -60,7 +59,6 @@ export default async function Home() {
           const blockContent = content[item.id];
           return <Comp key={item.id} content={blockContent} />;
         })}
-        <SeoTextSection />
       </>
     );
   }
@@ -74,7 +72,6 @@ export default async function Home() {
       <PracticeTestsSection content={content.practiceTests} />
       <BbaGlanceSection content={content.bbaGlance} />
       <BeforeYouStartSection content={content.beforeYouStart} />
-      <SeoTextSection />
     </>
   );
 }
