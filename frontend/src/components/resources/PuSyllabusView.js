@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
 import { PU_GENERAL_SYLLABUS, PU_FINANCE_SYLLABUS } from "@/data/puSyllabusData";
-import { BookOpen, Sparkles, ArrowRight, CheckCircle2, Search, Filter } from "lucide-react";
+import { CheckCircle2, Search, Filter } from "lucide-react";
 
 export default function PuSyllabusView({ selectedSemester, searchQuery = "" }) {
   const [activeProgram, setActiveProgram] = useState("general"); // 'general' | 'finance'
@@ -43,42 +42,7 @@ export default function PuSyllabusView({ selectedSemester, searchQuery = "" }) {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* ========================================================================= */}
-      {/* 1. EDITORIAL NOTICE & LIBRARY LINK BANNER                                 */}
-      {/* ========================================================================= */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#12264F] to-[#1E3A75] text-white p-6 sm:p-7 shadow-lg border border-blue-900/40">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow/20 text-yellow text-xs font-bold border border-yellow/30">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Pokhara University BBA Curriculum</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-              Official Course Structure & Syllabus Outline
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              Full unit-by-unit detailed syllabus breakdowns for Pokhara University are currently in preparation.
-              Below is the official 8-semester course framework. You can explore available Pokhara University study notes, lecture slides, and past materials in our Library.
-            </p>
-          </div>
-
-          <div className="shrink-0 flex items-center">
-            <Link
-              href="/notes?university=pokhara-university"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-yellow hover:bg-[#e0a726] text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-95"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Explore PU Notes in Library</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Subtle Decorative Pattern */}
-        <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/5 pointer-events-none blur-xl" />
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 2. PROGRAM SELECTION TABS (General BBA vs Finance)                        */}
+      {/* 1. PROGRAM SELECTION TABS (General BBA vs Finance)                        */}
       {/* ========================================================================= */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200/80">
         <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 w-full sm:w-auto">

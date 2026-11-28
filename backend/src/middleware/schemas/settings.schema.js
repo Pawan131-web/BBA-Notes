@@ -204,7 +204,7 @@ export const SETTINGS_DEFAULTS = {
     linkUrl: null,
   },
   contact: {
-    email: 'bbaeasynotess@gmail.com',
+    email: 'contact.us@bbaeasynotes.com',
     telegramUrl: null,
     whatsappUrl: null,
     facebookUrl: 'https://www.facebook.com/bba.easy.notes/',

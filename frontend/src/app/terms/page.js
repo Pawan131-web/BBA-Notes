@@ -43,7 +43,7 @@ const SECTIONS = [
     subtitle: "Keep submissions genuine",
     paragraphs: [
       "You must not misuse the contact or request forms on this site. This includes sending spam, running automated or bulk submissions, impersonating others, or submitting abusive, harmful, or unlawful content.",
-      "If you have questions about these terms, you can write to bbaeasynotess@gmail.com.",
+      "If you have questions about these terms, you can write to contact.us@bbaeasynotes.com.",
     ],
   },
 ];
@@ -110,8 +110,8 @@ export default function TermsPage() {
               <div className="flex flex-wrap items-center gap-4 text-slate-700 font-medium">
                 <span>
                   Contact:{" "}
-                  <a href="mailto:bbaeasynotess@gmail.com" className="text-blue-600 hover:underline">
-                    bbaeasynotess@gmail.com
+                  <a href="mailto:contact.us@bbaeasynotes.com" className="text-blue-600 hover:underline">
+                    contact.us@bbaeasynotes.com
                   </a>
                 </span>
                 <span>•</span>

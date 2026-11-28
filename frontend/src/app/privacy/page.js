@@ -45,7 +45,7 @@ const SECTIONS = [
     title: "Asking for your message to be deleted",
     subtitle: "How to contact us about your data",
     paragraphs: [
-      "If you submitted a message through a form on this site and would like it deleted from our database, please send an email to bbaeasynotess@gmail.com with the email address you used and enough detail for us to find your message. We will remove it once we confirm the request.",
+      "If you submitted a message through a form on this site and would like it deleted from our database, please send an email to contact.us@bbaeasynotes.com with the email address you used and enough detail for us to find your message. We will remove it once we confirm the request.",
     ],
   },
 ];
@@ -113,8 +113,8 @@ export default function PrivacyPage() {
               <div className="flex flex-wrap items-center gap-4 text-slate-700 font-medium">
                 <span>
                   Contact:{" "}
-                  <a href="mailto:bbaeasynotess@gmail.com" className="text-blue-600 hover:underline">
-                    bbaeasynotess@gmail.com
+                  <a href="mailto:contact.us@bbaeasynotes.com" className="text-blue-600 hover:underline">
+                    contact.us@bbaeasynotes.com
                   </a>
                 </span>
                 <span>•</span>

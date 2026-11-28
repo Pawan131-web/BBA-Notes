@@ -17,7 +17,7 @@ const SECTIONS = [
     title: "Reporting a copyright concern",
     subtitle: "What to send us",
     paragraphs: [
-      "If you believe that any note, document, image, link, or other material on BBA Easy Notes infringes your rights, please send a message to bbaeasynotess@gmail.com.",
+      "If you believe that any note, document, image, link, or other material on BBA Easy Notes infringes your rights, please send a message to contact.us@bbaeasynotes.com.",
     ],
     bullets: [
       "The exact page link (URL) on this site where the material appears.",
@@ -111,8 +111,8 @@ export default function CopyrightPage() {
               <div className="flex flex-wrap items-center gap-4 text-slate-700 font-medium">
                 <span>
                   Report to:{" "}
-                  <a href="mailto:bbaeasynotess@gmail.com" className="text-blue-600 hover:underline">
-                    bbaeasynotess@gmail.com
+                  <a href="mailto:contact.us@bbaeasynotes.com" className="text-blue-600 hover:underline">
+                    contact.us@bbaeasynotes.com
                   </a>
                 </span>
                 <span>•</span>
