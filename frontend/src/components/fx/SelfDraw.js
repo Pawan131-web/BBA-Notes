@@ -2,7 +2,6 @@
 
 import React, { Children, cloneElement, isValidElement } from "react";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
-import "./fx.css";
 
 /**
  * SelfDraw

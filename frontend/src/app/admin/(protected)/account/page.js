@@ -1,8 +1,7 @@
-import { getAdminCookieHeader } from "@/lib/adminServer";
+﻿import { getAdminCookieHeader } from "@/lib/adminServer";
 import { getAdminMe } from "@/lib/adminApi";
 import AdminAccountClient from "@/components/admin/AdminAccountClient";
 
-export const instant = false;
 
 export const metadata = {
   title: "Account Security | Admin | BBA Easy Notes",

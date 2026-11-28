@@ -1,11 +1,10 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getAdminCookieHeader } from "@/lib/adminServer";
 import { getAdminMe } from "@/lib/adminApi";
 import AdminLoginForm from "@/components/admin/AdminLoginForm";
 
-export const instant = false;
 
 export const metadata = {
   title: "Admin Sign in | BBA Easy Notes",
@@ -99,7 +98,7 @@ export default async function AdminLoginPage({ searchParams }) {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
               />
-              {/* Gradient Overlay — dark at bottom for text legibility */}
+              {/* Gradient Overlay â€” dark at bottom for text legibility */}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-black/15" />
             </div>
 
@@ -129,7 +128,7 @@ export default async function AdminLoginPage({ searchParams }) {
             {/* ========================================================================= */}
             {/* FLOATING PROFILE CARDS (top-right area)                                   */}
             {/* ========================================================================= */}
-            {/* Primary admin card — top right */}
+            {/* Primary admin card â€” top right */}
             <div
               aria-hidden="true"
               className="absolute top-10 right-5 sm:top-12 sm:right-7 z-20 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/25 shadow-lg"
@@ -140,11 +139,11 @@ export default async function AdminLoginPage({ searchParams }) {
               </span>
               <div>
                 <p className="text-[11px] font-bold text-white leading-none">Pawan Rimal <span className="font-normal opacity-70">@admin</span></p>
-                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Lead Administrator · Kathmandu</p>
+                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Lead Administrator Â· Kathmandu</p>
               </div>
             </div>
 
-            {/* Secondary card — mid-right */}
+            {/* Secondary card â€” mid-right */}
             <div
               aria-hidden="true"
               className="absolute top-[38%] right-4 sm:right-6 z-20 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/25 shadow-lg"
@@ -152,12 +151,12 @@ export default async function AdminLoginPage({ searchParams }) {
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
               <div>
                 <p className="text-[11px] font-bold text-white leading-none">BBA Easy Notes <span className="font-normal opacity-70">@bbaeasy</span></p>
-                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Tribhuvan · Pokhara · Purbanchal</p>
+                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Tribhuvan Â· Pokhara Â· Purbanchal</p>
               </div>
             </div>
 
             {/* ========================================================================= */}
-            {/* BOTTOM OVERLAY — HEADLINE + FEATURE PILLS                                 */}
+            {/* BOTTOM OVERLAY â€” HEADLINE + FEATURE PILLS                                 */}
             {/* ========================================================================= */}
             <div className="absolute bottom-0 left-0 right-0 z-20 px-5 sm:px-7 pb-6 sm:pb-8 pt-20 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent">
               {/* Tagline Headline */}
@@ -169,16 +168,16 @@ export default async function AdminLoginPage({ searchParams }) {
 
               {/* Feature Pill Cards */}
               <div className="flex flex-col sm:flex-row gap-2.5">
-                {/* Pill 1 — Curriculum coverage */}
+                {/* Pill 1 â€” Curriculum coverage */}
                 <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">📚</span>
+                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">ðŸ“š</span>
                   <p className="text-[11px] text-white/90 font-semibold leading-snug">
                     Verified curriculum across 8 semesters and all business domains
                   </p>
                 </div>
-                {/* Pill 2 — 2FA protection */}
+                {/* Pill 2 â€” 2FA protection */}
                 <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">🔐</span>
+                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">ðŸ”</span>
                   <p className="text-[11px] text-white/90 font-semibold leading-snug">
                     Protected by two-factor email verification on every sign-in
                   </p>

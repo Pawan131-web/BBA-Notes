@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import AuthModal from "@/components/AuthModal";
 import { getSettings } from "@/lib/api";
 import { DEFAULT_PAGE_FLAGS } from "@/constants/launch";
-import "@/components/fx/fx.css";
 
 // Top navigation items: Resources is a direct link; Community included
 const HEADER_NAV_LINKS = [

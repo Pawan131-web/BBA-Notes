@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/components/fx/usePrefersReducedMotion";
-import "./flip-clock.css";
 
 /**
  * SingleDigit

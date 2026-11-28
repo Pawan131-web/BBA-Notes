@@ -2,7 +2,6 @@
 
 import React from "react";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
-import "./fx.css";
 
 export const MASCOT_NAME = "Bookie";
 

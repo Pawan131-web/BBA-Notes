@@ -1,124 +1,192 @@
-import { Suspense } from "react";
-import { notFound } from "next/navigation";
-import PaperReaderClient from "@/components/resources/PaperReaderClient";
-import papersManifest from "@/data/papers.manifest.json";
-import { getPapersSemester } from "@/lib/api";
-import { mergeSemesterPapers } from "@/lib/papersMerge";
-import { buildPageMetadata } from "@/lib/metadata";
+﻿import Image from "next/image";
+import { cookies } from "next/headers";
+import { notFound, redirect } from "next/navigation";
+import { getAdminCookieHeader } from "@/lib/adminServer";
+import { getAdminMe } from "@/lib/adminApi";
+import AdminLoginForm from "@/components/admin/AdminLoginForm";
 
-export const instant = false;
 
-const UNIVERSITY_MAP = {
-  tu: { name: "Tribhuvan University", shortCode: "TU", dbSlug: "tribhuvan-university", manifestKey: "tu" },
-  "tribhuvan-university": { name: "Tribhuvan University", shortCode: "TU", dbSlug: "tribhuvan-university", manifestKey: "tu" },
-  pu: { name: "Pokhara University", shortCode: "PU", dbSlug: "pokhara-university", manifestKey: "pu" },
-  "pokhara-university": { name: "Pokhara University", shortCode: "PU", dbSlug: "pokhara-university", manifestKey: "pu" },
-  ku: { name: "Kathmandu University", shortCode: "KU", dbSlug: "kathmandu-university", manifestKey: "ku" },
-  "kathmandu-university": { name: "Kathmandu University", shortCode: "KU", dbSlug: "kathmandu-university", manifestKey: "ku" },
-  purbanchal: { name: "Purbanchal University", shortCode: "PuU", dbSlug: "purbanchal-university", manifestKey: "purbanchal" },
-  "pu-east": { name: "Purbanchal University", shortCode: "PuU", dbSlug: "purbanchal-university", manifestKey: "purbanchal" },
-  "purbanchal-university": { name: "Purbanchal University", shortCode: "PuU", dbSlug: "purbanchal-university", manifestKey: "purbanchal" },
+export const metadata = {
+  title: "Admin Sign in | BBA Easy Notes",
+  icons: {
+    icon: "/favicon.ico",
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
-/**
- * Normalizes semester route parameter ("semester-8" or "8") to integer number (8).
- */
-function parseSemesterParam(param) {
-  if (!param) return null;
-  const cleaned = String(param).toLowerCase().replace(/^semester-?/, "");
-  const num = parseInt(cleaned, 10);
-  return Number.isInteger(num) && num >= 1 && num <= 8 ? num : null;
-}
+export default async function AdminLoginPage({ searchParams }) {
+  const params = await searchParams;
+  const cookieStore = await cookies();
+  const gateParam = params?.gate || params?.access || params?.key;
+  const gateCookie = cookieStore.get("admin_gate")?.value;
 
-export async function generateStaticParams() {
-  const params = [];
-  const universities = papersManifest?.universities || {};
-
-  for (const [uniSlug, uniData] of Object.entries(universities)) {
-    const semesters = uniData.semesters || {};
-    for (const semKey of Object.keys(semesters)) {
-      params.push({
-        university: uniSlug,
-        semester: `semester-${semKey}`,
-      });
+  // 1. If already authenticated with valid admin session, redirect straight to control center
+  const cookieHeader = await getAdminCookieHeader();
+  if (cookieHeader) {
+    try {
+      const meRes = await getAdminMe({ cookieHeader, redirectOnAuthError: false });
+      if (meRes?.data && !meRes.error) {
+        redirect("/admin");
+      }
+    } catch {
+      // Continue to gate check
     }
   }
 
-  return params;
-}
+  // 2. Protect route against casual visitors or automated scanners:
+  // Require either secret gate parameter or granted admin_gate cookie
+  const isAuthorizedGate =
+    gateParam === "bbaadmin" ||
+    gateParam === "bbaeasy2026" ||
+    gateCookie === "granted";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const uni = resolvedParams?.university?.toLowerCase() || "tu";
-  const semNum = parseSemesterParam(resolvedParams?.semester);
+  if (!isAuthorizedGate) {
+    notFound();
+  }
 
-  const uniConfig = UNIVERSITY_MAP[uni];
-  const uniName = uniConfig?.name || "Tribhuvan University";
-  const uniCode = uniConfig?.shortCode || "TU";
-  const semTitle = semNum ? `Semester ${semNum}` : "Curriculum";
-
-  return buildPageMetadata({
-    title: `${uniCode} BBA ${semTitle} Questions and Model Papers | BBA Easy Notes`,
-    description: `Access verified previous examination papers and model questions for ${uniName} BBA ${semTitle}. Handcrafted reading experience on BBA Easy Notes.`,
-    path: `/resources/past-questions/${encodeURIComponent(uni)}/semester-${semNum || 8}`,
-  });
-}
-
-function ReaderFallback() {
   return (
-    <div className="bg-white min-h-screen py-10 sm:py-14 animate-pulse">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-        <div className="h-6 bg-slate-100 rounded w-48" />
-        <div className="h-8 bg-slate-100 rounded w-96 max-w-full" />
-        <div className="h-96 bg-white rounded-2xl border border-slate-200/80 mt-6" />
+    <div className="min-h-screen flex items-center justify-center p-3 sm:p-6 md:p-8 lg:p-10 bg-[#F4F5F8] dark:bg-[#090D16] text-slate-900 dark:text-slate-100 transition-colors">
+      {/* ========================================================================= */}
+      {/* EXECUTIVE WINDOW CONTAINER                                                */}
+      {/* ========================================================================= */}
+      <div className="relative w-full max-w-5xl rounded-[32px] sm:rounded-[36px] bg-white dark:bg-[#121826] border border-slate-200/90 dark:border-slate-800 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col lg:flex-row transition-all">
+        
+        {/* Top-Left macOS Traffic Light Dots & Clean Brand Logo */}
+        <div className="absolute top-5 left-6 sm:left-8 z-30 flex items-center gap-3">
+          {/* 3 Window Dots */}
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/60 inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/60 inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/60 inline-block" />
+          </div>
+
+          {/* Clean Logo */}
+          <div className="flex items-center pl-2 border-l border-slate-200 dark:border-slate-700">
+            <Image
+              src="/bbaeasynoteslogo.png"
+              alt="BBA Easy Notes"
+              width={76}
+              height={26}
+              className="h-4 sm:h-5 w-auto object-contain"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* LEFT COLUMN: SIGN-IN FORM & 2FA VERIFICATION                             */}
+        {/* ========================================================================= */}
+        <div className="w-full lg:w-[48%] xl:w-[46%] pt-16 sm:pt-20 pb-8 px-6 sm:px-10 lg:px-12 flex flex-col justify-center shrink-0">
+          <AdminLoginForm />
+        </div>
+
+        {/* ========================================================================= */}
+        {/* RIGHT COLUMN: HERO VISUAL WITH FLOATING CARDS & FEATURE PILLS            */}
+        {/* ========================================================================= */}
+        <div className="w-full lg:w-[52%] xl:w-[54%] p-3 sm:p-4 lg:p-5 flex flex-col shrink-0 min-h-[420px] lg:min-h-[580px]">
+          <div className="relative w-full h-full rounded-[28px] overflow-hidden bg-slate-900 shadow-inner">
+            {/* Background Image Asset */}
+            <div className="absolute inset-0 z-0">
+              <Image
+                src="/images/admin-signup-photo.jpg"
+                alt="BBA Easy Notes Academic Workspace"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+              {/* Gradient Overlay â€” dark at bottom for text legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-black/15" />
+            </div>
+
+            {/* ========================================================================= */}
+            {/* SIGNATURE SCOOPED CORNER CUTOUTS                                          */}
+            {/* ========================================================================= */}
+            {/* Top-Left Organic Scoop */}
+            <svg
+              className="absolute top-0 left-0 w-24 h-24 sm:w-28 sm:h-28 text-white dark:text-[#121826] fill-current pointer-events-none z-10"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M 0,0 L 100,0 C 55,0 35,18 35,48 C 35,78 18,100 0,100 Z" />
+            </svg>
+
+            {/* Bottom-Right Organic Scoop */}
+            <svg
+              className="absolute bottom-0 right-0 w-20 h-20 sm:w-24 sm:h-24 text-white dark:text-[#121826] fill-current pointer-events-none z-10 rotate-180"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M 0,0 L 100,0 C 55,0 35,18 35,48 C 35,78 18,100 0,100 Z" />
+            </svg>
+
+            {/* ========================================================================= */}
+            {/* FLOATING PROFILE CARDS (top-right area)                                   */}
+            {/* ========================================================================= */}
+            {/* Primary admin card â€” top right */}
+            <div
+              aria-hidden="true"
+              className="absolute top-10 right-5 sm:top-12 sm:right-7 z-20 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/25 shadow-lg"
+            >
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold text-white leading-none">Pawan Rimal <span className="font-normal opacity-70">@admin</span></p>
+                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Lead Administrator Â· Kathmandu</p>
+              </div>
+            </div>
+
+            {/* Secondary card â€” mid-right */}
+            <div
+              aria-hidden="true"
+              className="absolute top-[38%] right-4 sm:right-6 z-20 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/25 shadow-lg"
+            >
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
+              <div>
+                <p className="text-[11px] font-bold text-white leading-none">BBA Easy Notes <span className="font-normal opacity-70">@bbaeasy</span></p>
+                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Tribhuvan Â· Pokhara Â· Purbanchal</p>
+              </div>
+            </div>
+
+            {/* ========================================================================= */}
+            {/* BOTTOM OVERLAY â€” HEADLINE + FEATURE PILLS                                 */}
+            {/* ========================================================================= */}
+            <div className="absolute bottom-0 left-0 right-0 z-20 px-5 sm:px-7 pb-6 sm:pb-8 pt-20 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent">
+              {/* Tagline Headline */}
+              <p className="text-white font-extrabold text-lg sm:text-xl leading-snug mb-4 drop-shadow">
+                Your centralized portal for{" "}
+                <em className="not-italic text-orange-400">BBA curriculum,</em>{" "}
+                study notes, and exams.
+              </p>
+
+              {/* Feature Pill Cards */}
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                {/* Pill 1 â€” Curriculum coverage */}
+                <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
+                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">ðŸ“š</span>
+                  <p className="text-[11px] text-white/90 font-semibold leading-snug">
+                    Verified curriculum across 8 semesters and all business domains
+                  </p>
+                </div>
+                {/* Pill 2 â€” 2FA protection */}
+                <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
+                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">ðŸ”</span>
+                  <p className="text-[11px] text-white/90 font-semibold leading-snug">
+                    Protected by two-factor email verification on every sign-in
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  );
-}
-
-export default async function PaperReaderPage({ params }) {
-  const resolvedParams = await params;
-  const uni = resolvedParams?.university?.toLowerCase() || "";
-  const semNum = parseSemesterParam(resolvedParams?.semester);
-
-  if (!uni || !semNum) {
-    notFound();
-  }
-
-  const uniConfig = UNIVERSITY_MAP[uni];
-  if (!uniConfig) {
-    notFound();
-  }
-
-  // 1. Static source from papers.manifest.json
-  const staticUniData =
-    papersManifest?.universities?.[uniConfig.manifestKey] ||
-    papersManifest?.universities?.[uni];
-  const staticSemesterData = staticUniData?.semesters?.[String(semNum)] || null;
-
-  // 2. Database source from getPapersSemester (cached 60s, never throws)
-  const { data: dbSemesterData } = await getPapersSemester(uniConfig.dbSlug, semNum);
-
-  // 3. Merge both sources (deduped by subject, category, label; static wins; sorted year desc then label)
-  const mergedSemesterData = mergeSemesterPapers(staticSemesterData, dbSemesterData);
-
-  const totalPapers =
-    mergedSemesterData?.counts?.total ??
-    (mergedSemesterData?.past?.length || 0) + (mergedSemesterData?.model?.length || 0);
-
-  // If neither static nor database has any papers for this university/semester, return 404
-  if (totalPapers === 0) {
-    notFound();
-  }
-
-  return (
-    <Suspense fallback={<ReaderFallback />}>
-      <PaperReaderClient
-        universitySlug={uni}
-        universityName={uniConfig.name}
-        semesterNumber={semNum}
-        semesterData={mergedSemesterData}
-      />
-    </Suspense>
   );
 }

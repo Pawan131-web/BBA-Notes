@@ -2,7 +2,6 @@
 
 import React, { forwardRef, useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import "./ui-buttons.css";
 export { SegmentedTabs } from "./SegmentedTabs";
 
 /**

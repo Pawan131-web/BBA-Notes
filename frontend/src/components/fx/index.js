@@ -1,7 +1,5 @@
 "use client";
 
-import "./fx.css";
-
 export { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 export { useReveal } from "./useReveal";
 export { SelfDraw } from "./SelfDraw";
