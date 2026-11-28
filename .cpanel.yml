@@ -7,4 +7,4 @@ deployment:
     - npm ci --omit=dev --ignore-scripts
     - mkdir -p tmp
     - touch tmp/restart.txt
-    - pkill -9 -f "lsnode:/home4/dreamsky/repositories/bba-notes" || true
+    - pkill -9 -f "lsnode:/home4/dreamsky/repositories/bba-notes/frontend" || true
