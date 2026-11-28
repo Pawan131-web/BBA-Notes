@@ -1,9 +1,4 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getSubject } from "@/lib/api";
-import SubjectDetailClient from "@/components/notes/SubjectDetailClient";
-import ErrorState from "@/components/ErrorState";
-import { buildPageMetadata, DEFAULT_DESCRIPTION } from "@/lib/metadata";
+\nexport const instant = false;
 
 
 export async function generateMetadata({ params }) {

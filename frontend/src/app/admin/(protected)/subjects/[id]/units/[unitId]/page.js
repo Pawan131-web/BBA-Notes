@@ -1,4 +1,4 @@
-import UnitEditorClient from "@/components/admin/UnitEditorClient";
+\nexport const instant = false;
 
 
 export const metadata = {

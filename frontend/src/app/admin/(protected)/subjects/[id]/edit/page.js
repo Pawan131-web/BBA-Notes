@@ -1,4 +1,4 @@
-import SubjectEditClient from "@/components/admin/SubjectEditClient";
+\nexport const instant = false;
 
 
 export const metadata = {

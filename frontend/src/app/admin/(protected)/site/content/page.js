@@ -1,6 +1,4 @@
-import { Suspense } from "react";
-import { getContent } from "@/lib/api";
-import ContentManagerClient from "@/components/admin/site/ContentManagerClient";
+\nexport const instant = false;
 
 
 export const metadata = {

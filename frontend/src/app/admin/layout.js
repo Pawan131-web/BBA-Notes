@@ -1,5 +1,4 @@
-import "@/components/admin/admin.css";
-import { ThemeProvider } from "@/components/admin/ThemeContext";
+\nexport const instant = false;
 
 
 export const metadata = {

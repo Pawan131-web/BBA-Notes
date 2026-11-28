@@ -1,10 +1,4 @@
-import { Suspense } from "react";
-import { notFound } from "next/navigation";
-import PaperReaderClient from "@/components/resources/PaperReaderClient";
-import papersManifest from "@/data/papers.manifest.json";
-import { getPapersSemester } from "@/lib/api";
-import { mergeSemesterPapers } from "@/lib/papersMerge";
-import { buildPageMetadata } from "@/lib/metadata";
+\nexport const instant = false;
 
 
 const UNIVERSITY_MAP = {

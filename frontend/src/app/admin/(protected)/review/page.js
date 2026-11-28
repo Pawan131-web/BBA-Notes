@@ -1,4 +1,4 @@
-import ReviewQueueClient from "@/components/admin/ReviewQueueClient";
+\nexport const instant = false;
 
 
 export const metadata = {

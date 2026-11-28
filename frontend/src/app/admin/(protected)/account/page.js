@@ -1,6 +1,4 @@
-import { getAdminCookieHeader } from "@/lib/adminServer";
-import { getAdminMe } from "@/lib/adminApi";
-import AdminAccountClient from "@/components/admin/AdminAccountClient";
+\nexport const instant = false;
 
 
 export const metadata = {

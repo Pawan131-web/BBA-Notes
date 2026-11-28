@@ -1,7 +1,4 @@
-import { Suspense } from "react";
-import { getAdminSettings } from "@/lib/adminApi";
-import { getAdminCookieHeader } from "@/lib/adminServer";
-import HomepageSectionsClient from "@/components/admin/site/HomepageSectionsClient";
+\nexport const instant = false;
 
 
 export const metadata = {

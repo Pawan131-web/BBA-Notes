@@ -1,4 +1,4 @@
-import AdminSubjectDetailClient from "@/components/admin/AdminSubjectDetailClient";
+\nexport const instant = false;
 
 
 export const metadata = {
