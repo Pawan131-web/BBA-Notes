@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,6 +17,13 @@ import {
   getMetadataBase,
 } from "@/lib/metadata";
 
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-sans",
+});
 
 export const viewport = {
   width: "device-width",
@@ -206,7 +214,7 @@ export default async function RootLayout({ children }) {
   const maintenance = settings?.maintenance || DEFAULT_SETTINGS.maintenance;
 
   return (
-    <html lang="en" className="h-full antialiased bg-[#0B1528]">
+    <html lang="en" className={`h-full antialiased bg-[#0B1528] ${plusJakartaSans.variable}`}>
       <body className="min-h-full flex flex-col font-sans bg-white">
         <PublicShell
           announcementBar={<AnnouncementBar />}

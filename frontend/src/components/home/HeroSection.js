@@ -108,7 +108,7 @@ export default function HeroSection({ content }) {
   // Continuous circular loop carousel state (starts at middle set index = cards.length * 2)
   const [currentIndex, setCurrentIndex] = useState(cards.length * 2);
   const [isTransitioning, setIsTransitioning] = useState(true);
-  const [cardsPerView, setCardsPerView] = useState(3);
+  const [cardsPerView, setCardsPerView] = useState(1);
   const [isCarouselHovered, setIsCarouselHovered] = useState(false);
   const containerRef = useRef(null);
 
@@ -288,7 +288,7 @@ export default function HeroSection({ content }) {
             ref={containerRef}
             className="relative z-40 w-full max-w-4xl mx-auto mt-8 sm:mt-10"
           >
-            <div className="relative backdrop-blur-3xl bg-gradient-to-b from-white/[0.18] via-white/[0.08] to-white/[0.03] hover:from-white/[0.22] hover:via-white/[0.11] hover:to-white/[0.05] p-1.5 sm:p-2 rounded-full border border-white/45 hover:border-white/65 shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.85),inset_0_3px_6px_rgba(255,255,255,0.22),inset_0_-2px_4px_rgba(0,0,0,0.45),inset_1.5px_0_3px_rgba(255,255,255,0.2),inset_-1.5px_0_3px_rgba(255,255,255,0.2),0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(255,255,255,0.12)] flex items-center justify-between gap-1 sm:gap-2 lg:gap-3 transition-all duration-300">
+            <div className="relative backdrop-blur-md sm:backdrop-blur-xl bg-gradient-to-b from-white/[0.18] via-white/[0.08] to-white/[0.03] hover:from-white/[0.22] hover:via-white/[0.11] hover:to-white/[0.05] p-1.5 sm:p-2 rounded-full border border-white/45 hover:border-white/65 shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.85),inset_0_3px_6px_rgba(255,255,255,0.22),inset_0_-2px_4px_rgba(0,0,0,0.45),inset_1.5px_0_3px_rgba(255,255,255,0.2),inset_-1.5px_0_3px_rgba(255,255,255,0.2),0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(255,255,255,0.12)] flex items-center justify-between gap-1 sm:gap-2 lg:gap-3 transition-all duration-300">
               
               {/* Item 1: Search university ⌵ */}
               <div className="relative flex-1 min-w-0">
@@ -321,7 +321,7 @@ export default function HeroSection({ content }) {
 
                 {/* University Dropdown Popover */}
                 {openDropdown === "uni" && (
-                  <div className="absolute top-full left-0 mt-3 z-50 w-72 sm:w-80 bg-slate-900/90 backdrop-blur-3xl border border-white/40 rounded-2xl shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-1px_2px_rgba(0,0,0,0.4),0_25px_60px_rgba(0,0,0,0.85),0_0_25px_rgba(255,255,255,0.12)] p-2 text-left animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute top-full left-0 mt-3 z-50 w-72 sm:w-80 bg-slate-900/90 backdrop-blur-md sm:backdrop-blur-xl border border-white/40 rounded-2xl shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-1px_2px_rgba(0,0,0,0.4),0_25px_60px_rgba(0,0,0,0.85),0_0_25px_rgba(255,255,255,0.12)] p-2 text-left animate-in fade-in zoom-in-95 duration-150">
                     <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white/50 border-b border-white/10 mb-1">
                       Select University
                     </div>
@@ -383,7 +383,7 @@ export default function HeroSection({ content }) {
 
                 {/* Semester Dropdown Popover */}
                 {openDropdown === "sem" && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50 w-72 sm:w-80 bg-slate-900/90 backdrop-blur-3xl border border-white/40 rounded-2xl shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-1px_2px_rgba(0,0,0,0.4),0_25px_60px_rgba(0,0,0,0.85),0_0_25px_rgba(255,255,255,0.12)] p-3 text-left animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50 w-72 sm:w-80 bg-slate-900/90 backdrop-blur-md sm:backdrop-blur-xl border border-white/40 rounded-2xl shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-1px_2px_rgba(0,0,0,0.4),0_25px_60px_rgba(0,0,0,0.85),0_0_25px_rgba(255,255,255,0.12)] p-3 text-left animate-in fade-in zoom-in-95 duration-150">
                     <div className="px-1 pb-2 text-[11px] font-bold uppercase tracking-wider text-white/50 border-b border-white/10 mb-2">
                       Select Semester
                     </div>
@@ -451,7 +451,7 @@ export default function HeroSection({ content }) {
 
                 {/* Subject Dropdown Popover */}
                 {openDropdown === "subject" && (
-                  <div className="absolute top-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mt-3 z-50 w-72 sm:w-88 bg-slate-900/90 backdrop-blur-3xl border border-white/40 rounded-2xl shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-1px_2px_rgba(0,0,0,0.4),0_25px_60px_rgba(0,0,0,0.85),0_0_25px_rgba(255,255,255,0.12)] p-3 text-left animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute top-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mt-3 z-50 w-72 sm:w-88 bg-slate-900/90 backdrop-blur-md sm:backdrop-blur-xl border border-white/40 rounded-2xl shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-1px_2px_rgba(0,0,0,0.4),0_25px_60px_rgba(0,0,0,0.85),0_0_25px_rgba(255,255,255,0.12)] p-3 text-left animate-in fade-in zoom-in-95 duration-150">
                     {/* Search Input inside Dropdown */}
                     <div className="relative mb-2.5">
                       <svg
@@ -568,7 +568,7 @@ export default function HeroSection({ content }) {
           <button
             type="button"
             onClick={handlePrevSlide}
-            className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-white/[0.28] via-white/[0.14] to-white/[0.05] hover:from-white/[0.40] hover:via-white/[0.22] hover:to-white/[0.09] active:scale-95 backdrop-blur-3xl border border-white/65 hover:border-white/90 text-white flex items-center justify-center shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.95),inset_0_3px_5px_rgba(255,255,255,0.25),inset_0_-1.5px_2px_rgba(0,0,0,0.4),0_15px_35px_rgba(0,0,0,0.65),0_0_18px_rgba(255,255,255,0.2)] hover:shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,1),inset_0_3px_6px_rgba(255,255,255,0.35),inset_0_-1.5px_2px_rgba(0,0,0,0.45),0_18px_40px_rgba(0,0,0,0.7),0_0_28px_rgba(255,255,255,0.35)] transition-all hover:scale-110 cursor-pointer group"
+            className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-white/[0.28] via-white/[0.14] to-white/[0.05] hover:from-white/[0.40] hover:via-white/[0.22] hover:to-white/[0.09] active:scale-95 backdrop-blur-md sm:backdrop-blur-xl border border-white/65 hover:border-white/90 text-white flex items-center justify-center shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.95),inset_0_3px_5px_rgba(255,255,255,0.25),inset_0_-1.5px_2px_rgba(0,0,0,0.4),0_15px_35px_rgba(0,0,0,0.65),0_0_18px_rgba(255,255,255,0.2)] hover:shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,1),inset_0_3px_6px_rgba(255,255,255,0.35),inset_0_-1.5px_2px_rgba(0,0,0,0.45),0_18px_40px_rgba(0,0,0,0.7),0_0_28px_rgba(255,255,255,0.35)] transition-all hover:scale-110 cursor-pointer group"
             aria-label="Previous slide"
           >
             <svg className="w-5 h-5 -ml-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -580,7 +580,7 @@ export default function HeroSection({ content }) {
           <button
             type="button"
             onClick={handleNextSlide}
-            className="absolute -right-3 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-white/[0.28] via-white/[0.14] to-white/[0.05] hover:from-white/[0.40] hover:via-white/[0.22] hover:to-white/[0.09] active:scale-95 backdrop-blur-3xl border border-white/65 hover:border-white/90 text-white flex items-center justify-center shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.95),inset_0_3px_5px_rgba(255,255,255,0.25),inset_0_-1.5px_2px_rgba(0,0,0,0.4),0_15px_35px_rgba(0,0,0,0.65),0_0_18px_rgba(255,255,255,0.2)] hover:shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,1),inset_0_3px_6px_rgba(255,255,255,0.35),inset_0_-1.5px_2px_rgba(0,0,0,0.45),0_18px_40px_rgba(0,0,0,0.7),0_0_28px_rgba(255,255,255,0.35)] transition-all hover:scale-110 cursor-pointer group"
+            className="absolute -right-3 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-white/[0.28] via-white/[0.14] to-white/[0.05] hover:from-white/[0.40] hover:via-white/[0.22] hover:to-white/[0.09] active:scale-95 backdrop-blur-md sm:backdrop-blur-xl border border-white/65 hover:border-white/90 text-white flex items-center justify-center shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.95),inset_0_3px_5px_rgba(255,255,255,0.25),inset_0_-1.5px_2px_rgba(0,0,0,0.4),0_15px_35px_rgba(0,0,0,0.65),0_0_18px_rgba(255,255,255,0.2)] hover:shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,1),inset_0_3px_6px_rgba(255,255,255,0.35),inset_0_-1.5px_2px_rgba(0,0,0,0.45),0_18px_40px_rgba(0,0,0,0.7),0_0_28px_rgba(255,255,255,0.35)] transition-all hover:scale-110 cursor-pointer group"
             aria-label="Next slide"
           >
             <svg className="w-5 h-5 -mr-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -601,10 +601,10 @@ export default function HeroSection({ content }) {
               {extendedCards.map((card, idx) => (
                 <div
                   key={`${card.id}-${idx}`}
-                  style={{ width: `${100 / cardsPerView}%` }}
                   className="shrink-0 p-2 sm:p-2.5"
+                  style={{ width: `${100 / cardsPerView}%` }}
                 >
-                  <div className="relative h-[310px] sm:h-[340px] lg:h-[370px] rounded-3xl overflow-hidden border border-white/25 hover:border-white/60 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.45),0_25px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.08)] group transition-all duration-300 hover:scale-[1.02] backdrop-blur-2xl bg-gradient-to-b from-white/[0.14] via-white/[0.04] to-slate-950/85 hover:from-white/[0.20] hover:via-white/[0.08]">
+                  <div className="relative h-[310px] sm:h-[340px] lg:h-[370px] rounded-3xl overflow-hidden border border-white/25 hover:border-white/60 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.45),0_25px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.08)] group transition-all duration-300 hover:scale-[1.02] backdrop-blur-md sm:backdrop-blur-xl bg-gradient-to-b from-white/[0.14] via-white/[0.04] to-slate-950/85 hover:from-white/[0.20] hover:via-white/[0.08]">
                     {/* Top liquid reflection sheen */}
                     <div className="absolute inset-x-0 top-0 h-[40%] bg-gradient-to-b from-white/25 via-white/5 to-transparent pointer-events-none z-10" />
 

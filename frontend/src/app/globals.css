@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bebas+Neue&family=Caveat:wght@400;500;600;700&family=Cinzel:wght@600;700;800;900&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400;1,600&family=Fredoka:wght@600;700;800&family=Kalam:wght@400;700&family=Nunito:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 @import "../components/ui/ui-buttons.css";
@@ -62,14 +61,17 @@ body {
     -webkit-mask-image: radial-gradient(circle at 100% 100%, transparent 0, transparent 82px, black 83.5px);
     mask-image: radial-gradient(circle at 100% 100%, transparent 0, transparent 82px, black 83.5px);
   }
+
   .corner-cutout-bl {
     -webkit-mask-image: radial-gradient(circle at 0% 100%, transparent 0, transparent 82px, black 83.5px);
     mask-image: radial-gradient(circle at 0% 100%, transparent 0, transparent 82px, black 83.5px);
   }
+
   .corner-cutout-tr {
     -webkit-mask-image: radial-gradient(circle at 100% 0%, transparent 0, transparent 82px, black 83.5px);
     mask-image: radial-gradient(circle at 100% 0%, transparent 0, transparent 82px, black 83.5px);
   }
+
   .corner-cutout-tl {
     -webkit-mask-image: radial-gradient(circle at 0% 0%, transparent 0, transparent 82px, black 83.5px);
     mask-image: radial-gradient(circle at 0% 0%, transparent 0, transparent 82px, black 83.5px);
@@ -81,14 +83,17 @@ body {
     -webkit-mask-image: radial-gradient(circle at 100% 100%, transparent 0, transparent 88px, black 89.5px);
     mask-image: radial-gradient(circle at 100% 100%, transparent 0, transparent 88px, black 89.5px);
   }
+
   .corner-cutout-bl {
     -webkit-mask-image: radial-gradient(circle at 0% 100%, transparent 0, transparent 88px, black 89.5px);
     mask-image: radial-gradient(circle at 0% 100%, transparent 0, transparent 88px, black 89.5px);
   }
+
   .corner-cutout-tr {
     -webkit-mask-image: radial-gradient(circle at 100% 0%, transparent 0, transparent 88px, black 89.5px);
     mask-image: radial-gradient(circle at 100% 0%, transparent 0, transparent 88px, black 89.5px);
   }
+
   .corner-cutout-tl {
     -webkit-mask-image: radial-gradient(circle at 0% 0%, transparent 0, transparent 88px, black 89.5px);
     mask-image: radial-gradient(circle at 0% 0%, transparent 0, transparent 88px, black 89.5px);
@@ -159,16 +164,20 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .book-3d-cover-hinge,
   .book-3d-inside-page {
     transition: none !important;
   }
+
   .book-3d-cover-hinge {
     transform: none !important;
   }
+
   .book-3d-inside-page {
     transform: none !important;
   }
+
   .group:hover .book-3d-cover-hinge,
   .group:focus-visible .book-3d-cover-hinge,
   .group:focus-within .book-3d-cover-hinge {
@@ -176,6 +185,7 @@ body {
     box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3), 10px 10px 24px rgba(0, 0, 0, 0.35) !important;
     transition: none !important;
   }
+
   .group:hover .book-3d-inside-page,
   .group:focus-visible .book-3d-inside-page,
   .group:focus-within .book-3d-inside-page {
@@ -195,6 +205,7 @@ body {
     opacity: 0;
     transform: translateX(-16px) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translateX(0) scale(1);
@@ -214,6 +225,7 @@ body {
     transform: translateX(0%);
     opacity: 1;
   }
+
   100% {
     transform: translateX(-100%);
     opacity: 0;
@@ -225,6 +237,7 @@ body {
     transform: translateX(100%);
     opacity: 0;
   }
+
   100% {
     transform: translateX(0%);
     opacity: 1;
@@ -236,6 +249,7 @@ body {
     transform: translateX(0%);
     opacity: 1;
   }
+
   100% {
     transform: translateX(100%);
     opacity: 0;
@@ -247,6 +261,7 @@ body {
     transform: translateX(-100%);
     opacity: 0;
   }
+
   100% {
     transform: translateX(0%);
     opacity: 1;
@@ -274,6 +289,7 @@ body {
     opacity: 0.35;
     transform: scale(0.98) translateY(4px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -291,6 +307,7 @@ body {
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -300,6 +317,7 @@ body {
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0%);
   }
@@ -332,21 +350,26 @@ body {
     stroke-dashoffset: 2600;
     opacity: 0;
   }
+
   8% {
     opacity: 1;
   }
+
   48% {
     stroke-dashoffset: 0;
     opacity: 1;
   }
+
   75% {
     stroke-dashoffset: 0;
     opacity: 1;
   }
+
   92% {
     stroke-dashoffset: -2600;
     opacity: 0.15;
   }
+
   100% {
     stroke-dashoffset: -2600;
     opacity: 0;
@@ -392,25 +415,30 @@ body {
     clip-path: inset(0 100% 0 0);
     opacity: 0;
   }
+
   2% {
     opacity: 1;
   }
+
   32% {
     -webkit-clip-path: inset(0 0% 0 0);
     clip-path: inset(0 0% 0 0);
     opacity: 1;
   }
+
   /* Stays completely as it is for 3 full seconds (from 32% to 86% of 5.6s = ~3.0s hold) */
   86% {
     -webkit-clip-path: inset(0 0% 0 0);
     clip-path: inset(0 0% 0 0);
     opacity: 1;
   }
+
   94% {
     -webkit-clip-path: inset(0 0% 0 0);
     clip-path: inset(0 0% 0 0);
     opacity: 0;
   }
+
   100% {
     -webkit-clip-path: inset(0 100% 0 0);
     clip-path: inset(0 100% 0 0);
@@ -432,6 +460,7 @@ body {
   0% {
     stroke-dashoffset: 1400;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -447,6 +476,7 @@ body {
   0% {
     stroke-dashoffset: 100;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -462,6 +492,7 @@ body {
   0% {
     stroke-dashoffset: 260;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -477,6 +508,7 @@ body {
   0% {
     stroke-dashoffset: 100;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -493,6 +525,7 @@ body {
   0% {
     stroke-dashoffset: 1300;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -512,9 +545,11 @@ body {
     stroke-dashoffset: 300;
     opacity: 0;
   }
+
   15% {
     opacity: 1;
   }
+
   100% {
     stroke-dashoffset: 0;
     opacity: 1;
@@ -534,10 +569,13 @@ body {
 }
 
 @keyframes popInArrowhead {
-  0%, 75% {
+
+  0%,
+  75% {
     opacity: 0;
     transform: scale(0.2);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -558,9 +596,11 @@ body {
   0% {
     fill-opacity: 0;
   }
+
   50% {
     fill-opacity: 0.35;
   }
+
   100% {
     fill-opacity: 1;
   }
@@ -575,6 +615,7 @@ body {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-100%, 0, 0);
   }
@@ -584,6 +625,7 @@ body {
   0% {
     transform: translate3d(100%, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
@@ -593,6 +635,7 @@ body {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(100%, 0, 0);
   }
@@ -602,6 +645,7 @@ body {
   0% {
     transform: translate3d(-100%, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
@@ -622,10 +666,3 @@ body {
 .animate-card-slide-in-left {
   animation: cardSlideInLeft 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
-
-
-
-
-
-
-
