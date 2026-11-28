@@ -43,3 +43,9 @@ test-results/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Playwright test reports
+playwright-report/
+playwright-report-admin/
+test-results/
+
