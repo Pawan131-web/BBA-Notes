@@ -44,8 +44,8 @@ jobs:
         env:
           NODE_ENV: production
           SITE_URL: "https://bbaeasynotes.com"
-          NEXT_PUBLIC_API_URL: "https://api.bbaeasynotes.com"
-          API_URL: "https://api.bbaeasynotes.com"
+          NEXT_PUBLIC_API_URL: "https://api.bbaeasynotes.com/api"
+          API_URL: "https://api.bbaeasynotes.com/api"
         run: |
           cd frontend
           npm run build

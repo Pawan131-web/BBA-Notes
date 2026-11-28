@@ -24,7 +24,8 @@ function getBaseUrl() {
   const raw = isServer()
     ? process.env.API_URL || DEFAULT_API_URL
     : process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL;
-  return String(raw).replace(/\/+$/, "");
+  const clean = String(raw).replace(/\/+$/, "");
+  return clean.endsWith("/api") ? clean : `${clean}/api`;
 }
 
 /**
