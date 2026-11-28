@@ -1,0 +1,12 @@
+---
+deployment:
+  tasks:
+    # Install production-only Node dependencies
+    - export PATH=$PATH:/usr/local/bin:/opt/cpanel/ea-nodejs22/bin
+    - export NODE_ENV=production
+    - cd /home4/dreamsky/repositories/bba-notes/frontend
+    - npm ci --omit=dev --ignore-scripts
+    # Restart Passenger to serve new build
+    - mkdir -p tmp
+    - touch tmp/restart.txt
+    - pkill -9 -f "lsnode:/home4/dreamsky/repositories/bba-notes" || true

@@ -1,4 +1,4 @@
-name: Deploy to cPanel
+name: Deploy to cPanel via Git
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
     paths:
       - "frontend/**"
       - ".github/workflows/deploy.yml"
+      - ".cpanel.yml"
   workflow_dispatch:
 
 concurrency:
@@ -20,6 +21,9 @@ jobs:
     steps:
       - name: 1. Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 2. Setup Node.js 22
         uses: actions/setup-node@v4
@@ -41,44 +45,21 @@ jobs:
         run: |
           cd frontend
           npm run build
-          # Create lean deployment archive with .next production bundle and brand icons
-          tar -czf ../next-build.tar.gz --exclude=".next/cache" --exclude=".next/dev" .next public/favicon.ico public/icon.png public/icon-192.png public/icon-512.png public/apple-icon.png
 
-      - name: 5. Copy Build to cPanel Server
-        uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.CPANEL_HOST }}
-          username: ${{ secrets.CPANEL_USER }}
-          password: ${{ secrets.CPANEL_PASSWORD }}
-          key: ${{ secrets.CPANEL_SSH_KEY }}
-          port: ${{ secrets.CPANEL_PORT || 22 }}
-          source: "next-build.tar.gz"
-          target: "/home4/dreamsky/repositories/bba-notes/frontend/"
+      - name: 5. Push build to deploy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: 6. Extract, Sync Git & Restart Passenger on cPanel
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.CPANEL_HOST }}
-          username: ${{ secrets.CPANEL_USER }}
-          password: ${{ secrets.CPANEL_PASSWORD }}
-          key: ${{ secrets.CPANEL_SSH_KEY }}
-          port: ${{ secrets.CPANEL_PORT || 22 }}
-          script: |
-            echo "--- PULLING LATEST SOURCE CODE ---"
-            cd ~/repositories/bba-notes
-            git pull origin main
+          # Switch to (or create) the deploy branch
+          git checkout -B deploy
 
-            echo "--- EXTRACTING PRODUCTION BUILD ---"
-            cd ~/repositories/bba-notes/frontend
-            tar -xzf next-build.tar.gz
-            rm -f next-build.tar.gz
+          # Stage the built .next folder and icons (normally gitignored)
+          git add -f frontend/.next
+          git add -f frontend/public/favicon.ico frontend/public/icon.png
+          git add -f frontend/public/icon-192.png frontend/public/icon-512.png
+          git add -f frontend/public/apple-icon.png
+          git add .cpanel.yml
 
-            echo "--- RESTARTING PASSENGER SERVICE ---"
-            mkdir -p tmp
-            touch tmp/restart.txt
-            pkill -9 -f "lsnode:/home4/dreamsky/repositories/bba-notes/frontend" || true
-            sleep 2
-
-            echo "--- VERIFYING LIVE DEPLOYMENT ---"
-            curl -sI https://bbaeasynotes.com | head -5
-            echo "SUCCESS: BBA Easy Notes updated live!"
+          git commit -m "deploy: build from $(git rev-parse --short origin/main) [skip ci]"
+          git push origin deploy --force
