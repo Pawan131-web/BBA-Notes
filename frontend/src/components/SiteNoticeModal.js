@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { X, AlertCircle, Mail, ArrowRight } from "lucide-react";
 
 const STORAGE_KEY = "bba_beta_notice_dismissed";
@@ -88,13 +87,9 @@ export default function SiteNoticeModal() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
 
-          {/* Development Status Badge */}
-          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-              Under Active Development · Beta
-            </span>
-            <span className="text-[11px] text-white/70 font-medium">BBA Easy Notes</span>
+          {/* Brand Watermark */}
+          <div className="absolute bottom-3 right-4 text-white">
+            <span className="text-[11px] text-white/80 font-medium drop-shadow-sm">BBA Easy Notes</span>
           </div>
         </div>
 
@@ -146,20 +141,12 @@ export default function SiteNoticeModal() {
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
-            <Link
-              href="/about-us"
-              onClick={handleDismiss}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors order-2 sm:order-1"
-            >
-              Read our mission &rarr;
-            </Link>
-
+          {/* Action Button */}
+          <div className="pt-2 flex justify-end border-t border-slate-100">
             <button
               type="button"
               onClick={handleDismiss}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer order-1 sm:order-2"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer"
             >
               <span>Continue to Site</span>
               <ArrowRight className="w-3.5 h-3.5" />
