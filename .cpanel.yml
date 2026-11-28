@@ -1,7 +1,7 @@
 ---
 deployment:
   tasks:
-    - export PATH=$PATH:/usr/local/bin:/opt/cpanel/ea-nodejs22/bin
+    - export PATH=/opt/alt/alt-nodejs22/root/usr/bin:$PATH
     - export NODE_ENV=production
     - cd /home4/dreamsky/repositories/bba-notes/frontend
     - npm ci --omit=dev --ignore-scripts
