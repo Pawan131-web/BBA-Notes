@@ -2,8 +2,10 @@
 // Single API client for the BBA Easy Notes backend.
 // Every function returns { data, meta, error, status } and never throws.
 
+import { cache } from "react";
+
 const DEFAULT_API_URL = "http://localhost:4000/api";
-const REQUEST_TIMEOUT_MS = 8000;
+const REQUEST_TIMEOUT_MS = isServer() ? 2500 : 8000;
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ALLOWED_SORTS = new Set(["recommended", "files", "title"]);
@@ -464,24 +466,24 @@ export async function sendMessage(payload) {
  * Public site settings (announcement, contact, featureFlags).
  * Server-side calls cached for 60 seconds.
  */
-export async function getSettings() {
+export const getSettings = cache(async function getSettings() {
   return request("/settings", {
     method: "GET",
     revalidateSeconds: 60,
   });
-}
+});
 
 /**
  * GET /api/content
  * Public site content blocks.
  * Server-side calls cached for 60 seconds.
  */
-export async function getContent() {
+export const getContent = cache(async function getContent() {
   return request("/content", {
     method: "GET",
     revalidateSeconds: 60,
   });
-}
+});
 
 const PAPERS_UNI_SLUG_MAP = {
   tu: "tribhuvan-university",
