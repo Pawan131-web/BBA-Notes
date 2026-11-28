@@ -1,7 +1,6 @@
 import "@/components/admin/admin.css";
 import { ThemeProvider } from "@/components/admin/ThemeContext";
 
-export const instant = false;
 
 export const metadata = {
   title: {

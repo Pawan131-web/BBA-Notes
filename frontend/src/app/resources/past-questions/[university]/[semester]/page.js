@@ -6,7 +6,6 @@ import { getPapersSemester } from "@/lib/api";
 import { mergeSemesterPapers } from "@/lib/papersMerge";
 import { buildPageMetadata } from "@/lib/metadata";
 
-export const instant = false;
 
 const UNIVERSITY_MAP = {
   tu: { name: "Tribhuvan University", shortCode: "TU", dbSlug: "tribhuvan-university", manifestKey: "tu" },

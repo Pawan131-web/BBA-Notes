@@ -9,7 +9,6 @@ import PdfNotesViewer from "@/components/notes/PdfNotesViewer";
 import ErrorState from "@/components/ErrorState";
 import { buildPageMetadata, DEFAULT_DESCRIPTION } from "@/lib/metadata";
 
-export const instant = false;
 
 /**
  * Parses the ?unit= query param.

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { requireAdminSession } from "@/lib/adminServer";
 import AdminShell from "@/components/admin/AdminShell";
 
-export const instant = false;
 
 export default async function ProtectedAdminLayout({ children }) {
   const { user, error } = await requireAdminSession();

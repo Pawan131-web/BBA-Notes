@@ -40,6 +40,7 @@ export default defineConfig({
       port: 3100,
       timeout: 60000,
       reuseExistingServer: true,
+      cwd: '.',
       env: {
         PORT: '3100',
         API_URL: 'http://localhost:4100/api',

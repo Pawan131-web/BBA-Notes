@@ -1,6 +1,5 @@
 import UnitEditorClient from "@/components/admin/UnitEditorClient";
 
-export const instant = false;
 
 export const metadata = {
   title: "Edit Unit",

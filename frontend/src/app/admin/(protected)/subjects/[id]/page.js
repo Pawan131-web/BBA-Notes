@@ -1,6 +1,5 @@
 import AdminSubjectDetailClient from "@/components/admin/AdminSubjectDetailClient";
 
-export const instant = false;
 
 export const metadata = {
   title: "Subject Detail",

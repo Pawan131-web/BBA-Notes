@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { getContent } from "@/lib/api";
 import ContentManagerClient from "@/components/admin/site/ContentManagerClient";
 
-export const instant = false;
 
 export const metadata = {
   title: "Content Blocks Manager",
