@@ -1,5 +1,9 @@
-\nexport const instant = false;
+import { Suspense } from "react";
+import { getAdminSettings } from "@/lib/adminApi";
+import { getAdminCookieHeader } from "@/lib/adminServer";
+import HomepageSectionsClient from "@/components/admin/site/HomepageSectionsClient";
 
+export const instant = false;
 
 export const metadata = {
   title: "Homepage Layout Manager",

@@ -1,5 +1,15 @@
-\nexport const instant = false;
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import "katex/dist/katex.min.css";
+import { getSubject, getUnit } from "@/lib/api";
+import { extractMarkdownToc, computeReadingTimeMinutes } from "@/lib/markdown";
+import MarkdownContent from "@/components/notes/MarkdownContent";
+import UniversalNotesReader from "@/components/notes/UniversalNotesReader";
+import PdfNotesViewer from "@/components/notes/PdfNotesViewer";
+import ErrorState from "@/components/ErrorState";
+import { buildPageMetadata, DEFAULT_DESCRIPTION } from "@/lib/metadata";
 
+export const instant = false;
 
 /**
  * Parses the ?unit= query param.

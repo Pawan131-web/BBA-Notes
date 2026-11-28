@@ -1,5 +1,12 @@
-\nexport const instant = false;
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import PaperReaderClient from "@/components/resources/PaperReaderClient";
+import papersManifest from "@/data/papers.manifest.json";
+import { getPapersSemester } from "@/lib/api";
+import { mergeSemesterPapers } from "@/lib/papersMerge";
+import { buildPageMetadata } from "@/lib/metadata";
 
+export const instant = false;
 
 const UNIVERSITY_MAP = {
   tu: { name: "Tribhuvan University", shortCode: "TU", dbSlug: "tribhuvan-university", manifestKey: "tu" },

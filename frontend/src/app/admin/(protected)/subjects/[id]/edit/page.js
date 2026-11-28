@@ -1,5 +1,6 @@
-\nexport const instant = false;
+import SubjectEditClient from "@/components/admin/SubjectEditClient";
 
+export const instant = false;
 
 export const metadata = {
   title: "Edit Subject",

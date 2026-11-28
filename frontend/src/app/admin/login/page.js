@@ -5,6 +5,8 @@ import { getAdminCookieHeader } from "@/lib/adminServer";
 import { getAdminMe } from "@/lib/adminApi";
 import AdminLoginForm from "@/components/admin/AdminLoginForm";
 
+export const instant = false;
+
 export const metadata = {
   title: "Admin Sign in | BBA Easy Notes",
   icons: {
