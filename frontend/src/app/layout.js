@@ -179,6 +179,9 @@ export const metadata = {
     description: DEFAULT_DESCRIPTION,
     images: [SOCIAL_IMAGE.url],
   },
+  verification: {
+    google: "MCa00tpeFduOxQ8C3riVprwgh1SnAM9ZvM5CyfRo7Uk",
+  },
 };
 
 export default async function RootLayout({ children }) {
