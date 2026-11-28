@@ -5,6 +5,9 @@ import { getAdminCookieHeader } from "@/lib/adminServer";
 import { getAdminMe } from "@/lib/adminApi";
 import AdminLoginForm from "@/components/admin/AdminLoginForm";
 
+// Force dynamic rendering — this page reads cookies() and searchParams at request time
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Admin Sign in | BBA Easy Notes",
   icons: {
