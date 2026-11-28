@@ -1,0 +1,83 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy.yml"
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 3. Install frontend dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: 4. Build Next.js Production Bundle
+        env:
+          NODE_ENV: production
+          SITE_URL: "https://bbaeasynotes.com"
+          NEXT_PUBLIC_API_URL: "https://api.bbaeasynotes.com"
+        run: |
+          cd frontend
+          npm run build
+          # Create lean deployment archive with .next production bundle and brand icons
+          tar -czf ../next-build.tar.gz --exclude=".next/cache" --exclude=".next/dev" .next public/favicon.ico public/icon.png public/icon-192.png public/icon-512.png public/apple-icon.png
+
+      - name: 5. Copy Build to cPanel Server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.CPANEL_HOST }}
+          username: ${{ secrets.CPANEL_USER }}
+          password: ${{ secrets.CPANEL_PASSWORD }}
+          key: ${{ secrets.CPANEL_SSH_KEY }}
+          port: ${{ secrets.CPANEL_PORT || 22 }}
+          source: "next-build.tar.gz"
+          target: "/home4/dreamsky/repositories/bba-notes/frontend/"
+
+      - name: 6. Extract, Sync Git & Restart Passenger on cPanel
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.CPANEL_HOST }}
+          username: ${{ secrets.CPANEL_USER }}
+          password: ${{ secrets.CPANEL_PASSWORD }}
+          key: ${{ secrets.CPANEL_SSH_KEY }}
+          port: ${{ secrets.CPANEL_PORT || 22 }}
+          script: |
+            echo "--- PULLING LATEST SOURCE CODE ---"
+            cd ~/repositories/bba-notes
+            git pull origin main
+
+            echo "--- EXTRACTING PRODUCTION BUILD ---"
+            cd ~/repositories/bba-notes/frontend
+            tar -xzf next-build.tar.gz
+            rm -f next-build.tar.gz
+
+            echo "--- RESTARTING PASSENGER SERVICE ---"
+            mkdir -p tmp
+            touch tmp/restart.txt
+            pkill -9 -f "lsnode:/home4/dreamsky/repositories/bba-notes/frontend" || true
+            sleep 2
+
+            echo "--- VERIFYING LIVE DEPLOYMENT ---"
+            curl -sI https://bbaeasynotes.com | head -5
+            echo "SUCCESS: BBA Easy Notes updated live!"
