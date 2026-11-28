@@ -413,6 +413,13 @@ export default function Footer({ content }) {
                     <a href={`mailto:${contact.email}`}>{contact.email}</a>
                   </p>
                 )}
+                {(contact.secondaryEmail || "bbaeasynotess@gmail.com") && (contact.secondaryEmail !== contact.email) && (
+                  <p className="text-slate-400 hover:text-white transition-colors">
+                    <a href={`mailto:${contact.secondaryEmail || "bbaeasynotess@gmail.com"}`}>
+                      {contact.secondaryEmail || "bbaeasynotess@gmail.com"}
+                    </a>
+                  </p>
+                )}
                 <p className="text-slate-400">
                   {phone}
                 </p>

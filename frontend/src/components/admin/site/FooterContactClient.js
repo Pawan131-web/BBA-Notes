@@ -121,6 +121,7 @@ export default function FooterContactClient() {
   // Form State
   const [formData, setFormData] = useState({
     email: "",
+    secondaryEmail: "",
     telegramUrl: "",
     whatsappUrl: "",
     facebookUrl: "",
@@ -140,6 +141,7 @@ export default function FooterContactClient() {
       const contact = res.data?.contact || {};
       const state = {
         email: contact.email || "",
+        secondaryEmail: contact.secondaryEmail || "",
         telegramUrl: contact.telegramUrl || "",
         whatsappUrl: contact.whatsappUrl || "",
         facebookUrl: contact.facebookUrl || "",
@@ -176,6 +178,16 @@ export default function FooterContactClient() {
         errs.email = "Email must be 200 characters or fewer";
       } else if (!EMAIL_REGEX.test(val)) {
         errs.email = "Please enter a valid email address";
+      }
+    }
+
+    // Secondary Email
+    if (formData.secondaryEmail && formData.secondaryEmail.trim()) {
+      const val = formData.secondaryEmail.trim();
+      if (val.length > 200) {
+        errs.secondaryEmail = "Secondary email must be 200 characters or fewer";
+      } else if (!EMAIL_REGEX.test(val)) {
+        errs.secondaryEmail = "Please enter a valid email address";
       }
     }
 
@@ -225,6 +237,7 @@ export default function FooterContactClient() {
     try {
       const payload = {
         email: formData.email.trim() || null,
+        secondaryEmail: formData.secondaryEmail.trim() || null,
         telegramUrl: formData.telegramUrl.trim() || null,
         whatsappUrl: formData.whatsappUrl.trim() || null,
         facebookUrl: formData.facebookUrl.trim() || null,
@@ -330,38 +343,74 @@ export default function FooterContactClient() {
               </h2>
             </div>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <label
-                  htmlFor="contact-email"
-                  className="font-semibold text-[var(--admin-text-main)]"
-                >
-                  Contact Email Address
-                </label>
-                <span className="text-[11px] font-mono text-[var(--admin-text-muted)]">
-                  {formData.email.length} / 200
-                </span>
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <label
+                    htmlFor="contact-email"
+                    className="font-semibold text-[var(--admin-text-main)]"
+                  >
+                    Primary Contact Email (Domain)
+                  </label>
+                  <span className="text-[11px] font-mono text-[var(--admin-text-muted)]">
+                    {formData.email.length} / 200
+                  </span>
+                </div>
+                <input
+                  id="contact-email"
+                  type="email"
+                  value={formData.email}
+                  maxLength={200}
+                  onChange={(e) => handleChange("email", e.target.value)}
+                  placeholder="contact.us@bbaeasynotes.com"
+                  className={`w-full px-3 py-2 text-xs sm:text-sm rounded-lg border bg-[var(--admin-card-bg)] text-[var(--admin-text-main)] transition focus:outline-none focus:ring-2 focus:ring-[var(--admin-yellow)] ${
+                    errors.email
+                      ? "border-rose-400 ring-rose-200"
+                      : "border-[var(--admin-border)]"
+                  }`}
+                />
+                {errors.email ? (
+                  <p className="text-[11px] text-rose-500">{errors.email}</p>
+                ) : (
+                  <p className="text-[11px] text-[var(--admin-text-muted)]">
+                    Official domain email displayed in the footer.
+                  </p>
+                )}
               </div>
-              <input
-                id="contact-email"
-                type="email"
-                value={formData.email}
-                maxLength={200}
-                onChange={(e) => handleChange("email", e.target.value)}
-                placeholder="e.g. bbaeasynotess@gmail.com"
-                className={`w-full px-3 py-2 text-xs sm:text-sm rounded-lg border bg-[var(--admin-card-bg)] text-[var(--admin-text-main)] transition focus:outline-none focus:ring-2 focus:ring-[var(--admin-yellow)] ${
-                  errors.email
-                    ? "border-rose-400 ring-rose-200"
-                    : "border-[var(--admin-border)]"
-                }`}
-              />
-              {errors.email ? (
-                <p className="text-[11px] text-rose-500">{errors.email}</p>
-              ) : (
-                <p className="text-[11px] text-[var(--admin-text-muted)]">
-                  Publicly displayed in the footer and utilized for student inquiries.
-                </p>
-              )}
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <label
+                    htmlFor="contact-secondary-email"
+                    className="font-semibold text-[var(--admin-text-main)]"
+                  >
+                    Secondary / Backup Email
+                  </label>
+                  <span className="text-[11px] font-mono text-[var(--admin-text-muted)]">
+                    {formData.secondaryEmail.length} / 200
+                  </span>
+                </div>
+                <input
+                  id="contact-secondary-email"
+                  type="email"
+                  value={formData.secondaryEmail}
+                  maxLength={200}
+                  onChange={(e) => handleChange("secondaryEmail", e.target.value)}
+                  placeholder="bbaeasynotess@gmail.com"
+                  className={`w-full px-3 py-2 text-xs sm:text-sm rounded-lg border bg-[var(--admin-card-bg)] text-[var(--admin-text-main)] transition focus:outline-none focus:ring-2 focus:ring-[var(--admin-yellow)] ${
+                    errors.secondaryEmail
+                      ? "border-rose-400 ring-rose-200"
+                      : "border-[var(--admin-border)]"
+                  }`}
+                />
+                {errors.secondaryEmail ? (
+                  <p className="text-[11px] text-rose-500">{errors.secondaryEmail}</p>
+                ) : (
+                  <p className="text-[11px] text-[var(--admin-text-muted)]">
+                    Backup gmail address also displayed as alternate site contact.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 

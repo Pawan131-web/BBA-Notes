@@ -81,8 +81,8 @@ const HERO_CARDS = [
   },
 ];
 
-// 3-set circular buffer for seamless, infinite looping without rewinding
-const EXTENDED_CARDS = [...HERO_CARDS, ...HERO_CARDS, ...HERO_CARDS];
+// 5-set circular buffer for seamless, rock-solid infinite looping without ever running out of bounds
+const EXTENDED_CARDS = [...HERO_CARDS, ...HERO_CARDS, ...HERO_CARDS, ...HERO_CARDS, ...HERO_CARDS];
 
 export default function HeroSection({ content }) {
   const router = useRouter();
@@ -90,7 +90,6 @@ export default function HeroSection({ content }) {
   const [semester, setSemester] = useState("");
   const [query, setQuery] = useState("");
   const [openDropdown, setOpenDropdown] = useState(null); // 'uni' | 'sem' | 'subject' | null
-  const [isSearchActive, setIsSearchActive] = useState(false);
 
   const heroTitle = content?.title || "Everything You Need to Ace BBA, in One Place";
   const heroSubtitle =
@@ -102,17 +101,16 @@ export default function HeroSection({ content }) {
       : POPULAR_SUBJECTS;
   const cards =
     Array.isArray(content?.cards) && content.cards.length > 0 ? content.cards : HERO_CARDS;
-  const extendedCards = [...cards, ...cards, ...cards];
+  const extendedCards = [...cards, ...cards, ...cards, ...cards, ...cards];
 
   const universityOptions = UNIVERSITY_OPTIONS;
   
-  // Continuous circular loop carousel state (starts at middle set index = cards.length)
-  const [currentIndex, setCurrentIndex] = useState(cards.length);
+  // Continuous circular loop carousel state (starts at middle set index = cards.length * 2)
+  const [currentIndex, setCurrentIndex] = useState(cards.length * 2);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [isCarouselHovered, setIsCarouselHovered] = useState(false);
   const containerRef = useRef(null);
-  const timerRef = useRef(null);
 
   // Responsive cards per view tracking
   useEffect(() => {
@@ -132,15 +130,30 @@ export default function HeroSection({ content }) {
     return () => window.removeEventListener("resize", updateCardsPerView);
   }, []);
 
-  // Seamless circular auto-advance every 4.5s (pauses on hover or active search)
+  // Seamless circular auto-advance every 4.5s (pauses on hover and when browser tab is inactive)
   useEffect(() => {
-    if (isSearchActive || isCarouselHovered) return;
+    if (isCarouselHovered) return;
     const interval = setInterval(() => {
+      // Do not tick if tab is backgrounded / hidden to prevent out-of-bounds drift
+      if (typeof document !== "undefined" && document.hidden) return;
       setIsTransitioning(true);
       setCurrentIndex((prev) => prev + 1);
     }, 4500);
     return () => clearInterval(interval);
-  }, [isSearchActive, isCarouselHovered]);
+  }, [isCarouselHovered]);
+
+  // When tab becomes visible again, instantly normalize currentIndex to safe middle set
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) return;
+      const total = cards.length;
+      setIsTransitioning(false);
+      setCurrentIndex((prev) => total * 2 + (((prev % total) + total) % total));
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, [cards.length]);
 
   // When instant teleport happens without transition, re-enable transition for subsequent slides
   useEffect(() => {
@@ -167,84 +180,54 @@ export default function HeroSection({ content }) {
 
   const jumpToSlide = (idx) => {
     setIsTransitioning(true);
-    setCurrentIndex(cards.length + idx);
+    setCurrentIndex(cards.length * 2 + idx);
   };
 
   // Instant seamless teleport on transition end when crossing boundary
   const handleTransitionEnd = () => {
-    if (currentIndex >= cards.length * 2) {
+    const total = cards.length;
+    if (currentIndex >= total * 3 || currentIndex < total) {
       setIsTransitioning(false);
-      setCurrentIndex(currentIndex - cards.length);
-    } else if (currentIndex < cards.length) {
-      setIsTransitioning(false);
-      setCurrentIndex(currentIndex + cards.length);
+      const normalized = ((currentIndex % total) + total) % total;
+      setCurrentIndex(total * 2 + normalized);
     }
   };
 
   const activeDot = ((currentIndex % cards.length) + cards.length) % cards.length;
 
-  // 5-second inactivity timer helper: restores cards if screen is left untouched
-  const resetTimer = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => {
-      setOpenDropdown(null);
-      setIsSearchActive(false);
-    }, 5000);
-  };
-
   const handleOpenDropdown = (type) => {
-    if (openDropdown === type) {
-      setOpenDropdown(null);
-      resetTimer();
-    } else {
-      setOpenDropdown(type);
-      setIsSearchActive(true);
-      resetTimer();
-    }
+    setOpenDropdown((prev) => (prev === type ? null : type));
   };
 
   const selectUniversity = (id) => {
     setUniversity(id);
     setOpenDropdown(null);
-    setIsSearchActive(true);
-    resetTimer();
   };
 
   const selectSemester = (id) => {
     setSemester(id);
     setOpenDropdown(null);
-    setIsSearchActive(true);
-    resetTimer();
   };
 
   const selectSubject = (subj) => {
     setQuery(subj);
     setOpenDropdown(null);
-    setIsSearchActive(true);
-    resetTimer();
   };
 
-  // Close open dropdown and restore cards when clicking outside the search capsule
+  // Close open dropdown when clicking outside the search capsule
   useEffect(() => {
     function handleClickOutside(event) {
       if (containerRef.current && !containerRef.current.contains(event.target)) {
-        if (timerRef.current) clearTimeout(timerRef.current);
         setOpenDropdown(null);
-        setIsSearchActive(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleSearch = (e) => {
     e?.preventDefault?.();
-    if (timerRef.current) clearTimeout(timerRef.current);
     setOpenDropdown(null);
-    setIsSearchActive(false);
     const params = new URLSearchParams();
     if (university) params.set("university", university);
     if (semester) {
@@ -303,9 +286,6 @@ export default function HeroSection({ content }) {
           {/* Full-Width Search Console (VisionOS-inspired Liquid Glass Capsule) */}
           <div
             ref={containerRef}
-            onMouseMove={() => {
-              if (isSearchActive) resetTimer();
-            }}
             className="relative z-40 w-full max-w-4xl mx-auto mt-8 sm:mt-10"
           >
             <div className="relative backdrop-blur-3xl bg-gradient-to-b from-white/[0.18] via-white/[0.08] to-white/[0.03] hover:from-white/[0.22] hover:via-white/[0.11] hover:to-white/[0.05] p-1.5 sm:p-2 rounded-full border border-white/45 hover:border-white/65 shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.85),inset_0_3px_6px_rgba(255,255,255,0.22),inset_0_-2px_4px_rgba(0,0,0,0.45),inset_1.5px_0_3px_rgba(255,255,255,0.2),inset_-1.5px_0_3px_rgba(255,255,255,0.2),0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(255,255,255,0.12)] flex items-center justify-between gap-1 sm:gap-2 lg:gap-3 transition-all duration-300">
@@ -561,13 +541,7 @@ export default function HeroSection({ content }) {
           </div>
 
           {/* Popular Search Topics (Liquid Glass Pills matching Image 1) */}
-          <div
-            className={`flex flex-wrap items-center justify-center gap-2.5 mt-5 max-w-3xl relative z-10 transition-all duration-500 ease-in-out ${
-              isSearchActive
-                ? "opacity-0 -translate-y-2 pointer-events-none"
-                : "opacity-100 translate-y-0"
-            }`}
-          >
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5 max-w-3xl relative z-10 transition-all duration-300">
             <span className="text-xs sm:text-sm font-medium text-white/75 mr-1 flex items-center gap-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
               <span>🔥</span> Popular:
             </span>
@@ -588,11 +562,7 @@ export default function HeroSection({ content }) {
         <div
           onMouseEnter={() => setIsCarouselHovered(true)}
           onMouseLeave={() => setIsCarouselHovered(false)}
-          className={`relative w-full max-w-6xl mx-auto mt-12 sm:mt-14 lg:mt-16 transition-all duration-500 ease-in-out ${
-            isSearchActive
-              ? "opacity-0 translate-y-6 pointer-events-none invisible"
-              : "opacity-100 translate-y-0 visible"
-          }`}
+          className="relative w-full max-w-6xl mx-auto mt-12 sm:mt-14 lg:mt-16 transition-all duration-300 opacity-100 translate-y-0 visible"
         >
           {/* Left Arrow Button (Circular Liquid Glass matching Image 1) */}
           <button
@@ -643,8 +613,10 @@ export default function HeroSection({ content }) {
                       src={card.image}
                       alt={card.title}
                       fill
+                      loading={idx >= cards.length * 2 && idx < cards.length * 2 + cardsPerView ? "eager" : "lazy"}
+                      quality={80}
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108 opacity-90 group-hover:opacity-100"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 360px"
                     />
 
                     {/* Multi-stop Vignette Gradient for Contrast */}

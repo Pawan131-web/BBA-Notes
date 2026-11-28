@@ -535,8 +535,8 @@ export default function AboutUsSection({ content }) {
             <p>
               Last Updated: 2026. Governed by the laws of Nepal and international digital property treaties.
             </p>
-            <div className="flex items-center gap-4 text-slate-700 font-medium">
-              <span>Contact: contact.us@bbaeasynotes.com</span>
+            <div className="flex flex-wrap items-center gap-3 text-slate-700 font-medium">
+              <span>Contact: <a href="mailto:contact.us@bbaeasynotes.com" className="hover:underline">contact.us@bbaeasynotes.com</a> / <a href="mailto:bbaeasynotess@gmail.com" className="hover:underline">bbaeasynotess@gmail.com</a></span>
               <span>•</span>
               <Link href="/notes" className="text-blue-600 hover:underline">
                 Explore Notes

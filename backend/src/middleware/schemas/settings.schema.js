@@ -58,6 +58,16 @@ export const contactSchema = z.strictObject({
     }, 'email must be a valid email')
     .nullable()
     .optional(),
+  secondaryEmail: z
+    .string({ error: 'secondaryEmail must be a string' })
+    .trim()
+    .max(200, 'secondaryEmail must be 200 characters or fewer')
+    .refine((val) => {
+      if (!val) return true
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
+    }, 'secondaryEmail must be a valid email')
+    .nullable()
+    .optional(),
   telegramUrl: httpsOnlyUrl,
   whatsappUrl: httpsOnlyUrl,
   facebookUrl: httpsOnlyUrl,
@@ -205,6 +215,7 @@ export const SETTINGS_DEFAULTS = {
   },
   contact: {
     email: 'contact.us@bbaeasynotes.com',
+    secondaryEmail: 'bbaeasynotess@gmail.com',
     telegramUrl: null,
     whatsappUrl: null,
     facebookUrl: 'https://www.facebook.com/bba.easy.notes/',

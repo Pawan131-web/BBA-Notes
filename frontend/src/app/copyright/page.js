@@ -113,6 +113,10 @@ export default function CopyrightPage() {
                   Report to:{" "}
                   <a href="mailto:contact.us@bbaeasynotes.com" className="text-blue-600 hover:underline">
                     contact.us@bbaeasynotes.com
+                  </a>{" "}
+                  /{" "}
+                  <a href="mailto:bbaeasynotess@gmail.com" className="text-blue-600 hover:underline">
+                    bbaeasynotess@gmail.com
                   </a>
                 </span>
                 <span>•</span>

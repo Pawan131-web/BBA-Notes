@@ -28,6 +28,7 @@ export const DEFAULT_ANNOUNCEMENT = {
 
 export const DEFAULT_CONTACT = {
   email: "contact.us@bbaeasynotes.com",
+  secondaryEmail: "bbaeasynotess@gmail.com",
   telegramUrl: null,
   whatsappUrl: null,
   facebookUrl: "https://www.facebook.com/bba.easy.notes/",

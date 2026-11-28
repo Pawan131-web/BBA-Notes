@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import MaintenanceScreen from "@/components/MaintenanceScreen";
@@ -31,6 +32,22 @@ export default function PublicShell({
 }) {
   const pathname = usePathname() || "";
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  // On page refresh or new load, ensure user starts at the top of the page
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+
+      const handleBeforeUnload = () => {
+        window.scrollTo(0, 0);
+      };
+      window.addEventListener("beforeunload", handleBeforeUnload);
+      return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+    }
+  }, []);
 
   if (isAdmin) {
     return <>{children}</>;

@@ -190,6 +190,7 @@ export default function AdminSettingsClient() {
 
   const [contactForm, setContactForm] = useState({
     email: "",
+    secondaryEmail: "",
     telegramUrl: "",
     whatsappUrl: "",
     facebookUrl: "",
@@ -219,7 +220,7 @@ export default function AdminSettingsClient() {
     setInitialSettings({ announcement: { ...ann }, contact: { ...con }, featureFlags: { ...flags } });
     setAnnouncementForm({ enabled: Boolean(ann.enabled), text: ann.text || "", linkUrl: ann.linkUrl || "" });
     setContactForm({
-      email: con.email || "", telegramUrl: con.telegramUrl || "", whatsappUrl: con.whatsappUrl || "",
+      email: con.email || "", secondaryEmail: con.secondaryEmail || "", telegramUrl: con.telegramUrl || "", whatsappUrl: con.whatsappUrl || "",
       facebookUrl: con.facebookUrl || "", instagramUrl: con.instagramUrl || "", youtubeUrl: con.youtubeUrl || "",
     });
     setFeatureFlagsForm({
@@ -291,6 +292,8 @@ export default function AdminSettingsClient() {
     const errors = {};
     const emailTrimmed = contactForm.email.trim();
     if (emailTrimmed && !EMAIL_REGEX.test(emailTrimmed)) errors.email = "Please enter a valid email address.";
+    const secondaryEmailTrimmed = (contactForm.secondaryEmail || "").trim();
+    if (secondaryEmailTrimmed && !EMAIL_REGEX.test(secondaryEmailTrimmed)) errors.secondaryEmail = "Please enter a valid email address.";
     for (const key of ["telegramUrl", "whatsappUrl", "facebookUrl", "instagramUrl", "youtubeUrl"]) {
       if (contactForm[key] && !isSafeHttpsUrl(contactForm[key])) errors[key] = "Must be a valid https:// URL.";
     }
@@ -299,6 +302,7 @@ export default function AdminSettingsClient() {
     setSavingContact(true);
     const payload = {
       email: emailTrimmed || null,
+      secondaryEmail: secondaryEmailTrimmed || null,
       telegramUrl: contactForm.telegramUrl.trim() || null,
       whatsappUrl: contactForm.whatsappUrl.trim() || null,
       facebookUrl: contactForm.facebookUrl.trim() || null,
@@ -696,20 +700,37 @@ export default function AdminSettingsClient() {
                 iconBg="bg-blue-50 dark:bg-blue-950/40"
               >
                 <form onSubmit={handleSaveContact} className="space-y-5">
-                  <FormField
-                    label="Support Email Address"
-                    htmlFor="contact-email"
-                    error={contactErrors.email}
-                    helperText="Used for student inquiries and official communications."
-                  >
-                    <Input
-                      id="contact-email"
-                      type="email"
-                      value={contactForm.email}
-                      onChange={(e) => setContactForm((prev) => ({ ...prev, email: e.target.value }))}
-                      placeholder="bbaeasynotess@gmail.com"
-                    />
-                  </FormField>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FormField
+                      label="Primary Support Email"
+                      htmlFor="contact-email"
+                      error={contactErrors.email}
+                      helperText="Official domain email (e.g. contact.us@bbaeasynotes.com)"
+                    >
+                      <Input
+                        id="contact-email"
+                        type="email"
+                        value={contactForm.email}
+                        onChange={(e) => setContactForm((prev) => ({ ...prev, email: e.target.value }))}
+                        placeholder="contact.us@bbaeasynotes.com"
+                      />
+                    </FormField>
+
+                    <FormField
+                      label="Secondary / Backup Email"
+                      htmlFor="contact-secondary-email"
+                      error={contactErrors.secondaryEmail}
+                      helperText="Backup contact email (e.g. bbaeasynotess@gmail.com)"
+                    >
+                      <Input
+                        id="contact-secondary-email"
+                        type="email"
+                        value={contactForm.secondaryEmail}
+                        onChange={(e) => setContactForm((prev) => ({ ...prev, secondaryEmail: e.target.value }))}
+                        placeholder="bbaeasynotess@gmail.com"
+                      />
+                    </FormField>
+                  </div>
 
                   {/* Community Channels */}
                   <div className="space-y-3">
