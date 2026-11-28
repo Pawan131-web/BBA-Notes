@@ -1113,33 +1113,46 @@ export default function UniversalNotesReader({
 
             {/* Breadcrumb Navigation & Unit Numbers */}
             <div
-              className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] pb-2 mb-3"
-              style={{ color: "var(--reader-muted)" }}
+              className="flex flex-wrap items-center justify-between gap-2.5 text-sm sm:text-[15px] pb-2.5 mb-3"
+              style={{ color: "var(--reader-text)" }}
             >
-              <div className="flex items-center gap-1.5">
-                <Link href="/notes" className="hover:underline">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Link
+                  href="/notes"
+                  className="font-semibold hover:underline transition-colors"
+                  style={{ color: "var(--reader-text)" }}
+                >
                   Notes
                 </Link>
-                <span>/</span>
-                <Link href={subjectHref} className="hover:underline truncate max-w-[200px]">
+                <span className="opacity-40 select-none font-normal">/</span>
+                <Link
+                  href={subjectHref}
+                  className="font-semibold hover:underline transition-colors truncate max-w-[240px] sm:max-w-none"
+                  style={{ color: "var(--reader-text)" }}
+                >
                   {subject.name}
                 </Link>
-                <span>/</span>
-                <span className="font-semibold" style={{ color: "var(--reader-link)" }}>
+                <span className="opacity-40 select-none font-normal">/</span>
+                <span
+                  className="font-bold text-sm sm:text-[15px]"
+                  style={{ color: "var(--reader-link)" }}
+                >
                   Unit {unit.unitNumber}
                 </span>
               </div>
 
               {/* Quick unit pills */}
-              <div className="hidden sm:flex items-center gap-1 text-[11.5px] font-mono">
-                <span className="font-sans text-[12px] mr-1">Units:</span>
+              <div className="hidden sm:flex items-center gap-1 text-xs sm:text-[12.5px] font-mono">
+                <span className="font-sans text-xs font-semibold mr-1" style={{ color: "var(--reader-muted)" }}>
+                  Units:
+                </span>
                 {sortedUnits.map((u) => {
                   const isCurrent = u.unitNumber === unit.unitNumber;
                   return (
                     <Link
                       key={u.unitNumber}
                       href={buildUnitHref(subject.slug, u.unitNumber)}
-                      className={`px-1.5 py-0.5 rounded transition-colors ${
+                      className={`px-2 py-0.5 rounded transition-colors ${
                         isCurrent
                           ? "text-white font-bold"
                           : "hover:bg-slate-200 dark:hover:bg-slate-800"

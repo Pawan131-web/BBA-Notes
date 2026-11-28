@@ -64,7 +64,7 @@ export default function SiteNoticeModal() {
 
       {/* Clean White Card Modal (About Us Aesthetic) */}
       <div className="relative w-full max-w-lg bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-2xl overflow-hidden z-10 transition-all transform animate-in zoom-in-95 duration-200 my-auto">
-        
+
         {/* Close "✕" Button */}
         <button
           type="button"
