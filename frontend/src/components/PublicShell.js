@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import MaintenanceScreen from "@/components/MaintenanceScreen";
+import SiteNoticeModal from "@/components/SiteNoticeModal";
 
 /**
  * Checks if current pathname is a dedicated distraction-free reader page:
@@ -75,6 +76,7 @@ export default function PublicShell({
   return (
     <>
       <AnalyticsTracker />
+      <SiteNoticeModal />
       {announcementBar}
       {header}
       <main className="flex-1">{children}</main>
