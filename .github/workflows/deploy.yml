@@ -65,6 +65,7 @@ jobs:
           git add -f frontend/public/icon-192.png frontend/public/icon-512.png
           git add -f frontend/public/apple-icon.png
           git add .cpanel.yml
+          git add scripts/deploy.sh
 
           git commit -m "deploy: build from $(git rev-parse --short origin/main) [skip ci]"
           git push origin deploy --force

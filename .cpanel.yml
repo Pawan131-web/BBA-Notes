@@ -1,5 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/bash -c 'export PATH=/opt/alt/alt-nodejs22/root/usr/bin:$PATH && cd /home4/dreamsky/repositories/bba-notes/frontend && npm ci --omit=dev --ignore-scripts && mkdir -p tmp && touch tmp/restart.txt && pkill -9 -f "lsnode:/home4/dreamsky/repositories/bba-notes/frontend" || true'
-    - /bin/bash -c 'export PATH=/opt/alt/alt-nodejs22/root/usr/bin:$PATH && cd /home4/dreamsky/repositories/bba-notes/backend && npm ci --omit=dev --ignore-scripts && npx prisma generate && mkdir -p tmp && touch tmp/restart.txt && pkill -9 -f "lsnode:/home4/dreamsky/repositories/bba-notes/backend" || true'
+    - /bin/bash scripts/deploy.sh
