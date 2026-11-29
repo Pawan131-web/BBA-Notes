@@ -74,35 +74,25 @@ export default async function AdminForgotPasswordPage({ searchParams }) {
               <path d="M 0,0 L 100,0 C 55,0 35,18 35,48 C 35,78 18,100 0,100 Z" />
             </svg>
 
-            {/* Security card */}
+            {/* Admin identity card */}
             <div aria-hidden="true" className="absolute top-10 right-5 sm:top-12 sm:right-7 z-20 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/25 shadow-lg">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
               </span>
               <div>
-                <p className="text-[11px] font-bold text-white leading-none">Secure Reset <span className="font-normal opacity-70">@2FA</span></p>
-                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Two-tier identity verification</p>
+                <p className="text-[11px] font-bold text-white leading-none">BBA Easy Notes <span className="font-normal opacity-70">@admin</span></p>
+                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Lead Administrator · Kathmandu</p>
               </div>
             </div>
 
-            {/* Bottom overlay */}
+            {/* Bottom overlay — clean tagline */}
             <div className="absolute bottom-0 left-0 right-0 z-20 px-5 sm:px-7 pb-6 sm:pb-8 pt-20 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent">
-              <p className="text-white font-extrabold text-lg sm:text-xl leading-snug mb-4 drop-shadow">
-                Password reset requires{" "}
-                <em className="not-italic text-amber-400">dual email verification</em>{" "}
-                for maximum security.
+              <p className="text-white font-extrabold text-lg sm:text-xl leading-snug drop-shadow">
+                Your centralized portal for{" "}
+                <em className="not-italic text-orange-400">BBA curriculum,</em>{" "}
+                study notes, and exams.
               </p>
-              <div className="flex flex-col sm:flex-row gap-2.5">
-                <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">📧</span>
-                  <p className="text-[11px] text-white/90 font-semibold leading-snug">Step 1 code sent to your account email first</p>
-                </div>
-                <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">🔐</span>
-                  <p className="text-[11px] text-white/90 font-semibold leading-snug">Step 2 master code to secondary security email</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>

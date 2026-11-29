@@ -380,22 +380,22 @@ export default function AdminForgotPasswordForm() {
           {isStep1 ? (
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 text-xs font-bold text-orange-700 dark:text-orange-300 mb-3">
               <KeyRound className="w-3.5 h-3.5" />
-              <span>Step 1 of 2 • Primary Account Verification</span>
+              <span>Step 1 • Verification Code</span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-3">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Step 2 of 2 • Master Security Authorization</span>
+              <span>Step 2 • Authorization Code</span>
             </div>
           )}
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            {isStep1 ? "Enter Primary Code" : "Enter Master Code"}
+            {isStep1 ? "Enter Verification Code" : "Enter Authorization Code"}
           </h1>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             {isStep1 ? (
-              <>We sent a 6-digit code to <strong className="text-slate-800 dark:text-slate-200">{targetEmail}</strong>.</>
+              <>We sent a 6-digit verification code to <strong className="text-slate-800 dark:text-slate-200">{targetEmail}</strong>.</>
             ) : (
-              <>Step 1 verified! Enter the master security code sent to <strong className="text-slate-800 dark:text-slate-200">{targetEmail}</strong>.</>
+              <>Enter the 6-digit authorization code sent to <strong className="text-slate-800 dark:text-slate-200">{targetEmail}</strong>.</>
             )}
           </p>
         </div>
@@ -406,7 +406,7 @@ export default function AdminForgotPasswordForm() {
         <form onSubmit={handleOtpSubmit} noValidate className="space-y-4">
           <div>
             <label htmlFor="reset-otp" className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
-              {isStep1 ? "Step 1 Verification Code" : "Step 2 Master Authorization Code"}
+              {isStep1 ? "Verification Code" : "Authorization Code"}
               <span className="text-rose-500 ml-0.5">*</span>
             </label>
             <input
@@ -473,15 +473,15 @@ export default function AdminForgotPasswordForm() {
   return (
     <div className="w-full">
       <div className="mb-6">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-700 dark:text-amber-300 mb-3">
-          <ShieldAlert className="w-3.5 h-3.5" />
-          <span>Secure Password Reset</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 text-xs font-bold text-orange-700 dark:text-orange-300 mb-3">
+          <KeyRound className="w-3.5 h-3.5" />
+          <span>Password Reset</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Forgot Password?
         </h1>
         <p className="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Enter your admin email. A 6-digit code will be sent to your account email first, then a second code to the master security email.
+          Enter your administrator email to receive a password reset verification code.
         </p>
       </div>
 
@@ -525,7 +525,7 @@ export default function AdminForgotPasswordForm() {
       </form>
 
       <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-center text-[11px] text-slate-400 dark:text-slate-500">
-        Reset requires sequential two-tier email verification.
+        Authorized administrative personnel only.
       </div>
 
       <BackToLogin />
