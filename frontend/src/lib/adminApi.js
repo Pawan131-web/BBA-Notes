@@ -239,7 +239,56 @@ export async function adminResend2fa({ challengeToken }) {
   });
 }
 
+// ── Forgot / Reset Password ─────────────────────────────────────────────────
 
+export async function adminForgotPassword({ email }) {
+  return adminRequest("/auth/forgot-password", {
+    method: "POST",
+    body: { email: typeof email === "string" ? email.trim().toLowerCase() : "" },
+    redirectOnAuthError: false,
+  });
+}
+
+export async function adminResetVerifyStep1({ resetToken, code }) {
+  return adminRequest("/auth/reset-verify-step1", {
+    method: "POST",
+    body: {
+      resetToken: typeof resetToken === "string" ? resetToken.trim() : "",
+      code: typeof code === "string" ? code.trim() : "",
+    },
+    redirectOnAuthError: false,
+  });
+}
+
+export async function adminResetVerifyStep2({ resetToken, code }) {
+  return adminRequest("/auth/reset-verify-step2", {
+    method: "POST",
+    body: {
+      resetToken: typeof resetToken === "string" ? resetToken.trim() : "",
+      code: typeof code === "string" ? code.trim() : "",
+    },
+    redirectOnAuthError: false,
+  });
+}
+
+export async function adminResetPassword({ resetToken, newPassword }) {
+  return adminRequest("/auth/reset-password", {
+    method: "POST",
+    body: {
+      resetToken: typeof resetToken === "string" ? resetToken.trim() : "",
+      newPassword: typeof newPassword === "string" ? newPassword : "",
+    },
+    redirectOnAuthError: false,
+  });
+}
+
+export async function adminResetResend({ resetToken }) {
+  return adminRequest("/auth/reset-resend", {
+    method: "POST",
+    body: { resetToken: typeof resetToken === "string" ? resetToken.trim() : "" },
+    redirectOnAuthError: false,
+  });
+}
 
 export async function adminLogout() {
   return adminRequest("/auth/logout", {

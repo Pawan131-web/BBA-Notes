@@ -375,6 +375,14 @@ export default function AdminLoginForm() {
             Authorized administrative personnel only.
             <br />
             Sign-in requires sequential two-tier email verification codes.
+            <div className="mt-2">
+              <Link
+                href="/admin/forgot-password?gate=bbaadmin"
+                className="text-xs font-semibold text-slate-400 hover:text-orange-600 dark:hover:text-amber-400 transition-colors"
+              >
+                Forgot password?
+              </Link>
+            </div>
           </div>
         </div>
       ) : (
