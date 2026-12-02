@@ -22,9 +22,17 @@ if [ -d "$BACKEND_DIR" ]; then
   touch "$BACKEND_DIR/tmp/restart.txt"
 fi
 
-# Also touch any standalone cPanel app roots if configured
+# Also sync & touch any standalone cPanel app roots if configured
 for DIR in "/home4/dreamsky/api.bbaeasynotes.com" "/home4/dreamsky/backend" "/home4/dreamsky/api"; do
-  if [ -d "$DIR" ]; then
+  if [ -d "$DIR" ] && [ "$(readlink -f "$DIR")" != "$(readlink -f "$BACKEND_DIR")" ]; then
+    echo "[deploy.sh] Syncing backend src to $DIR..."
+    if [ -d "$BACKEND_DIR/src" ]; then
+      rm -rf "$DIR/src"
+      cp -r "$BACKEND_DIR/src" "$DIR/src"
+    fi
+    if [ -f "$BACKEND_DIR/package.json" ]; then
+      cp "$BACKEND_DIR/package.json" "$DIR/package.json"
+    fi
     echo "[deploy.sh] Touching restart.txt for $DIR..."
     mkdir -p "$DIR/tmp"
     touch "$DIR/tmp/restart.txt"
