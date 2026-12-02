@@ -46,6 +46,14 @@ const KNOWN_8TH_SEM_PAPERS = {
     year: 2026,
     category: "past",
   },
+  "new q": {
+    subject: "Financial Derivatives",
+    subjectSlug: "financial-derivatives",
+    session: "TU Model Question 2026",
+    year: 2026,
+    category: "model",
+    paperId: "financial-derivatives-model-2026",
+  },
 };
 
 /**
@@ -287,9 +295,11 @@ async function buildPapers() {
       }
 
       const paperMatch = file.match(/^paper(\d+)(?:\.(\d+))?\.jpe?g$/i);
-      if (paperMatch) {
-        const paperKey = `paper${paperMatch[1]}`;
-        const subPage = paperMatch[2] ? parseInt(paperMatch[2], 10) + 1 : 1;
+      const newQMatch = file.match(/^new q(?:\s*\d*\.(\d+))?\.jpe?g$/i);
+      if (paperMatch || newQMatch) {
+        const paperKey = paperMatch ? `paper${paperMatch[1]}` : "new q";
+        const subPageStr = paperMatch ? paperMatch[2] : newQMatch[1];
+        const subPage = subPageStr ? parseInt(subPageStr, 10) + 1 : 1;
 
         if (!paperGroups[paperKey]) {
           paperGroups[paperKey] = [];
@@ -317,9 +327,9 @@ async function buildPapers() {
 
       const sortedPages = naturalSortPages(rawPages);
       const semKey = "8";
-      const catKey = known.category; // "past"
+      const catKey = known.category; // "past" | "model"
       const subSlug = known.subjectSlug;
-      const paperId = `${subSlug}-${known.year}`;
+      const paperId = known.paperId || `${subSlug}-${known.year}`;
 
       const targetDir = path.join(publicPapersDir, "tu", `semester-${semKey}`, catKey, subSlug);
       const manifestPages = [];

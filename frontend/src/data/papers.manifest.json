@@ -1584,6 +1584,30 @@
           ],
           "model": [
             {
+              "name": "Financial Derivatives",
+              "slug": "financial-derivatives",
+              "papers": [
+                {
+                  "id": "financial-derivatives-model-2026",
+                  "label": "TU Model Question 2026",
+                  "year": 2026,
+                  "pages": [
+                    {
+                      "src": "/papers/tu/semester-8/model/financial-derivatives/financial-derivatives-model-2026-p1.webp",
+                      "width": 659,
+                      "height": 971
+                    },
+                    {
+                      "src": "/papers/tu/semester-8/model/financial-derivatives/financial-derivatives-model-2026-p2.webp",
+                      "width": 680,
+                      "height": 897
+                    }
+                  ],
+                  "thumb": "/papers/tu/semester-8/model/financial-derivatives/financial-derivatives-model-2026-thumb.webp"
+                }
+              ]
+            },
+            {
               "name": "Model Question Collection",
               "slug": "model-question-collection",
               "papers": [
