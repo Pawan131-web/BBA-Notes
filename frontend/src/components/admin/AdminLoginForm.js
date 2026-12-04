@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { adminLogin, adminVerify2fa, adminResend2fa } from "@/lib/adminApi";
 import {
   AlertCircle,
@@ -488,7 +489,7 @@ export default function AdminLoginForm() {
                 className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Change Email / Password</span>
+                <span>Change Email</span>
               </button>
             </div>
           </form>
