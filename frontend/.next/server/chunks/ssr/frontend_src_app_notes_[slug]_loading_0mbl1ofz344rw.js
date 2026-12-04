@@ -1,0 +1,3 @@
+module.exports=[18658,a=>{"use strict";var b=a.i(18332),c=a.i(58406);a.s(["default",0,function(){return(0,b.jsx)("div",{className:"bg-[#F8FAFC] min-h-screen py-8 px-4 sm:px-6",children:(0,b.jsxs)("div",{className:"max-w-[1440px] mx-auto space-y-6",children:[(0,b.jsx)("div",{className:"h-32 rounded-2xl bg-white border border-slate-200/90 animate-pulse"}),(0,b.jsx)(c.f,{variant:"cards",count:3})]})})}])},96682,function(a){a.n(a.i(18658))}];
+
+//# sourceMappingURL=frontend_src_app_notes_%5Bslug%5D_loading_0mbl1ofz344rw.js.map

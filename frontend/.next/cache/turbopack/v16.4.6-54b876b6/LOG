@@ -1,0 +1,18 @@
+Time 2026-12-04T16:56:38.550586041Z
+Commit 00000019 1063357 keys in 651ms 427µs 192ns
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000016 | 00000015 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, fresh, 38 bytes, 1 entries, 0 tombstones)
+  1 | 00000017 | 00000007 SST    |                                                                            [=======================] | c0000ebae2262260-ffffa6219f6e8533 (5 MiB, fresh, 5548791 bytes, 88540 entries, 0 tombstones)
+  1 | 00000017 | 00000002 SST    | [=======================]                                                                            | 00001b5ec0be92f9-3ffff1e9ae57c310 (5 MiB, fresh, 5450537 bytes, 88632 entries, 0 tombstones)
+  1 | 00000017 | 00000004 SST    |                          [=======================]                                                   | 40000cb4445fe718-7fffba03e484fa05 (5 MiB, fresh, 5422694 bytes, 88374 entries, 0 tombstones)
+  1 | 00000017 | 00000005 SST    |                                                   [=======================]                          | 800006640ddec259-bffffa996bf60903 (5 MiB, fresh, 5499735 bytes, 88906 entries, 0 tombstones)
+  2 | 00000018 | 00000009 SST    |                                                                            [===========]             | c0000ebae2262260-dffff1d63bb4c528 (8 MiB, fresh, 9021592 bytes, 44316 entries, 0 tombstones)
+  2 | 00000018 | 00000010 SST    |                          [===========]                                                               | 40000cb4445fe718-5ffff1e4aa20885f (8 MiB, fresh, 9415547 bytes, 44148 entries, 0 tombstones)
+  2 | 00000018 | 00000006 SST    | [===========]                                                                                        | 00001b5ec0be92f9-1fffeba6da76a3ea (7 MiB, fresh, 7987837 bytes, 44337 entries, 0 tombstones)
+  2 | 00000018 | 00000008 SST    |                                                   [===========]                                      | 800006640ddec259-9fffe987c68ef020 (7 MiB, fresh, 7862660 bytes, 44324 entries, 0 tombstones)
+  2 | 00000018 | 00000011 SST    |                                                                                        [===========] | e0007849199e644d-ffffa6219f6e8533 (8 MiB, fresh, 8992922 bytes, 44224 entries, 0 tombstones)
+  2 | 00000018 | 00000012 SST    |                                      [===========]                                                   | 600001c992b8ca51-7fffba03e484fa05 (7 MiB, fresh, 7981416 bytes, 44226 entries, 0 tombstones)
+  2 | 00000018 | 00000013 SST    |             [===========]                                                                            | 200058c9008bf214-3ffff1e9ae57c310 (9 MiB, fresh, 9862157 bytes, 44295 entries, 0 tombstones)
+  2 | 00000018 | 00000014 SST    |                                                               [===========]                          | a000087685e44c9d-bffffa996bf60903 (9 MiB, fresh, 10020977 bytes, 44582 entries, 0 tombstones)
+  3 | 00000019 | 00000001 SST    | [==================================================================================================] | 0000221f33ee8a18-fffee6c75a38d06d (3 MiB, fresh, 3158305 bytes, 262144 entries, 0 tombstones)
+  3 | 00000019 | 00000003 SST    | [==================================================================================================] | 00005a832568e78c-ffffd91704e46b47 (1 MiB, fresh, 1112125 bytes, 92308 entries, 0 tombstones)
