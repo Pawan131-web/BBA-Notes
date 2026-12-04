@@ -8,8 +8,6 @@ import {
   AlertCircle,
   Mail,
   Loader2,
-  KeyRound,
-  ShieldCheck,
   ArrowLeft,
   RotateCw,
   CheckCircle2,
@@ -340,18 +338,6 @@ export default function AdminLoginForm() {
 
           {/* Header */}
           <div className="mb-6">
-            {otpStep === 1 ? (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 text-xs font-bold text-orange-700 dark:text-orange-300 mb-3">
-                <KeyRound className="w-3.5 h-3.5" />
-                <span>Step 1 of 2 • Primary Account Verification</span>
-              </div>
-            ) : (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-3">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Step 2 of 2 • Master Security Authorization</span>
-              </div>
-            )}
-
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               {otpStep === 1 ? "Enter Primary Code" : "Enter Master Code"}
             </h1>

@@ -126,63 +126,15 @@ export default async function AdminLoginPage({ searchParams }) {
             </svg>
 
             {/* ========================================================================= */}
-            {/* FLOATING PROFILE CARDS (top-right area)                                   */}
-            {/* ========================================================================= */}
-            {/* Primary admin card — top right */}
-            <div
-              aria-hidden="true"
-              className="absolute top-10 right-5 sm:top-12 sm:right-7 z-20 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/25 shadow-lg"
-            >
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-              </span>
-              <div>
-                <p className="text-[11px] font-bold text-white leading-none">BBA Easy Notes <span className="font-normal opacity-70">@admin</span></p>
-                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Lead Administrator · Kathmandu</p>
-              </div>
-            </div>
-
-            {/* Secondary card — mid-right */}
-            <div
-              aria-hidden="true"
-              className="absolute top-[38%] right-4 sm:right-6 z-20 flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/25 shadow-lg"
-            >
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
-              <div>
-                <p className="text-[11px] font-bold text-white leading-none">BBA Easy Notes <span className="font-normal opacity-70">@bbaeasy</span></p>
-                <p className="text-[10px] text-white/70 mt-0.5 leading-none">Tribhuvan · Pokhara · Purbanchal</p>
-              </div>
-            </div>
-
-            {/* ========================================================================= */}
-            {/* BOTTOM OVERLAY — HEADLINE + FEATURE PILLS                                 */}
+            {/* BOTTOM OVERLAY — HEADLINE                                                 */}
             {/* ========================================================================= */}
             <div className="absolute bottom-0 left-0 right-0 z-20 px-5 sm:px-7 pb-6 sm:pb-8 pt-20 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent">
               {/* Tagline Headline */}
-              <p className="text-white font-extrabold text-lg sm:text-xl leading-snug mb-4 drop-shadow">
+              <p className="text-white font-extrabold text-lg sm:text-xl leading-snug drop-shadow">
                 Your centralized portal for{" "}
                 <em className="not-italic text-orange-400">BBA curriculum,</em>{" "}
                 study notes, and exams.
               </p>
-
-              {/* Feature Pill Cards */}
-              <div className="flex flex-col sm:flex-row gap-2.5">
-                {/* Pill 1 — Curriculum coverage */}
-                <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">📚</span>
-                  <p className="text-[11px] text-white/90 font-semibold leading-snug">
-                    Verified curriculum across 8 semesters and all business domains
-                  </p>
-                </div>
-                {/* Pill 2 — 2FA protection */}
-                <div className="flex items-start gap-2.5 flex-1 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-                  <span className="text-lg leading-none mt-0.5" aria-hidden="true">🔐</span>
-                  <p className="text-[11px] text-white/90 font-semibold leading-snug">
-                    Protected by two-factor email verification on every sign-in
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
