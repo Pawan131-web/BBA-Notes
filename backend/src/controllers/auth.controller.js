@@ -5,15 +5,10 @@
 // Session cookies are strictly session-only (no maxAge), terminating on browser exit.
 
 import crypto from 'node:crypto'
-import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import prisma from '../lib/prisma.js'
 import { recordAudit } from '../lib/audit.js'
 import { sendAdminLoginOtp } from '../lib/email.js'
-
-// Generated once at module load at cost 12 (same cost as real admin passwords)
-// so a missing email runs the full bcrypt compare and takes the same time as a wrong password.
-const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(32).toString('hex'), 12)
 
 // In-memory store for active two-tier challenges (expires in 10 minutes)
 const pendingChallenges = new Map()
@@ -60,22 +55,18 @@ function buildSessionCookieOptions() {
 }
 
 // POST /api/auth/login
-// Step 0 of Authentication: Verifies ID/password credentials and dispatches Step 1 code
+// Step 0 of Authentication: Verifies admin account exists for email and dispatches Step 1 code
 export async function login(req, res, next) {
   try {
-    const { email, password } = req.body // already validated and lowercased by schema
+    const { email } = req.body // already validated and lowercased by schema
 
     const user = await prisma.user.findUnique({
       where: { email },
-      select: { id: true, name: true, email: true, role: true, passwordHash: true, tokenVersion: true },
+      select: { id: true, name: true, email: true, role: true, tokenVersion: true },
     })
 
-    // Always run compare to avoid timing attacks that reveal email existence
-    const hashToCheck = user?.passwordHash ?? DUMMY_HASH
-    const matches = await bcrypt.compare(password, hashToCheck)
-
-    if (!matches || !user) {
-      const err = new Error('Invalid email or password')
+    if (!user) {
+      const err = new Error('No administrator account found with this email')
       err.status = 401
       return next(err)
     }
@@ -86,7 +77,7 @@ export async function login(req, res, next) {
       return next(err)
     }
 
-    // Credentials verified! Generate cryptographically random 6-digit Step 1 code
+    // Account verified! Generate cryptographically random 6-digit Step 1 code
     const code1 = String(crypto.randomInt(100000, 1000000))
     const challengeToken = crypto.randomBytes(32).toString('hex')
     const expiresAt = Date.now() + 10 * 60 * 1000 // 10 minutes

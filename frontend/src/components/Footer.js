@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import CurrentYear from "@/components/CurrentYear";
 import { sendMessage, getSettings } from "@/lib/api";
-import { adminLogin } from "@/lib/adminApi";
 import { DEFAULT_SETTINGS, DEFAULT_CONTACT, DEFAULT_FEATURE_FLAGS, DEFAULT_PAGE_FLAGS } from "@/constants/siteDefaults";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,12 +15,6 @@ export default function Footer({ content }) {
   const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
   const [formStatus, setFormStatus] = useState("idle"); // 'idle' | 'sending' | 'sent'
   const [modalView, setModalView] = useState("contact"); // 'contact' | 'admin'
-  const [adminCredentials, setAdminCredentials] = useState({
-    email: "",
-    password: "",
-  });
-  const [adminStatus, setAdminStatus] = useState("idle"); // 'idle' | 'logging-in' | 'success'
-  const [adminError, setAdminError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -208,49 +201,9 @@ export default function Footer({ content }) {
     }
   };
 
-  const handleAdminSubmit = async (e) => {
-    e.preventDefault();
-    if (adminStatus === "logging-in" || adminStatus === "success") return;
-
-    const email = adminCredentials.email.trim();
-    const password = adminCredentials.password;
-
-    if (!email || !password) {
-      setAdminError("Please enter both your admin email and password.");
-      return;
-    }
-
-    setAdminStatus("logging-in");
-    setAdminError("");
-
-    const res = await adminLogin({ email, password });
-
-    if (res.error || !res.data) {
-      setAdminStatus("idle");
-      if (res.status === 429) {
-        setAdminError(
-          "Too many failed login attempts. Please wait a few minutes before trying again."
-        );
-      } else if (res.status === 401) {
-        setAdminError("Invalid email or password.");
-      } else {
-        setAdminError(res.error || "Sign in failed. Please try again.");
-      }
-      return;
-    }
-
-    setAdminStatus("success");
-    setTimeout(() => {
-      window.location.assign("/admin");
-    }, 600);
-  };
-
   const handleResetForm = () => {
     setFormStatus("idle");
     setModalView("contact");
-    setAdminCredentials({ email: "", password: "" });
-    setAdminStatus("idle");
-    setAdminError("");
     setFieldErrors({});
     setSubmitError("");
     setFormData({
@@ -627,148 +580,40 @@ export default function Footer({ content }) {
             </div>
 
             {modalView === "admin" ? (
-              /* Secret Admin Sign In Form */
+              /* Secret Admin Gateway View */
               <div className="flex flex-col flex-1 overflow-y-auto">
-                <form onSubmit={handleAdminSubmit} noValidate className="p-6 sm:p-8 space-y-4 relative z-10 flex-1">
-                  {/* Header */}
-                  <div className="pr-36 sm:pr-40">
+                <div className="p-6 sm:p-8 space-y-5 relative z-10 flex-1 flex flex-col justify-between">
+                  <div className="space-y-2 pr-24">
                     <h3
                       id="footer-admin-modal-title"
                       className="text-xl sm:text-2xl font-black text-white tracking-tight"
                     >
                       Administrator Sign In
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-slate-400 mt-1 leading-relaxed">
-                      Secret gateway unlocked. Enter your credentials below or{" "}
-                      <a
-                        href="/admin/login?gate=bbaadmin"
-                        className="text-yellow hover:underline font-semibold"
-                      >
-                        open full console ↗
-                      </a>
+                    <p className="text-xs sm:text-[13px] text-slate-400 leading-relaxed">
+                      Secret gateway unlocked. Continue to the admin console to sign in using your registered email and sequential two-tier verification codes.
                     </p>
                   </div>
 
-                  {/* Admin Error banner */}
-                  {adminError && (
-                    <div
-                      role="alert"
-                      className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-200 flex items-start gap-2.5"
-                    >
-                      <svg className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                      </svg>
-                      <span>{adminError}</span>
-                    </div>
-                  )}
-
-                  {/* Admin Success banner */}
-                  {adminStatus === "success" && (
-                    <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-200 flex items-center gap-2.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                      <span>Access Granted! Opening Admin Panel...</span>
-                    </div>
-                  )}
-
-                  {/* Admin Form Fields */}
-                  <div className="space-y-3.5 pt-1">
-                    {/* Email / Admin ID */}
-                    <div>
-                      <label
-                        htmlFor="footer-admin-email"
-                        className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5"
-                      >
-                        Admin Email / ID <span className="text-yellow">*</span>
-                      </label>
-                      <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                          </svg>
-                        </div>
-                        <input
-                          id="footer-admin-email"
-                          type="email"
-                          required
-                          autoComplete="email"
-                          disabled={adminStatus === "logging-in" || adminStatus === "success"}
-                          value={adminCredentials.email}
-                          onChange={(e) => {
-                            setAdminCredentials((prev) => ({ ...prev, email: e.target.value }));
-                            if (adminError) setAdminError("");
-                          }}
-                          placeholder="bbaeasynotess@gmail.com"
-                          className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.07] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:bg-white/[0.09] focus:border-yellow focus:ring-2 focus:ring-yellow/20 transition-all outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Password */}
-                    <div>
-                      <label
-                        htmlFor="footer-admin-password"
-                        className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5"
-                      >
-                        Admin Password <span className="text-yellow">*</span>
-                      </label>
-                      <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                          </svg>
-                        </div>
-                        <input
-                          id="footer-admin-password"
-                          type="password"
-                          required
-                          autoComplete="current-password"
-                          disabled={adminStatus === "logging-in" || adminStatus === "success"}
-                          value={adminCredentials.password}
-                          onChange={(e) => {
-                            setAdminCredentials((prev) => ({ ...prev, password: e.target.value }));
-                            if (adminError) setAdminError("");
-                          }}
-                          placeholder="Enter administrator password"
-                          className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.07] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:bg-white/[0.09] focus:border-yellow focus:ring-2 focus:ring-yellow/20 transition-all outline-none"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Admin Actions */}
                   <div className="pt-3 flex items-center justify-between gap-3 border-t border-white/10">
                     <button
                       type="button"
-                      disabled={adminStatus === "logging-in" || adminStatus === "success"}
-                      onClick={() => {
-                        setModalView("contact");
-                        setAdminError("");
-                      }}
-                      className="text-xs sm:text-[13px] font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+                      onClick={() => setModalView("contact")}
+                      className="text-xs sm:text-[13px] font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <span>←</span>
                       <span>Back to Helpdesk</span>
                     </button>
 
-                    <button
-                      type="submit"
-                      disabled={adminStatus === "logging-in" || adminStatus === "success"}
-                      className="px-6 py-2.5 sm:py-3 rounded-full bg-yellow hover:bg-[#e0a726] text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition-all hover:scale-[1.02] active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center gap-2"
+                    <a
+                      href="/admin/login?gate=bbaadmin"
+                      className="px-6 py-2.5 sm:py-3 rounded-full bg-yellow hover:bg-[#e0a726] text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition-all hover:scale-[1.02] active:scale-95 inline-flex items-center gap-2"
                     >
-                      {adminStatus === "logging-in" ? (
-                        <>
-                          <span className="w-3.5 h-3.5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                          <span>Verifying...</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Unlock Admin Panel</span>
-                          <span>→</span>
-                        </>
-                      )}
-                    </button>
+                      <span>Continue to Admin Sign In</span>
+                      <span>→</span>
+                    </a>
                   </div>
-                </form>
+                </div>
 
                 {/* Giant Architectural Brand Watermark Typography like in Footer */}
                 <div className="w-full overflow-hidden select-none pointer-events-none -mb-3 sm:-mb-5 -mt-2 text-center shrink-0">

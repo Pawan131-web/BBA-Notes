@@ -10,10 +10,6 @@ export const loginSchema = z.strictObject({
     .toLowerCase()
     .email('email must be a valid email address')
     .max(120, 'email must be 120 characters or fewer'),
-
-  password: z
-    .string({ error: 'password is required' })
-    .min(1, 'password is required'),
 })
 
 export const emptyBodySchema = z.strictObject({})

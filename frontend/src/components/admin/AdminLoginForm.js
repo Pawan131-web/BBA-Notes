@@ -2,15 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { adminLogin, adminVerify2fa, adminResend2fa } from "@/lib/adminApi";
 import {
   AlertCircle,
-  Lock,
   Mail,
   Loader2,
-  Eye,
-  EyeOff,
   KeyRound,
   ShieldCheck,
   ArrowLeft,
@@ -24,10 +20,8 @@ export default function AdminLoginForm() {
   // Authentication Flow State: 'credentials' | 'otp'
   const [step, setStep] = useState("credentials");
 
-  // Credentials State
+  // Email State
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
 
   // Two-Tier Verification State
   const [challengeToken, setChallengeToken] = useState("");
@@ -81,7 +75,7 @@ export default function AdminLoginForm() {
     }
   }, [step, otpStep]);
 
-  // Step 0: Submit Credentials & Initiate Step 1 OTP Dispatch
+  // Step 0: Verify Admin Email & Initiate Step 1 OTP Dispatch
   const handleCredentialsSubmit = async (e) => {
     if (e && typeof e.preventDefault === "function") {
       e.preventDefault();
@@ -92,7 +86,6 @@ export default function AdminLoginForm() {
     const trimmedEmail = email.trim();
     const nextFieldErrors = {};
     if (!trimmedEmail) nextFieldErrors.email = "Email is required.";
-    if (!password) nextFieldErrors.password = "Password is required.";
 
     if (Object.keys(nextFieldErrors).length > 0) {
       setFieldErrors(nextFieldErrors);
@@ -105,16 +98,16 @@ export default function AdminLoginForm() {
     setInfoMessage("");
     setFieldErrors({});
 
-    const res = await adminLogin({ email: trimmedEmail, password });
+    const res = await adminLogin({ email: trimmedEmail });
 
     if (res.error || !res.data) {
       setFieldErrors(res.fields || {});
       if (res.status === 429) {
         setErrorMessage(
-          "Too many failed login attempts. Please wait a few minutes before trying again."
+          "Too many sign-in attempts. Please wait a few minutes before trying again."
         );
       } else if (res.status === 401) {
-        setErrorMessage("Invalid email or password.");
+        setErrorMessage("No administrator account found with this email.");
       } else if (res.status === 403) {
         setErrorMessage("Access denied. Administrator privileges required.");
       } else {
@@ -230,7 +223,7 @@ export default function AdminLoginForm() {
               Sign in to Admin
             </h1>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Enter your administrator credentials to access the console.
+              Enter your administrator email to receive a verification code.
             </p>
           </div>
 
@@ -298,58 +291,6 @@ export default function AdminLoginForm() {
               )}
             </div>
 
-            {/* Password Field - name attribute omitted to prevent URL query leaks */}
-            <div>
-              <label
-                htmlFor="admin-password"
-                className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1"
-              >
-                Password<span className="text-rose-500 ml-0.5">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  id="admin-password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  required
-                  disabled={submitting}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (fieldErrors.password) {
-                      setFieldErrors((p) => ({ ...p, password: undefined }));
-                    }
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      handleCredentialsSubmit(e);
-                    }
-                  }}
-                  placeholder="Enter your password"
-                  className={`w-full rounded-xl border bg-white dark:bg-slate-800/60 pl-10 pr-10 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all ${
-                    fieldErrors.password
-                      ? "border-rose-400 focus:ring-rose-400/30"
-                      : "border-slate-200 dark:border-slate-700 focus:ring-orange-600 dark:focus:ring-orange-500"
-                  }`}
-                />
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((p) => !p)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded cursor-pointer"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-              {fieldErrors.password && (
-                <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
-                  {fieldErrors.password}
-                </p>
-              )}
-            </div>
-
             {/* Submit Button */}
             <div className="pt-2">
               <button
@@ -361,10 +302,10 @@ export default function AdminLoginForm() {
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Verifying Credentials…</span>
+                    <span>Sending Verification Code…</span>
                   </>
                 ) : (
-                  <span>Verify Credentials & Begin 2FA</span>
+                  <span>Send Verification Code &amp; Begin 2FA</span>
                 )}
               </button>
             </div>
@@ -375,14 +316,6 @@ export default function AdminLoginForm() {
             Authorized administrative personnel only.
             <br />
             Sign-in requires sequential two-tier email verification codes.
-            <div className="mt-2">
-              <Link
-                href="/admin/forgot-password?gate=bbaadmin"
-                className="text-xs font-semibold text-slate-400 hover:text-orange-600 dark:hover:text-amber-400 transition-colors"
-              >
-                Forgot password?
-              </Link>
-            </div>
           </div>
         </div>
       ) : (

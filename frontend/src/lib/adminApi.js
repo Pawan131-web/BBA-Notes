@@ -191,23 +191,22 @@ async function adminRequest(
 // Auth
 // ============================================================================
 
-export async function adminLogin({ email, password }) {
+export async function adminLogin({ email }) {
   const res = await adminRequest("/auth/login", {
     method: "POST",
     body: {
-      email: typeof email === "string" ? email.trim() : "",
-      password: typeof password === "string" ? password : "",
+      email: typeof email === "string" ? email.trim().toLowerCase() : "",
     },
     redirectOnAuthError: false,
   });
 
   if (res.status === 401) {
-    return { ...res, error: "Invalid email or password." };
+    return { ...res, error: res.error || "No administrator account found with this email." };
   }
   if (res.status === 429) {
     return {
       ...res,
-      error: "Too many failed login attempts. Please wait a few minutes and try again.",
+      error: "Too many sign-in attempts. Please wait a few minutes and try again.",
     };
   }
   return res;
@@ -235,57 +234,6 @@ export async function adminResend2fa({ challengeToken }) {
     body: {
       challengeToken: typeof challengeToken === "string" ? challengeToken.trim() : "",
     },
-    redirectOnAuthError: false,
-  });
-}
-
-// ── Forgot / Reset Password ─────────────────────────────────────────────────
-
-export async function adminForgotPassword({ email }) {
-  return adminRequest("/auth/forgot-password", {
-    method: "POST",
-    body: { email: typeof email === "string" ? email.trim().toLowerCase() : "" },
-    redirectOnAuthError: false,
-  });
-}
-
-export async function adminResetVerifyStep1({ resetToken, code }) {
-  return adminRequest("/auth/reset-verify-step1", {
-    method: "POST",
-    body: {
-      resetToken: typeof resetToken === "string" ? resetToken.trim() : "",
-      code: typeof code === "string" ? code.trim() : "",
-    },
-    redirectOnAuthError: false,
-  });
-}
-
-export async function adminResetVerifyStep2({ resetToken, code }) {
-  return adminRequest("/auth/reset-verify-step2", {
-    method: "POST",
-    body: {
-      resetToken: typeof resetToken === "string" ? resetToken.trim() : "",
-      code: typeof code === "string" ? code.trim() : "",
-    },
-    redirectOnAuthError: false,
-  });
-}
-
-export async function adminResetPassword({ resetToken, newPassword }) {
-  return adminRequest("/auth/reset-password", {
-    method: "POST",
-    body: {
-      resetToken: typeof resetToken === "string" ? resetToken.trim() : "",
-      newPassword: typeof newPassword === "string" ? newPassword : "",
-    },
-    redirectOnAuthError: false,
-  });
-}
-
-export async function adminResetResend({ resetToken }) {
-  return adminRequest("/auth/reset-resend", {
-    method: "POST",
-    body: { resetToken: typeof resetToken === "string" ? resetToken.trim() : "" },
     redirectOnAuthError: false,
   });
 }
