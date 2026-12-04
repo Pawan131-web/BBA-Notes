@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { adminLogin, adminVerify2fa, adminResend2fa } from "@/lib/adminApi";
 import {
@@ -14,8 +13,6 @@ import {
 } from "lucide-react";
 
 export default function AdminLoginForm() {
-  const router = useRouter();
-
   // Authentication Flow State: 'credentials' | 'otp'
   const [step, setStep] = useState("credentials");
 
@@ -134,8 +131,7 @@ export default function AdminLoginForm() {
 
     // Direct fallback (if 2FA was already completed)
     sessionStorage.setItem("admin_tab_session", "active");
-    router.replace("/admin");
-    router.refresh();
+    window.location.assign("/admin");
   };
 
   // Submit 6-Digit OTP Code (handles Step 1 -> Step 2 transition and Step 2 -> Completion)
@@ -184,8 +180,7 @@ export default function AdminLoginForm() {
 
     // Step 2 Verified! Full Authentication Complete
     sessionStorage.setItem("admin_tab_session", "active");
-    router.replace("/admin");
-    router.refresh();
+    window.location.assign("/admin");
   };
 
   // Resend Active Step Code (Step 1 or Step 2)

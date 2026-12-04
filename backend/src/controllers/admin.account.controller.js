@@ -4,16 +4,7 @@
 import bcrypt from 'bcryptjs'
 import prisma from '../lib/prisma.js'
 import { recordAudit } from '../lib/audit.js'
-
-function clearAuthCookie(res) {
-  const sameSite = process.env.COOKIE_SAMESITE || 'lax'
-  res.clearCookie('token', {
-    httpOnly: true,
-    path: '/',
-    sameSite,
-    secure: process.env.NODE_ENV === 'production' || sameSite === 'none',
-  })
-}
+import { clearSessionCookie as clearAuthCookie } from '../lib/cookies.js'
 
 // POST /api/admin/account/password
 export async function updatePassword(req, res, next) {

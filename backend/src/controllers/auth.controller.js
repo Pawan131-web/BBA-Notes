@@ -9,6 +9,7 @@ import jwt from 'jsonwebtoken'
 import prisma from '../lib/prisma.js'
 import { recordAudit } from '../lib/audit.js'
 import { sendAdminLoginOtp } from '../lib/email.js'
+import { buildSessionCookieOptions, clearSessionCookie } from '../lib/cookies.js'
 
 // In-memory store for active two-tier challenges (expires in 10 minutes)
 const pendingChallenges = new Map()
@@ -34,24 +35,6 @@ function getSecondaryAlertEmail(accountEmail) {
     return 'rimalpawan5@gmail.com'
   }
   return 'rimalpawan4@gmail.com'
-}
-
-/**
- * Session cookie options:
- * By deliberately omitting maxAge and expires, the cookie becomes a true SESSION COOKIE.
- * When the administrator exits or closes their browser/tab session, the cookie is deleted.
- */
-function buildSessionCookieOptions() {
-  const isProduction = process.env.NODE_ENV === 'production'
-  const sameSite = process.env.COOKIE_SAMESITE || 'lax'
-
-  return {
-    httpOnly: true,
-    path: '/',
-    sameSite,
-    // Always set Secure in production or whenever SameSite is "none"
-    secure: isProduction || sameSite === 'none',
-  }
 }
 
 // POST /api/auth/login
@@ -350,13 +333,7 @@ export async function resend2fa(req, res, next) {
 
 // POST /api/auth/logout
 export function logout(_req, res) {
-  const sameSite = process.env.COOKIE_SAMESITE || 'lax'
-  res.clearCookie('token', {
-    httpOnly: true,
-    path: '/',
-    sameSite,
-    secure: process.env.NODE_ENV === 'production' || sameSite === 'none',
-  })
+  clearSessionCookie(res)
   return res.status(200).json({ data: { message: 'Logged out' } })
 }
 
