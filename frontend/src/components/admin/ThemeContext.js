@@ -14,7 +14,10 @@ export function ThemeProvider({ children }) {
 
   const applyTheme = useCallback((targetTheme) => {
     const root = document.getElementById("admin-root") || document.querySelector(".admin-root");
-    const resolved = targetTheme === "dark" ? "dark" : "light";
+    let resolved = targetTheme === "dark" ? "dark" : "light";
+    if (targetTheme === "system" && typeof window !== "undefined") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
     setResolvedTheme(resolved);
 
     if (root) {
@@ -22,7 +25,7 @@ export function ThemeProvider({ children }) {
     }
   }, []);
 
-  // Read stored preference on mount (default to light, reset old dark cache)
+  // Read stored preference on mount and track OS color scheme when "system" is selected
   useEffect(() => {
     try {
       const v = localStorage.getItem("admin-theme-v2");
@@ -34,20 +37,25 @@ export function ThemeProvider({ children }) {
         return;
       }
       const stored = localStorage.getItem("admin-theme");
-      if (stored === "dark") {
-        setThemeState("dark");
-        applyTheme("dark");
-      } else {
-        setThemeState("light");
-        applyTheme("light");
-      }
+      const initial = stored === "dark" || stored === "system" ? stored : "light";
+      setThemeState(initial);
+      applyTheme(initial);
     } catch {
       applyTheme("light");
     }
   }, [applyTheme]);
 
+  useEffect(() => {
+    if (theme !== "system" || typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = () => applyTheme("system");
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
+  }, [theme, applyTheme]);
+
   const setTheme = (nextTheme) => {
-    const normalized = nextTheme === "dark" ? "dark" : "light";
+    const normalized =
+      nextTheme === "dark" || nextTheme === "system" ? nextTheme : "light";
     setThemeState(normalized);
     try {
       localStorage.setItem("admin-theme-v2", "true");

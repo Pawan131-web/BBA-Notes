@@ -24,8 +24,8 @@ const TYPE_CONFIG = {
   },
 };
 
-export function ToastBanner({ type = "success", message, onDismiss }) {
-  if (!message) return null;
+export function ToastBanner({ type = "success", title, message, onDismiss }) {
+  if (!message && !title) return null;
   const config = TYPE_CONFIG[type] || TYPE_CONFIG.success;
 
   return (
@@ -36,7 +36,14 @@ export function ToastBanner({ type = "success", message, onDismiss }) {
       <span className="mt-0.5 shrink-0" aria-hidden="true">
         {config.icon}
       </span>
-      <p className="flex-1 font-medium leading-relaxed">{message}</p>
+      <div className="flex-1 min-w-0 leading-relaxed">
+        {title && <p className="font-bold text-[var(--admin-text-main)]">{title}</p>}
+        {message && (
+          <p className={`${title ? "mt-0.5 text-[var(--admin-text-subtle)] font-normal" : "font-medium"}`}>
+            {message}
+          </p>
+        )}
+      </div>
       {onDismiss && (
         <button
           type="button"
@@ -65,10 +72,10 @@ export function ToastProvider({ children }) {
   }, []);
 
   const showToast = useCallback(
-    ({ type = "success", message, durationMs = 4500 }) => {
-      if (!message) return null;
+    ({ type = "success", title, message, durationMs = 4500 }) => {
+      if (!message && !title) return null;
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-      setToasts((prev) => [...prev.slice(-3), { id, type, message }]);
+      setToasts((prev) => [...prev.slice(-3), { id, type, title, message }]);
       if (durationMs > 0) {
         const timer = setTimeout(() => dismiss(id), durationMs);
         timersRef.current.set(id, timer);
@@ -76,6 +83,11 @@ export function ToastProvider({ children }) {
       return id;
     },
     [dismiss]
+  );
+
+  const show = useCallback(
+    (payload) => showToast({ type: "info", ...payload }),
+    [showToast]
   );
 
   const success = useCallback(
@@ -107,7 +119,7 @@ export function ToastProvider({ children }) {
   }, []);
 
   return (
-    <ToastContext.Provider value={{ showToast, success, error, warning, info, dismiss }}>
+    <ToastContext.Provider value={{ showToast, show, success, error, warning, info, dismiss }}>
       {children}
       <div
         aria-live="polite"
@@ -117,6 +129,7 @@ export function ToastProvider({ children }) {
           <div key={t.id} className="pointer-events-auto">
             <ToastBanner
               type={t.type}
+              title={t.title}
               message={t.message}
               onDismiss={() => dismiss(t.id)}
             />
@@ -132,6 +145,7 @@ export function useToast() {
   if (!ctx) {
     return {
       showToast: () => null,
+      show: () => null,
       success: () => null,
       error: () => null,
       warning: () => null,

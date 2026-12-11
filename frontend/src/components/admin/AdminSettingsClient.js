@@ -3,6 +3,10 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { getAdminSettings, updateAdminSetting } from "@/lib/adminApi";
+import {
+  isSafeRelativeOrHttpsUrl as isValidLinkUrl,
+  isSafeHttpsUrl,
+} from "@/lib/adminValidation";
 import Switch from "@/components/admin/ui/Switch";
 import FormField from "@/components/admin/ui/FormField";
 import Input from "@/components/admin/ui/Input";
@@ -34,35 +38,6 @@ import {
 } from "lucide-react";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function isValidLinkUrl(val) {
-  if (!val || typeof val !== "string") return true;
-  const trimmed = val.trim();
-  if (!trimmed) return true;
-  if (trimmed.startsWith("/")) return true;
-  if (trimmed.startsWith("https://")) {
-    try {
-      const u = new URL(trimmed);
-      return u.protocol === "https:";
-    } catch {
-      return false;
-    }
-  }
-  return false;
-}
-
-function isSafeHttpsUrl(val) {
-  if (!val || typeof val !== "string") return true;
-  const trimmed = val.trim();
-  if (!trimmed) return true;
-  if (!trimmed.startsWith("https://")) return false;
-  try {
-    const u = new URL(trimmed);
-    return u.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
 
 const SETTINGS_TABS = [
   {
@@ -379,333 +354,293 @@ export default function AdminSettingsClient() {
   const activeTabConfig = SETTINGS_TABS.find((t) => t.id === activeTab);
 
   return (
-    <div className="space-y-6 pb-24 max-w-6xl mx-auto">
-      {/* ─── Page Header ─────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5 mb-1">
-            <div className="w-8 h-8 rounded-xl bg-[#12264F] flex items-center justify-center">
-              <Settings className="w-4 h-4 text-[#F5B82E]" />
+    <div className="max-w-5xl mx-auto pb-24">
+      {/* ─── Instagram-Style Two-Column Settings Shell ───────────────────── */}
+      <div className="rounded-[var(--admin-radius-card)] border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] shadow-[var(--admin-shadow-sm)] overflow-hidden flex flex-col lg:flex-row min-h-[620px]">
+        {/* ── Left Settings Menu Rail ─── */}
+        <aside className="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)]/40 p-4 flex flex-col justify-between gap-4">
+          <div className="space-y-4">
+            <div className="px-2 pt-1">
+              <h1 className="text-lg font-bold text-[var(--admin-text-main)] tracking-tight">
+                Settings
+              </h1>
+              <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">
+                Configure your platform
+              </p>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Site Settings
-            </h1>
-          </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400 ml-10.5">
-            Manage announcements, features, contacts, and admin security.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Live Platform
-          </span>
-        </div>
-      </div>
 
-      {/* ─── Main Layout ─────────────────────────────────────────────────── */}
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
-        {/* ── Left Sidebar Navigation ─── */}
-        <nav
-          aria-label="Settings navigation"
-          className="w-full lg:w-72 shrink-0 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
-        >
-          <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Configuration</p>
-          </div>
-          <div className="p-2 space-y-0.5">
-            {SETTINGS_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              let isTabDirty = false;
-              if (tab.id === "general") isTabDirty = isAnnouncementDirty;
-              if (tab.id === "features") isTabDirty = isFlagsDirty;
-              if (tab.id === "contact") isTabDirty = isContactDirty;
+            <nav aria-label="Settings navigation" className="space-y-1">
+              {SETTINGS_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                let isTabDirty = false;
+                if (tab.id === "general") isTabDirty = isAnnouncementDirty;
+                if (tab.id === "features") isTabDirty = isFlagsDirty;
+                if (tab.id === "contact") isTabDirty = isContactDirty;
 
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left transition-all group cursor-pointer ${
-                    isActive
-                      ? "bg-[#12264F] text-white shadow-sm"
-                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
-                  }`}
-                >
-                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                    isActive ? "bg-white/15" : tab.bgColor
-                  }`}>
-                    <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#F5B82E]" : tab.color}`} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className={`text-xs font-bold truncate ${isActive ? "text-white" : ""}`}>
-                      {tab.label}
-                    </p>
-                    <p className={`text-[10px] truncate mt-0.5 ${isActive ? "text-white/60" : "text-slate-400"}`}>
-                      {tab.description}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    {isTabDirty && (
-                      <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" title="Unsaved changes" />
-                    )}
-                    <ChevronRight className={`w-3.5 h-3.5 transition-transform ${isActive ? "text-white/60 translate-x-0.5" : "text-slate-300 dark:text-slate-600"}`} />
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Quick links at bottom */}
-          <div className="p-3 mt-1 border-t border-slate-100 dark:border-slate-800">
-            <Link
-              href="/admin/account"
-              className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group"
-            >
-              <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">Account Security</p>
-                <p className="text-[10px] text-slate-400 mt-0.5">Password, 2FA, sessions</p>
-              </div>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 group-hover:text-slate-500 transition-colors" />
-            </Link>
-          </div>
-        </nav>
-
-        {/* ── Right Content Area ─── */}
-        <div className="flex-1 w-full space-y-5">
-          {/* Active Tab Header pill */}
-          <div className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl border ${activeTabConfig?.borderColor} ${activeTabConfig?.bgColor}`}>
-            {activeTabConfig && (
-              <>
-                <activeTabConfig.icon className={`w-4 h-4 ${activeTabConfig.color}`} />
-                <span className="text-sm font-bold text-slate-900 dark:text-white">{activeTabConfig.label}</span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">— {activeTabConfig.description}</span>
-              </>
-            )}
-          </div>
-
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {/* TAB: GENERAL                                                 */}
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {activeTab === "general" && (
-            <div className="space-y-5">
-              {/* Announcement Banner */}
-              <SectionCard
-                title="Announcement Banner"
-                description="Site-wide alert bar for exam updates, syllabus uploads & notices"
-                icon={Bell}
-                iconColor="text-amber-500"
-                iconBg="bg-amber-50 dark:bg-amber-950/40"
-                badge={announcementForm.enabled ? "LIVE" : "Off"}
-                action={
-                  <Switch
-                    id="announcement-enabled"
-                    checked={announcementForm.enabled}
-                    onChange={(val) => setAnnouncementForm((prev) => ({ ...prev, enabled: val }))}
-                    aria-label="Enable announcement banner"
-                  />
-                }
-              >
-                <form onSubmit={handleSaveAnnouncement} className="space-y-5">
-                  {/* Live Preview */}
-                  <div className="rounded-xl bg-slate-950/5 dark:bg-black/20 p-3 border border-dashed border-slate-200 dark:border-slate-700">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Live Preview</p>
-                    {announcementForm.enabled ? (
-                      <div className="bg-[#F5B82E] text-[#12264F] h-10 rounded-lg px-4 flex items-center justify-center text-xs font-bold shadow-sm gap-2 select-none">
-                        <Megaphone className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">
-                          {announcementForm.text.trim() || "Your announcement will appear here..."}
-                        </span>
-                        <span aria-hidden="true">→</span>
-                      </div>
-                    ) : (
-                      <div className="h-10 rounded-lg border border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-center gap-2 text-xs text-slate-400 select-none">
-                        <Bell className="w-3.5 h-3.5" />
-                        <span>Banner is currently disabled</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <FormField
-                      label="Banner Message"
-                      htmlFor="announcement-text"
-                      error={announcementErrors.text}
-                      required={announcementForm.enabled}
-                      helperText={`${announcementForm.text.length}/160 characters`}
-                    >
-                      <Input
-                        id="announcement-text"
-                        value={announcementForm.text}
-                        maxLength={160}
-                        onChange={(e) => setAnnouncementForm((prev) => ({ ...prev, text: e.target.value }))}
-                        placeholder="e.g., TU 2024 Exam Papers now uploaded!"
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-[var(--admin-bg-surface)] text-[var(--admin-text-main)] font-semibold shadow-2xs border border-[var(--admin-border)]"
+                        : "text-[var(--admin-text-subtle)] hover:bg-[var(--admin-bg-surface)]/70 hover:text-[var(--admin-text-main)] border border-transparent"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          isActive ? "text-[var(--admin-accent)]" : "text-[var(--admin-text-subtle)]"
+                        }`}
                       />
-                    </FormField>
-
-                    <FormField
-                      label="Destination Link (Optional)"
-                      htmlFor="announcement-url"
-                      error={announcementErrors.linkUrl}
-                      helperText="e.g., /resources/past-questions or https://..."
-                    >
-                      <Input
-                        id="announcement-url"
-                        value={announcementForm.linkUrl}
-                        onChange={(e) => setAnnouncementForm((prev) => ({ ...prev, linkUrl: e.target.value }))}
-                        placeholder="/resources/past-questions"
-                      />
-                    </FormField>
-                  </div>
-
-                  <div className="flex justify-end pt-1">
-                    <button
-                      type="submit"
-                      disabled={savingAnnouncement || !isAnnouncementDirty}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#12264F] text-white hover:bg-[#1a3665] text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer"
-                    >
-                      {savingAnnouncement ? (
-                        <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Saving...</span></>
-                      ) : (
-                        <><Save className="w-3.5 h-3.5 text-[#F5B82E]" /><span>Save Announcement</span></>
+                      <span className="text-xs sm:text-[13px] truncate">{tab.label}</span>
+                    </span>
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      {isTabDirty && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--admin-accent)]" title="Unsaved changes" />
                       )}
-                    </button>
+                      <ChevronRight
+                        className={`w-3.5 h-3.5 ${
+                          isActive ? "text-[var(--admin-text-main)]" : "text-[var(--admin-text-subtle)]/50"
+                        }`}
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Account Center Shortcut (Instagram-style bottom card) */}
+          <Link
+            href="/admin/account"
+            className="p-3 rounded-xl border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] hover:border-[var(--admin-border)] transition-colors flex items-center justify-between gap-2"
+          >
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-[var(--admin-text-main)] truncate">
+                Account Center
+              </p>
+              <p className="text-[11px] text-[var(--admin-text-subtle)] truncate">
+                Theme, 2FA & sessions
+              </p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-[var(--admin-text-subtle)] shrink-0" />
+          </Link>
+        </aside>
+
+        {/* ── Right Content Pane ─── */}
+        <div className="flex-1 p-5 sm:p-8">
+          <div className="max-w-2xl space-y-6">
+            {/* Clean Section Title */}
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold text-[var(--admin-text-main)]">
+                  {activeTabConfig?.label}
+                </h2>
+                <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">
+                  {activeTabConfig?.description}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/50 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Live
+              </span>
+            </div>
+
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {/* TAB: GENERAL                                                 */}
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {activeTab === "general" && (
+              <div className="space-y-6">
+                <form
+                  onSubmit={handleSaveAnnouncement}
+                  className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] divide-y divide-[var(--admin-border-subtle)]"
+                >
+                  {/* Toggle Row */}
+                  <div className="p-4 sm:p-5 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--admin-text-main)]">
+                        Announcement Banner
+                      </p>
+                      <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">
+                        Show a top alert strip across the public site for exam updates & notices.
+                      </p>
+                    </div>
+                    <Switch
+                      id="announcement-enabled"
+                      checked={announcementForm.enabled}
+                      onChange={(val) => setAnnouncementForm((prev) => ({ ...prev, enabled: val }))}
+                      aria-label="Enable announcement banner"
+                    />
+                  </div>
+
+                  {/* Preview + Inputs */}
+                  <div className="p-4 sm:p-5 space-y-4">
+                    <div className="rounded-xl bg-[var(--admin-bg-page)] p-3 border border-[var(--admin-border-subtle)]">
+                      {announcementForm.enabled ? (
+                        <div className="bg-[#F5B82E] text-[#12264F] h-9 rounded-lg px-3 flex items-center justify-center text-xs font-bold gap-2 select-none">
+                          <Megaphone className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">
+                            {announcementForm.text.trim() || "Your announcement will appear here..."}
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="h-9 flex items-center justify-center gap-2 text-xs text-[var(--admin-text-subtle)] select-none">
+                          <Bell className="w-3.5 h-3.5" />
+                          <span>Banner is turned off</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <FormField
+                        label="Banner Message"
+                        htmlFor="announcement-text"
+                        error={announcementErrors.text}
+                        required={announcementForm.enabled}
+                        helperText={`${announcementForm.text.length}/160 characters`}
+                      >
+                        <Input
+                          id="announcement-text"
+                          value={announcementForm.text}
+                          maxLength={160}
+                          onChange={(e) => setAnnouncementForm((prev) => ({ ...prev, text: e.target.value }))}
+                          placeholder="e.g., TU 2024 Exam Papers now uploaded!"
+                        />
+                      </FormField>
+
+                      <FormField
+                        label="Destination Link (Optional)"
+                        htmlFor="announcement-url"
+                        error={announcementErrors.linkUrl}
+                        helperText="/resources/past-questions or https://..."
+                      >
+                        <Input
+                          id="announcement-url"
+                          value={announcementForm.linkUrl}
+                          onChange={(e) => setAnnouncementForm((prev) => ({ ...prev, linkUrl: e.target.value }))}
+                          placeholder="/resources/past-questions"
+                        />
+                      </FormField>
+                    </div>
+
+                    <div className="flex justify-end pt-1">
+                      <button
+                        type="submit"
+                        disabled={savingAnnouncement || !isAnnouncementDirty}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--admin-accent)] hover:opacity-90 text-white text-xs font-semibold transition-opacity disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      >
+                        {savingAnnouncement ? (
+                          <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Saving...</span></>
+                        ) : (
+                          <><Save className="w-3.5 h-3.5" /><span>Save Banner</span></>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </form>
-              </SectionCard>
 
-              {/* Platform Environment */}
-              <SectionCard
-                title="Platform Environment"
-                description="Read-only operational metadata"
-                icon={Globe}
-                iconColor="text-blue-500"
-                iconBg="bg-blue-50 dark:bg-blue-950/40"
-              >
-                <div className="space-y-0 divide-y divide-slate-100 dark:divide-slate-800">
+                {/* Platform Environment List */}
+                <div className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] divide-y divide-[var(--admin-border-subtle)]">
+                  <div className="px-4 py-3.5 sm:px-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--admin-text-subtle)]">
+                      Platform Info
+                    </p>
+                  </div>
                   {[
                     { label: "Platform Name", value: "BBA Easy Notes" },
-                    { label: "Primary Timezone", value: "Asia/Kathmandu (NPT)" },
-                    { label: "Academic Curricula", value: "TU, PU, PoU, KU" },
-                    { label: "Platform Status", value: "Live", badge: true },
+                    { label: "Timezone", value: "Asia/Kathmandu (NPT)" },
+                    { label: "Curricula", value: "TU, PU, PoU, KU" },
                   ].map((row) => (
-                    <div key={row.label} className="flex items-center justify-between py-3 text-sm">
-                      <span className="text-slate-500 dark:text-slate-400 text-xs">{row.label}</span>
-                      {row.badge ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          {row.value}
-                        </span>
-                      ) : (
-                        <span className="text-xs font-bold text-slate-900 dark:text-white">{row.value}</span>
-                      )}
+                    <div key={row.label} className="px-4 py-3 sm:px-5 flex items-center justify-between text-xs">
+                      <span className="text-[var(--admin-text-subtle)]">{row.label}</span>
+                      <span className="font-semibold text-[var(--admin-text-main)]">{row.value}</span>
                     </div>
                   ))}
                 </div>
-              </SectionCard>
-            </div>
-          )}
+              </div>
+            )}
 
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {/* TAB: FEATURES                                                */}
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {activeTab === "features" && (
-            <SectionCard
-              title="Feature Toggles"
-              description="Instantly enable or disable public forms and analytics"
-              icon={Zap}
-              iconColor="text-purple-500"
-              iconBg="bg-purple-50 dark:bg-purple-950/40"
-            >
-              <form onSubmit={handleSaveFlags} className="space-y-1">
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
-                  <SettingRow
-                    icon={MessageCircle}
-                    iconColor="text-blue-500"
-                    iconBg="bg-blue-50 dark:bg-blue-950/40"
-                    label="Public Contact & Feedback Form"
-                    description="Controls the message modal in the site footer. When disabled, students see a temporary maintenance message."
-                    control={
-                      <Switch
-                        id="toggle-contact-form"
-                        checked={featureFlagsForm.contactFormEnabled}
-                        onChange={(val) => setFeatureFlagsForm((prev) => ({ ...prev, contactFormEnabled: val }))}
-                        aria-label="Toggle contact form"
-                      />
-                    }
-                  />
-                  <SettingRow
-                    icon={Users}
-                    iconColor="text-purple-500"
-                    iconBg="bg-purple-50 dark:bg-purple-950/40"
-                    label="Student Note & Material Requests"
-                    description="Controls community requests on subject pages and resource upload proposals from students."
-                    control={
-                      <Switch
-                        id="toggle-request-form"
-                        checked={featureFlagsForm.requestFormEnabled}
-                        onChange={(val) => setFeatureFlagsForm((prev) => ({ ...prev, requestFormEnabled: val }))}
-                        aria-label="Toggle request forms"
-                      />
-                    }
-                  />
-                  <SettingRow
-                    icon={BarChart2}
-                    iconColor="text-emerald-500"
-                    iconBg="bg-emerald-50 dark:bg-emerald-950/40"
-                    label="Platform Analytics Collection"
-                    description="Controls anonymous visitor, pageview, and click recording. Turning off immediately stops all event collection."
-                    control={
-                      <Switch
-                        id="toggle-analytics"
-                        checked={featureFlagsForm.analyticsEnabled}
-                        onChange={(val) => setFeatureFlagsForm((prev) => ({ ...prev, analyticsEnabled: val }))}
-                        aria-label="Toggle analytics collection"
-                      />
-                    }
-                  />
-                </div>
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {/* TAB: FEATURES                                                */}
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {activeTab === "features" && (
+              <form
+                onSubmit={handleSaveFlags}
+                className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] divide-y divide-[var(--admin-border-subtle)]"
+              >
+                {[
+                  {
+                    id: "toggle-contact-form",
+                    title: "Public Contact & Feedback Form",
+                    desc: "Show the message modal in the footer for student questions.",
+                    checked: featureFlagsForm.contactFormEnabled,
+                    onChange: (val) => setFeatureFlagsForm((prev) => ({ ...prev, contactFormEnabled: val })),
+                  },
+                  {
+                    id: "toggle-request-form",
+                    title: "Student Note & Material Requests",
+                    desc: "Allow students to request missing notes or suggest study resources.",
+                    checked: featureFlagsForm.requestFormEnabled,
+                    onChange: (val) => setFeatureFlagsForm((prev) => ({ ...prev, requestFormEnabled: val })),
+                  },
+                  {
+                    id: "toggle-analytics",
+                    title: "Cookie-Free Analytics Collection",
+                    desc: "Record anonymous page views, searches, and resource clicks.",
+                    checked: featureFlagsForm.analyticsEnabled,
+                    onChange: (val) => setFeatureFlagsForm((prev) => ({ ...prev, analyticsEnabled: val })),
+                  },
+                ].map((item) => (
+                  <div key={item.id} className="p-4 sm:p-5 flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[var(--admin-text-main)]">{item.title}</p>
+                      <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">{item.desc}</p>
+                    </div>
+                    <Switch
+                      id={item.id}
+                      checked={item.checked}
+                      onChange={item.onChange}
+                      aria-label={item.title}
+                    />
+                  </div>
+                ))}
 
-                <div className="flex justify-end pt-5">
+                <div className="p-4 sm:p-5 flex justify-end bg-[var(--admin-bg-page)]/40">
                   <button
                     type="submit"
                     disabled={savingFlags || !isFlagsDirty}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#12264F] text-white hover:bg-[#1a3665] text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--admin-accent)] hover:opacity-90 text-white text-xs font-semibold transition-opacity disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {savingFlags ? (
                       <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Saving...</span></>
                     ) : (
-                      <><Save className="w-3.5 h-3.5 text-[#F5B82E]" /><span>Save Feature Flags</span></>
+                      <><Save className="w-3.5 h-3.5" /><span>Save Preferences</span></>
                     )}
                   </button>
                 </div>
               </form>
-            </SectionCard>
-          )}
+            )}
 
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {/* TAB: CONTACT & SOCIAL                                        */}
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {activeTab === "contact" && (
-            <div className="space-y-5">
-              <SectionCard
-                title="Official Contact Email"
-                description="Displayed in the site footer and student support modals"
-                icon={Mail}
-                iconColor="text-blue-500"
-                iconBg="bg-blue-50 dark:bg-blue-950/40"
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {/* TAB: CONTACT & SOCIAL                                        */}
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {activeTab === "contact" && (
+              <form
+                onSubmit={handleSaveContact}
+                className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] divide-y divide-[var(--admin-border-subtle)]"
               >
-                <form onSubmit={handleSaveContact} className="space-y-5">
+                <div className="p-4 sm:p-5 space-y-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--admin-text-subtle)]">
+                    Support Emails
+                  </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       label="Primary Support Email"
                       htmlFor="contact-email"
                       error={contactErrors.email}
-                      helperText="Official domain email (e.g. contact.us@bbaeasynotes.com)"
                     >
                       <Input
                         id="contact-email"
@@ -717,10 +652,9 @@ export default function AdminSettingsClient() {
                     </FormField>
 
                     <FormField
-                      label="Secondary / Backup Email"
+                      label="Backup Email"
                       htmlFor="contact-secondary-email"
                       error={contactErrors.secondaryEmail}
-                      helperText="Backup contact email (e.g. bbaeasynotess@gmail.com)"
                     >
                       <Input
                         id="contact-secondary-email"
@@ -731,164 +665,125 @@ export default function AdminSettingsClient() {
                       />
                     </FormField>
                   </div>
+                </div>
 
-                  {/* Community Channels */}
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">Student Community</span>
-                      <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <UrlInputField
-                        id="contact-telegram"
-                        label="Telegram Channel"
-                        value={contactForm.telegramUrl}
-                        onChange={(e) => setContactForm((prev) => ({ ...prev, telegramUrl: e.target.value }))}
-                        placeholder="https://t.me/bbaeasynotes"
-                        error={contactErrors.telegramUrl}
-                        helperText="https://t.me/..."
-                      />
-                      <UrlInputField
-                        id="contact-whatsapp"
-                        label="WhatsApp Community"
-                        value={contactForm.whatsappUrl}
-                        onChange={(e) => setContactForm((prev) => ({ ...prev, whatsappUrl: e.target.value }))}
-                        placeholder="https://chat.whatsapp.com/..."
-                        error={contactErrors.whatsappUrl}
-                        helperText="https://chat.whatsapp.com/..."
-                      />
-                    </div>
-                  </div>
-
-                  {/* Social Profiles */}
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">Social Media</span>
-                      <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <UrlInputField
-                        id="contact-facebook"
-                        label="Facebook Page"
-                        value={contactForm.facebookUrl}
-                        onChange={(e) => setContactForm((prev) => ({ ...prev, facebookUrl: e.target.value }))}
-                        placeholder="https://facebook.com/bbaeasynotes"
-                        error={contactErrors.facebookUrl}
-                        helperText="https://facebook.com/..."
-                      />
-                      <UrlInputField
-                        id="contact-instagram"
-                        label="Instagram Profile"
-                        value={contactForm.instagramUrl}
-                        onChange={(e) => setContactForm((prev) => ({ ...prev, instagramUrl: e.target.value }))}
-                        placeholder="https://instagram.com/bbaeasynotes"
-                        error={contactErrors.instagramUrl}
-                        helperText="https://instagram.com/..."
-                      />
-                      <UrlInputField
-                        id="contact-youtube"
-                        label="YouTube Channel"
-                        value={contactForm.youtubeUrl}
-                        onChange={(e) => setContactForm((prev) => ({ ...prev, youtubeUrl: e.target.value }))}
-                        placeholder="https://youtube.com/@bbaeasynotes"
-                        error={contactErrors.youtubeUrl}
-                        helperText="https://youtube.com/@..."
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex justify-end pt-1">
-                    <button
-                      type="submit"
-                      disabled={savingContact || !isContactDirty}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#12264F] text-white hover:bg-[#1a3665] text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer"
-                    >
-                      {savingContact ? (
-                        <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Saving...</span></>
-                      ) : (
-                        <><Save className="w-3.5 h-3.5 text-[#F5B82E]" /><span>Save Contact Links</span></>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              </SectionCard>
-            </div>
-          )}
-
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {/* TAB: ACCOUNT & SECURITY                                      */}
-          {/* ═══════════════════════════════════════════════════════════ */}
-          {activeTab === "account" && (
-            <div className="space-y-5">
-              <SectionCard
-                title="Administrator Access"
-                description="Session authentication and credential management"
-                icon={ShieldCheck}
-                iconColor="text-emerald-500"
-                iconBg="bg-emerald-50 dark:bg-emerald-950/40"
-              >
-                <div className="space-y-4">
-                  {/* Status Row */}
-                  <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center">
-                        <Check className="w-5 h-5 text-emerald-600 dark:text-emerald-400 stroke-[2.5]" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">Session Active</p>
-                        <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">
-                          Protected by HTTP-only secure session cookies & 2FA email verification
-                        </p>
-                      </div>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Secured
-                    </span>
-                  </div>
-
-                  {/* Security feature rows */}
-                  <div className="space-y-0 divide-y divide-slate-100 dark:divide-slate-800">
-                    {[
-                      { label: "Authentication Method", value: "Password + Email OTP (2-Step)" },
-                      { label: "Session Persistence", value: "Single-Tab (closes on exit)" },
-                      { label: "Step 1 Verification", value: "Code sent to registered email" },
-                      { label: "Step 2 Verification", value: "Master code to rimalpawan4@gmail.com" },
-                    ].map((row) => (
-                      <div key={row.label} className="flex items-center justify-between py-3 text-sm">
-                        <span className="text-xs text-slate-500 dark:text-slate-400">{row.label}</span>
-                        <span className="text-xs font-bold text-slate-900 dark:text-white text-right max-w-[60%]">{row.value}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Change password, invalidate all sessions, or update security settings.
-                    </p>
-                    <Link
-                      href="/admin/account"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#12264F] text-white hover:bg-[#1a3665] text-xs font-bold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Open Account Settings</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-[#F5B82E]" />
-                    </Link>
+                <div className="p-4 sm:p-5 space-y-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--admin-text-subtle)]">
+                    Community & Social Links
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <UrlInputField
+                      id="contact-telegram"
+                      label="Telegram"
+                      value={contactForm.telegramUrl}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, telegramUrl: e.target.value }))}
+                      placeholder="https://t.me/bbaeasynotes"
+                      error={contactErrors.telegramUrl}
+                    />
+                    <UrlInputField
+                      id="contact-whatsapp"
+                      label="WhatsApp"
+                      value={contactForm.whatsappUrl}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, whatsappUrl: e.target.value }))}
+                      placeholder="https://chat.whatsapp.com/..."
+                      error={contactErrors.whatsappUrl}
+                    />
+                    <UrlInputField
+                      id="contact-facebook"
+                      label="Facebook"
+                      value={contactForm.facebookUrl}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, facebookUrl: e.target.value }))}
+                      placeholder="https://facebook.com/bbaeasynotes"
+                      error={contactErrors.facebookUrl}
+                    />
+                    <UrlInputField
+                      id="contact-instagram"
+                      label="Instagram"
+                      value={contactForm.instagramUrl}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, instagramUrl: e.target.value }))}
+                      placeholder="https://instagram.com/bbaeasynotes"
+                      error={contactErrors.instagramUrl}
+                    />
+                    <UrlInputField
+                      id="contact-youtube"
+                      label="YouTube"
+                      value={contactForm.youtubeUrl}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, youtubeUrl: e.target.value }))}
+                      placeholder="https://youtube.com/@bbaeasynotes"
+                      error={contactErrors.youtubeUrl}
+                    />
                   </div>
                 </div>
-              </SectionCard>
-            </div>
-          )}
+
+                <div className="p-4 sm:p-5 flex justify-end bg-[var(--admin-bg-page)]/40">
+                  <button
+                    type="submit"
+                    disabled={savingContact || !isContactDirty}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--admin-accent)] hover:opacity-90 text-white text-xs font-semibold transition-opacity disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    {savingContact ? (
+                      <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Saving...</span></>
+                    ) : (
+                      <><Save className="w-3.5 h-3.5" /><span>Save Links</span></>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {/* TAB: ACCOUNT & SECURITY                                      */}
+            {/* ═══════════════════════════════════════════════════════════ */}
+            {activeTab === "account" && (
+              <div className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] divide-y divide-[var(--admin-border-subtle)]">
+                <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--admin-text-main)]">
+                      Two-Tier Email Verification
+                    </p>
+                    <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">
+                      Every sign-in requires sequential Step 1 & Step 2 verification codes.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
+                    Active
+                  </span>
+                </div>
+
+                {[
+                  { label: "Sign-in Method", value: "Passwordless Email + 2FA OTP" },
+                  { label: "Session Cookie", value: "HTTP-only Browser Session" },
+                ].map((row) => (
+                  <div key={row.label} className="px-4 py-3 sm:px-5 flex items-center justify-between text-xs">
+                    <span className="text-[var(--admin-text-subtle)]">{row.label}</span>
+                    <span className="font-semibold text-[var(--admin-text-main)]">{row.value}</span>
+                  </div>
+                ))}
+
+                <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-[var(--admin-bg-page)]/40">
+                  <span className="text-xs text-[var(--admin-text-subtle)]">
+                    Manage theme or log out all devices
+                  </span>
+                  <Link
+                    href="/admin/account"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--admin-accent)] hover:opacity-90 text-white text-xs font-semibold transition-opacity whitespace-nowrap"
+                  >
+                    <span>Open Account Center</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* ─── Sticky Save Bar ─────────────────────────────────────────── */}
+      {/* ─── Sticky Unsaved Changes Bar ──────────────────────────────────── */}
       {hasUnsavedChanges && (
-        <div className="fixed bottom-6 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[480px] z-50 bg-[#12264F] rounded-2xl shadow-2xl border border-white/10 p-4 flex items-center justify-between gap-4 animate-in fade-in slide-in-from-bottom-4 duration-200">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-[#F5B82E] shrink-0 animate-pulse" />
-            <span className="text-xs font-bold text-white truncate">
+        <div className="fixed bottom-6 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[460px] z-50 bg-[var(--admin-bg-surface)] rounded-2xl shadow-2xl border border-[var(--admin-border)] p-3.5 flex items-center justify-between gap-4 animate-in fade-in slide-in-from-bottom-4 duration-200">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-[var(--admin-accent)] shrink-0 animate-pulse" />
+            <span className="text-xs font-semibold text-[var(--admin-text-main)] truncate">
               Unsaved changes in {activeTabConfig?.label}
             </span>
           </div>
@@ -897,21 +792,20 @@ export default function AdminSettingsClient() {
               type="button"
               onClick={handleDiscard}
               disabled={savingCurrent}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/20 text-xs font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--admin-border)] text-xs font-semibold text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-page)] transition-colors cursor-pointer disabled:opacity-50"
             >
-              <RotateCcw className="w-3 h-3 text-white/70" />
               <span>Discard</span>
             </button>
             <button
               type="button"
               onClick={handleSaveActiveTab}
               disabled={savingCurrent}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#F5B82E] text-[#12264F] hover:bg-[#f0b020] text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--admin-accent)] text-white hover:opacity-90 text-xs font-semibold shadow-xs transition-opacity cursor-pointer disabled:opacity-50"
             >
               {savingCurrent ? (
                 <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Saving...</span></>
               ) : (
-                <><Save className="w-3.5 h-3.5" /><span>Save Changes</span></>
+                <><Save className="w-3.5 h-3.5" /><span>Save</span></>
               )}
             </button>
           </div>

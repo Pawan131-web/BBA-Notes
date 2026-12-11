@@ -13,25 +13,13 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { getAdminSettings, updateAdminSetting } from "@/lib/adminApi";
+import { isSafeHttpsUrl } from "@/lib/adminValidation";
 import { useToast } from "@/components/admin/Toast";
 import SaveDiscardBar from "@/components/admin/ui/SaveDiscardBar";
 import Badge from "@/components/admin/ui/Badge";
 import ErrorState from "@/components/admin/ui/ErrorState";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function isSafeHttpsUrl(val) {
-  if (!val || typeof val !== "string") return true;
-  const trimmed = val.trim();
-  if (!trimmed) return true;
-  if (!trimmed.startsWith("https://")) return false;
-  try {
-    const u = new URL(trimmed);
-    return u.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
 
 // Dedicated Social Icons matching brand SVG paths
 function TelegramIcon({ className = "w-4 h-4" }) {
@@ -135,7 +123,7 @@ export default function FooterContactClient() {
     setError(null);
     try {
       const res = await getAdminSettings();
-      if (!res.ok) {
+      if (res.error || !res.data) {
         throw new Error(res.error || "Failed to load contact settings");
       }
       const contact = res.data?.contact || {};
@@ -246,7 +234,7 @@ export default function FooterContactClient() {
       };
 
       const res = await updateAdminSetting("contact", payload);
-      if (!res.ok) {
+      if (res.error || !res.data) {
         throw new Error(res.error || "Failed to save contact settings");
       }
 

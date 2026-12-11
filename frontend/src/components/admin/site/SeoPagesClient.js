@@ -166,7 +166,7 @@ export default function SeoPagesClient() {
     setError(null);
     try {
       const res = await getAdminSettings();
-      if (!res.ok) {
+      if (res.error || !res.data) {
         throw new Error(res.error || "Failed to load SEO settings");
       }
       const rawPages = res.data?.seoPages?.pages || [];
@@ -226,8 +226,8 @@ export default function SeoPagesClient() {
     const errors = {};
     Object.values(pagesState).forEach((page) => {
       const pageErrors = {};
-      if (!page.path || !page.path.startsWith("/") || page.path.includes("?")) {
-        pageErrors.path = "Path must start with / and cannot include query strings";
+      if (!page.path || !page.path.startsWith("/") || page.path.startsWith("//") || page.path.includes("\\") || page.path.includes("?")) {
+        pageErrors.path = "Path must start with / (not //) and cannot include query strings";
       }
       if (page.path.length > 200) {
         pageErrors.path = "Path must be 200 characters or fewer";
@@ -361,7 +361,7 @@ export default function SeoPagesClient() {
       }));
 
       const res = await updateAdminSetting("seoPages", { pages: payloadPages });
-      if (!res.ok) {
+      if (res.error || !res.data) {
         throw new Error(res.error || "Failed to save SEO settings");
       }
 

@@ -15,6 +15,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { getAdminSettings, updateAdminSetting } from "@/lib/adminApi";
+import { isSafeRelativeOrHttpsUrl } from "@/lib/adminValidation";
 import { useToast } from "@/components/admin/Toast";
 import SaveDiscardBar from "@/components/admin/ui/SaveDiscardBar";
 import Switch from "@/components/admin/ui/Switch";
@@ -23,22 +24,6 @@ import ErrorState from "@/components/admin/ui/ErrorState";
 
 const MAX_TEXT_LEN = 160;
 const MAX_URL_LEN = 500;
-
-function isValidLinkUrl(val) {
-  if (!val || typeof val !== "string") return true;
-  const trimmed = val.trim();
-  if (!trimmed) return true;
-  if (trimmed.startsWith("/")) return true;
-  if (trimmed.startsWith("https://")) {
-    try {
-      const u = new URL(trimmed);
-      return u.protocol === "https:";
-    } catch {
-      return false;
-    }
-  }
-  return false;
-}
 
 const TONES = [
   {
@@ -104,7 +89,7 @@ export default function BannerAnnouncementClient() {
     setError(null);
     try {
       const res = await getAdminSettings();
-      if (!res.ok) {
+      if (res.error || !res.data) {
         throw new Error(res.error || "Failed to load banner settings");
       }
       const data = res.data || {};
@@ -167,8 +152,8 @@ export default function BannerAnnouncementClient() {
     if (banner.linkUrl && banner.linkUrl.trim()) {
       if (banner.linkUrl.length > MAX_URL_LEN) {
         errs.banner.linkUrl = `URL must be ${MAX_URL_LEN} characters or fewer`;
-      } else if (!isValidLinkUrl(banner.linkUrl)) {
-        errs.banner.linkUrl = "Must start with / or https://";
+      } else if (!isSafeRelativeOrHttpsUrl(banner.linkUrl)) {
+        errs.banner.linkUrl = "Must start with / (not //) or https://";
       }
     }
 
@@ -183,8 +168,8 @@ export default function BannerAnnouncementClient() {
     if (announcement.linkUrl && announcement.linkUrl.trim()) {
       if (announcement.linkUrl.length > MAX_URL_LEN) {
         errs.announcement.linkUrl = `URL must be ${MAX_URL_LEN} characters or fewer`;
-      } else if (!isValidLinkUrl(announcement.linkUrl)) {
-        errs.announcement.linkUrl = "Must start with / or https://";
+      } else if (!isSafeRelativeOrHttpsUrl(announcement.linkUrl)) {
+        errs.announcement.linkUrl = "Must start with / (not //) or https://";
       }
     }
 
@@ -247,7 +232,7 @@ export default function BannerAnnouncementClient() {
       }
 
       const results = await Promise.all(promises);
-      const failed = results.find((r) => !r.ok);
+      const failed = results.find((r) => r.error || !r.data);
       if (failed) {
         throw new Error(failed.error || "Failed to save settings");
       }

@@ -3,16 +3,28 @@
 
 import nodemailer from 'nodemailer'
 
-const SMTP_USER = process.env.SMTP_USER || 'rimalpawan4@gmail.com'
-const SMTP_PASS = process.env.SMTP_PASS || 'lwfkpodvujpgqgid'
+const SMTP_USER = process.env.SMTP_USER
+const SMTP_PASS = process.env.SMTP_PASS
 
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: SMTP_USER,
-    pass: SMTP_PASS,
-  },
-})
+const transporter =
+  SMTP_USER && SMTP_PASS
+    ? nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: SMTP_USER,
+          pass: SMTP_PASS,
+        },
+      })
+    : null
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
 
 /**
  * Sends a 6-digit verification code for Step 1 or Step 2 of the two-tier verification flow.
@@ -33,13 +45,22 @@ export async function sendAdminLoginOtp({
   ip = 'Unknown',
   userAgent = 'Unknown',
 }) {
+  if (!transporter) {
+    throw new Error('SMTP credentials (SMTP_USER, SMTP_PASS) are not configured')
+  }
+
   const targetRecipient = (recipientEmail || accountEmail).trim().toLowerCase()
+  const safeAccountEmail = escapeHtml(accountEmail)
+  const safeTargetRecipient = escapeHtml(targetRecipient)
+  const safeCode = escapeHtml(code)
+  const safeIp = escapeHtml(ip)
 
   const formattedTime = new Date().toLocaleString('en-US', {
     timeZone: 'Asia/Kathmandu',
     dateStyle: 'medium',
     timeStyle: 'medium',
   })
+  const safeFormattedTime = escapeHtml(formattedTime)
 
   const isStep1 = step === 1
   const stepTitle = isStep1
@@ -47,12 +68,13 @@ export async function sendAdminLoginOtp({
     : '🛡️ Step 2 of 2: Master Security Authorization'
   const stepBadge = isStep1 ? 'STEP 1 OF 2 • PRIMARY VERIFICATION' : 'STEP 2 OF 2 • MASTER AUTHORIZATION'
   const stepDesc = isStep1
-    ? `A sign-in attempt was initiated for administrator account <strong>${accountEmail}</strong>. Enter the 6-digit code below to complete Step 1:`
-    : `Primary authentication for <strong>${accountEmail}</strong> was approved. To grant console access, enter the master security authorization code below dispatched to <strong>${targetRecipient}</strong>:`
+    ? `A sign-in attempt was initiated for administrator account <strong>${safeAccountEmail}</strong>. Enter the 6-digit code below to complete Step 1:`
+    : `Primary authentication for <strong>${safeAccountEmail}</strong> was approved. To grant console access, enter the master security authorization code below dispatched to <strong>${safeTargetRecipient}</strong>:`
 
   const subject = isStep1
     ? `🔐 [Step 1 of 2] Code: ${code} - Primary Account Verification`
     : `🛡️ [Step 2 of 2] Code: ${code} - Master Security Authorization`
+  const safeSubject = escapeHtml(subject)
 
   const html = `
     <!DOCTYPE html>
@@ -60,7 +82,7 @@ export async function sendAdminLoginOtp({
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>${subject}</title>
+      <title>${safeSubject}</title>
       <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F8FAFC; color: #0F172A; margin: 0; padding: 24px; }
         .card { max-width: 520px; margin: 0 auto; background: #FFFFFF; border-radius: 20px; border: 1px solid #E2E8F0; padding: 36px 32px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
@@ -81,7 +103,7 @@ export async function sendAdminLoginOtp({
         <h1>${stepTitle}</h1>
         <p>${stepDesc}</p>
         
-        <div class="code-box">${code}</div>
+        <div class="code-box">${safeCode}</div>
 
         <p style="font-size: 13px; text-align: center; color: #64748B; margin-bottom: 24px;">
           ⏱️ This code expires in <strong>10 minutes</strong>.
@@ -90,19 +112,19 @@ export async function sendAdminLoginOtp({
         <table class="info-table">
           <tr>
             <td>Target Account:</td>
-            <td class="val">${accountEmail}</td>
+            <td class="val">${safeAccountEmail}</td>
           </tr>
           <tr>
             <td>Code Dispatched To:</td>
-            <td class="val">${targetRecipient}</td>
+            <td class="val">${safeTargetRecipient}</td>
           </tr>
           <tr>
             <td>Time (Nepal Standard Time):</td>
-            <td class="val">${formattedTime}</td>
+            <td class="val">${safeFormattedTime}</td>
           </tr>
           <tr>
             <td>Client IP:</td>
-            <td class="val">${ip}</td>
+            <td class="val">${safeIp}</td>
           </tr>
         </table>
 

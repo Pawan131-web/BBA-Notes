@@ -43,6 +43,26 @@ export const slugSchema = z
     'slug may only contain lowercase letters, digits, and hyphens',
   )
 
+/** Rejects control characters, backslashes, and protocol-relative // paths. */
+export function isSafeRelativeOrHttpsUrl(val) {
+  if (typeof val !== 'string') return false
+  const trimmed = val.trim()
+  if (!trimmed) return false
+  if (/[\r\n\t\\]/.test(trimmed)) return false
+  if (trimmed.startsWith('/')) {
+    return !trimmed.startsWith('//')
+  }
+  if (trimmed.startsWith('https://')) {
+    try {
+      const u = new URL(trimmed)
+      return u.protocol === 'https:'
+    } catch {
+      return false
+    }
+  }
+  return false
+}
+
 /** URL: must start with http:// or https://, valid URL, max 500 characters. */
 export const httpUrlSchema = z
   .string({ error: 'URL must be a string' })

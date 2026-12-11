@@ -10,6 +10,7 @@ import {
 import ConfirmDialog from "@/components/admin/ui/ConfirmDialog";
 import Skeleton from "@/components/admin/ui/Skeleton";
 import { useToast } from "@/components/admin/Toast";
+import { isSafeMailtoEmail } from "@/lib/adminValidation";
 import {
   Inbox,
   CheckCircle2,
@@ -344,111 +345,10 @@ export default function MessagesInboxClient() {
         onCancel={() => setDeleteDialog({ open: false, message: null, loading: false })}
       />
 
-      {/* Page Header + KPI Summary */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#12264F] text-[#F5B82E] flex items-center justify-center shadow-sm shrink-0">
-              <Inbox className="w-4.5 h-4.5" />
-            </div>
-            <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--admin-text-main)] tracking-tight">
-                Messages & Inquiries
-              </h1>
-              <p className="text-xs sm:text-sm text-[var(--admin-text-subtle)] mt-0.5">
-                Student note requests and feedback. Press{" "}
-                <kbd className="font-mono text-[11px] bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] px-1.5 py-0.5 rounded shadow-2xs">
-                  j
-                </kbd>{" "}
-                /{" "}
-                <kbd className="font-mono text-[11px] bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] px-1.5 py-0.5 rounded shadow-2xs">
-                  k
-                </kbd>{" "}
-                to move between conversations.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* KPI Pills + Refresh */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] shadow-2xs">
-            <Mail className="w-4 h-4 text-[#12264F] dark:text-sky-400" />
-            <div className="leading-tight">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--admin-text-subtle)]">
-                Total
-              </p>
-              <p className="text-sm font-extrabold text-[var(--admin-text-main)]">
-                {stats.total}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] shadow-2xs">
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            <div className="leading-tight">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--admin-text-subtle)]">
-                Unread
-              </p>
-              <p className="text-sm font-extrabold text-amber-600 dark:text-amber-400">
-                {stats.unreadCount}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] shadow-2xs">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            <div className="leading-tight">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--admin-text-subtle)]">
-                Resolved
-              </p>
-              <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
-                {stats.doneCount}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setReloadTick((t) => t + 1)}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] text-xs font-semibold text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)] transition-colors cursor-pointer disabled:opacity-50"
-            title="Refresh inbox"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-            <span className="hidden sm:inline">Refresh</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Unified Filter & Search Toolbar */}
-      <div className="rounded-2xl border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] p-3.5 shadow-[var(--admin-shadow-sm)] space-y-3">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          {/* Status Segmented Tabs */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] w-fit">
-            {STATUS_TABS.map((tab) => {
-              const active = statusFilter === tab.value;
-              return (
-                <button
-                  key={tab.label}
-                  type="button"
-                  onClick={() => {
-                    setStatusFilter(tab.value);
-                    setPage(1);
-                  }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#12264F] text-white shadow-xs"
-                      : "text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search Input */}
+      {/* Unified Email Client Shell */}
+      <div className="rounded-[var(--admin-radius-card)] border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] shadow-[var(--admin-shadow-sm)] overflow-hidden flex flex-col">
+        {/* Top Mail Bar: Search, Category Filter & Refresh */}
+        <div className="px-4 py-3 border-b border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-[var(--admin-text-subtle)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -458,8 +358,8 @@ export default function MessagesInboxClient() {
                 setSearchQuery(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search sender, email, or message..."
-              className="w-full pl-9 pr-8 py-2 rounded-xl border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)] text-xs sm:text-sm text-[var(--admin-text-main)] placeholder:text-[var(--admin-text-subtle)] focus:outline-none focus:ring-2 focus:ring-[#12264F]/20 focus:border-[#12264F]"
+              placeholder="Search mail by sender, email, or keyword..."
+              className="w-full pl-9 pr-8 py-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] text-xs sm:text-sm text-[var(--admin-text-main)] placeholder:text-[var(--admin-text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--admin-accent)]/25 focus:border-[var(--admin-accent)]"
             />
             {searchQuery && (
               <button
@@ -475,244 +375,316 @@ export default function MessagesInboxClient() {
               </button>
             )}
           </div>
-        </div>
 
-        {/* Type Pills + Reset */}
-        <div className="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-[var(--admin-border-subtle)]/60">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-semibold text-[var(--admin-text-subtle)] mr-1">
-              Category:
-            </span>
-            {TYPE_PILLS.map((pill) => {
-              const active = typeFilter === pill.value;
-              return (
-                <button
-                  key={pill.label}
-                  type="button"
-                  onClick={() => {
-                    setTypeFilter(pill.value);
-                    setPage(1);
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer border ${
-                    active
-                      ? "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700"
-                      : "bg-[var(--admin-bg-page)] text-[var(--admin-text-subtle)] border-[var(--admin-border-subtle)] hover:text-[var(--admin-text-main)]"
-                  }`}
-                >
-                  {pill.value === "request" && <FileQuestion className="w-3 h-3" />}
-                  {pill.value === "contact" && <MessageSquare className="w-3 h-3" />}
-                  <span>{pill.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetAllFilters}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
-            >
-              <RotateCcw className="w-3 h-3" />
-              <span>Reset filters</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Two-Pane Inbox Surface */}
-      <div className="rounded-2xl border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] shadow-[var(--admin-shadow-sm)] overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[600px]">
-        {/* Left Pane: Messages List */}
-        <div
-          className={`md:col-span-5 lg:col-span-4 border-r border-[var(--admin-border-subtle)] flex flex-col bg-[var(--admin-bg-surface)] ${
-            mobileShowDetail ? "hidden md:flex" : "flex"
-          }`}
-        >
-          <div className="px-4 py-3 border-b border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)]/80 flex items-center justify-between">
-            <span className="text-xs font-bold text-[var(--admin-text-main)]">
-              Conversations ({meta?.total ?? messages.length})
-            </span>
-            <span className="text-[11px] text-[var(--admin-text-subtle)]">
-              {messages.length} shown
-            </span>
-          </div>
-
-          <div className="flex-1 overflow-y-auto divide-y divide-[var(--admin-border-subtle)]/70">
-            {loading ? (
-              <div className="p-4 space-y-3">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Skeleton key={i} className="h-20 rounded-xl" />
-                ))}
-              </div>
-            ) : error ? (
-              <div className="p-8 text-center space-y-3">
-                <p className="text-xs font-semibold text-rose-500">{error}</p>
-                <button
-                  type="button"
-                  onClick={() => setReloadTick((t) => t + 1)}
-                  className="px-3 py-1.5 rounded-lg bg-[#12264F] text-white text-xs font-semibold cursor-pointer"
-                >
-                  Retry
-                </button>
-              </div>
-            ) : messages.length === 0 ? (
-              <div className="py-16 px-6 text-center text-xs text-[var(--admin-text-subtle)]">
-                <div className="w-12 h-12 rounded-2xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex items-center justify-center mx-auto mb-3">
-                  <Inbox className="w-6 h-6 opacity-50" />
-                </div>
-                <p className="font-bold text-sm text-[var(--admin-text-main)]">No messages found</p>
-                <p className="text-[11px] mt-1 max-w-[220px] mx-auto">
-                  {hasActiveFilters
-                    ? "Try clearing your active filters or search query."
-                    : "Inquiries submitted via contact or note request forms will appear here."}
-                </p>
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={resetAllFilters}
-                    className="mt-3 px-3 py-1.5 rounded-lg bg-[#12264F] text-white text-xs font-semibold cursor-pointer"
-                  >
-                    Clear filters
-                  </button>
-                )}
-              </div>
-            ) : (
-              messages.map((m) => {
-                const isSelected = m.id === selectedMessageId;
-                const isNew = m.status === "new";
-                const isDone = m.status === "done";
-                const isRequest = m.type === "request";
-                const suspicious = hasSuspiciousMarkup(m);
-                const initials = getInitials(m.name, m.email);
-
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="inline-flex rounded-xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] p-0.5">
+              {TYPE_PILLS.map((pill) => {
+                const active = typeFilter === pill.value;
                 return (
                   <button
-                    key={m.id}
+                    key={pill.label}
                     type="button"
                     onClick={() => {
-                      setSelectedMessageId(m.id);
-                      setMobileShowDetail(true);
+                      setTypeFilter(pill.value);
+                      setPage(1);
                     }}
-                    className={`w-full p-3.5 cursor-pointer transition-all relative text-left flex items-start gap-3 ${
-                      isSelected
-                        ? "bg-[#12264F]/[0.05] dark:bg-sky-950/30 border-l-4 border-l-[#12264F] dark:border-l-[#F5B82E]"
-                        : "hover:bg-[var(--admin-bg-page)]/80 border-l-4 border-l-transparent"
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[var(--admin-accent-subtle)] text-[var(--admin-accent)]"
+                        : "text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)]"
                     }`}
                   >
-                    {/* Avatar */}
-                    <div className="relative shrink-0 mt-0.5">
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold tracking-tight ${
-                          isRequest
-                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-                            : "bg-[#12264F]/10 text-[#12264F] dark:bg-sky-900/50 dark:text-sky-200"
-                        }`}
-                      >
-                        {initials}
-                      </div>
-                      {isNew && (
-                        <span
-                          className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#F5B82E] border-2 border-[var(--admin-bg-surface)]"
-                          title="Unread message"
-                        />
-                      )}
-                    </div>
+                    {pill.value === "request" && <FileQuestion className="w-3 h-3" />}
+                    {pill.value === "contact" && <MessageSquare className="w-3 h-3" />}
+                    <span>{pill.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-                    {/* Content */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`text-xs truncate ${
-                            isNew
-                              ? "font-extrabold text-[var(--admin-text-main)]"
-                              : "font-semibold text-[var(--admin-text-main)]"
-                          }`}
-                        >
-                          {m.name || "Anonymous Student"}
-                        </span>
-                        <span className="text-[10px] text-[var(--admin-text-subtle)] shrink-0 font-medium">
-                          {formatRelativeTime(m.createdAt)}
-                        </span>
-                      </div>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:opacity-90 cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Reset</span>
+              </button>
+            )}
 
-                      <div className="mt-1 flex items-center gap-1.5 flex-wrap">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            isRequest
-                              ? "bg-amber-100/80 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300"
-                              : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                          }`}
-                        >
-                          {isRequest ? "Request" : "Contact"}
-                        </span>
+            <button
+              type="button"
+              onClick={() => setReloadTick((t) => t + 1)}
+              disabled={loading}
+              className="p-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)] transition-colors cursor-pointer disabled:opacity-50"
+              title="Refresh inbox"
+              aria-label="Refresh inbox"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[var(--admin-accent)]" : ""}`} />
+            </button>
+          </div>
+        </div>
 
-                        {isNew && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">
-                            New
-                          </span>
-                        )}
+        {/* Mobile / Tablet Mailbox Folder Strip */}
+        <div className="lg:hidden px-4 py-2 border-b border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] flex items-center gap-1.5 overflow-x-auto">
+          {STATUS_TABS.map((tab) => {
+            const active = statusFilter === tab.value;
+            const badgeVal =
+              tab.value === ""
+                ? stats.total
+                : tab.value === "new"
+                  ? stats.unreadCount
+                  : tab.value === "done"
+                    ? stats.doneCount
+                    : null;
+            return (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(tab.value);
+                  setPage(1);
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[var(--admin-accent)] text-white"
+                    : "bg-[var(--admin-bg-page)] text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)]"
+                }`}
+              >
+                <span>{tab.label === "All" ? "All Mail" : tab.label === "New" ? "Unread" : tab.label}</span>
+                {badgeVal !== null && (
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${active ? "bg-white/20 text-white" : "bg-[var(--admin-bg-subtle)] text-[var(--admin-text-main)]"}`}>
+                    {badgeVal}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-                        {isDone && (
-                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
-                            <Check className="w-2.5 h-2.5" />
-                            Done
-                          </span>
-                        )}
-
-                        {suspicious && (
-                          <span
-                            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300"
-                            title="Contains raw HTML or script tags (safely escaped)"
-                          >
-                            <ShieldAlert className="w-2.5 h-2.5" />
-                          </span>
-                        )}
-                      </div>
-
-                      <p
-                        className={`text-[11px] line-clamp-2 mt-1.5 leading-snug ${
-                          isNew
-                            ? "text-[var(--admin-text-main)] font-medium"
+        {/* 3-Pane Email Body */}
+        <div className="grid grid-cols-1 md:grid-cols-12 min-h-[620px]">
+          {/* Left Mailbox Folders Rail (Desktop) */}
+          <aside className="hidden lg:flex lg:col-span-2 border-r border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)]/40 p-3 flex-col justify-between">
+            <div className="space-y-1">
+              <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--admin-text-subtle)]">
+                Mailboxes
+              </p>
+              {[
+                { label: "All Mail", value: "", icon: Inbox, count: stats.total, highlight: false },
+                { label: "Unread", value: "new", icon: Sparkles, count: stats.unreadCount, highlight: stats.unreadCount > 0 },
+                { label: "Read", value: "read", icon: Mail, count: null, highlight: false },
+                { label: "Done", value: "done", icon: CheckCircle2, count: stats.doneCount, highlight: false },
+              ].map((folder) => {
+                const active = statusFilter === folder.value;
+                const Icon = folder.icon;
+                return (
+                  <button
+                    key={folder.label}
+                    type="button"
+                    onClick={() => {
+                      setStatusFilter(folder.value);
+                      setPage(1);
+                    }}
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[var(--admin-accent-subtle)] text-[var(--admin-accent)] font-bold"
+                        : "text-[var(--admin-text-main)] font-medium hover:bg-[var(--admin-bg-surface)]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{folder.label}</span>
+                    </span>
+                    {folder.count !== null && (
+                      <span
+                        className={`text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded-full ${
+                          folder.highlight
+                            ? "bg-[var(--admin-accent)] text-white"
                             : "text-[var(--admin-text-subtle)]"
                         }`}
                       >
-                        {m.message}
-                      </p>
-                    </div>
+                        {folder.count}
+                      </span>
+                    )}
                   </button>
                 );
-              })
-            )}
-          </div>
+              })}
+            </div>
 
-          {/* Left Pane Pagination */}
-          <div className="px-3.5 py-2.5 border-t border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)]/80 text-xs text-[var(--admin-text-subtle)] flex flex-wrap items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-1.5">
-              <span>Show</span>
+            <div className="px-2.5 pt-3 border-t border-[var(--admin-border-subtle)] text-[11px] text-[var(--admin-text-subtle)] space-y-1">
+              <p className="font-medium">Shortcuts</p>
+              <p>
+                <kbd className="font-mono text-[10px] px-1 py-0.5 rounded border border-[var(--admin-border)] bg-[var(--admin-bg-surface)]">j</kbd> /{" "}
+                <kbd className="font-mono text-[10px] px-1 py-0.5 rounded border border-[var(--admin-border)] bg-[var(--admin-bg-surface)]">k</kbd>{" "}
+                next / prev
+              </p>
+            </div>
+          </aside>
+
+          {/* Middle Pane: Email Thread List */}
+          <div
+            className={`md:col-span-5 lg:col-span-4 border-r border-[var(--admin-border-subtle)] flex flex-col bg-[var(--admin-bg-surface)] ${
+              mobileShowDetail ? "hidden md:flex" : "flex"
+            }`}
+          >
+            <div className="px-4 py-2.5 border-b border-[var(--admin-border-subtle)] flex items-center justify-between text-[11px] text-[var(--admin-text-subtle)]">
+              <span className="font-semibold text-[var(--admin-text-main)]">
+                {meta?.total ?? messages.length} conversation{(meta?.total ?? messages.length) === 1 ? "" : "s"}
+              </span>
+              <span>Page {page} / {totalPages}</span>
+            </div>
+
+            <div className="flex-1 overflow-y-auto divide-y divide-[var(--admin-border-subtle)]/70">
+              {loading ? (
+                <div className="p-4 space-y-2.5">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <Skeleton key={i} className="h-16 rounded-xl" />
+                  ))}
+                </div>
+              ) : error ? (
+                <div className="p-8 text-center space-y-3">
+                  <p className="text-xs font-semibold text-rose-500">{error}</p>
+                  <button
+                    type="button"
+                    onClick={() => setReloadTick((t) => t + 1)}
+                    className="px-3 py-1.5 rounded-lg bg-[var(--admin-accent)] text-white text-xs font-semibold cursor-pointer"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : messages.length === 0 ? (
+                <div className="py-16 px-6 text-center text-xs text-[var(--admin-text-subtle)]">
+                  <div className="w-12 h-12 rounded-2xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex items-center justify-center mx-auto mb-3">
+                    <Inbox className="w-6 h-6 opacity-50" />
+                  </div>
+                  <p className="font-bold text-sm text-[var(--admin-text-main)]">Your inbox is empty</p>
+                  <p className="text-[11px] mt-1 max-w-[220px] mx-auto">
+                    {hasActiveFilters
+                      ? "No messages match your current search or filter."
+                      : "Student messages and note requests will arrive here."}
+                  </p>
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={resetAllFilters}
+                      className="mt-3 px-3 py-1.5 rounded-lg bg-[var(--admin-accent)] text-white text-xs font-semibold cursor-pointer"
+                    >
+                      Clear filters
+                    </button>
+                  )}
+                </div>
+              ) : (
+                messages.map((m) => {
+                  const isSelected = m.id === selectedMessageId;
+                  const isNew = m.status === "new";
+                  const isDone = m.status === "done";
+                  const isRequest = m.type === "request";
+                  const suspicious = hasSuspiciousMarkup(m);
+                  const initials = getInitials(m.name, m.email);
+
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedMessageId(m.id);
+                        setMobileShowDetail(true);
+                      }}
+                      className={`w-full px-4 py-3 cursor-pointer transition-colors relative text-left flex items-start gap-3 ${
+                        isSelected
+                          ? "bg-orange-50/70 dark:bg-orange-950/25 border-l-3 border-l-[var(--admin-accent)]"
+                          : "hover:bg-[var(--admin-bg-page)]/80 border-l-3 border-l-transparent"
+                      }`}
+                    >
+                      {/* Unread dot + Avatar */}
+                      <div className="flex items-center gap-2 shrink-0 mt-0.5">
+                        <span
+                          className={`w-2 h-2 rounded-full shrink-0 ${
+                            isNew ? "bg-[var(--admin-accent)]" : "bg-transparent"
+                          }`}
+                        />
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold tracking-tight ${
+                            isRequest
+                              ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                              : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          }`}
+                        >
+                          {initials}
+                        </div>
+                      </div>
+
+                      {/* Email Row Preview */}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`text-xs truncate ${
+                              isNew
+                                ? "font-bold text-[var(--admin-text-main)]"
+                                : "font-medium text-[var(--admin-text-main)]"
+                            }`}
+                          >
+                            {m.name || "Anonymous Student"}
+                          </span>
+                          <span className="text-[10px] text-[var(--admin-text-subtle)] shrink-0">
+                            {formatRelativeTime(m.createdAt)}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-[var(--admin-text-subtle)]">
+                          <span className="truncate font-medium">
+                            {isRequest ? "Note Request" : "Contact"}
+                          </span>
+                          {isDone && (
+                            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                              • Done
+                            </span>
+                          )}
+                          {suspicious && (
+                            <ShieldAlert className="w-3 h-3 text-rose-500 shrink-0" title="Escaped HTML input" />
+                          )}
+                        </div>
+
+                        <p
+                          className={`text-[11px] line-clamp-1 mt-1 ${
+                            isNew
+                              ? "text-[var(--admin-text-main)] font-medium"
+                              : "text-[var(--admin-text-subtle)]"
+                          }`}
+                        >
+                          {m.message}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Thread List Footer Pagination */}
+            <div className="px-3.5 py-2 border-t border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)]/60 text-xs text-[var(--admin-text-subtle)] flex items-center justify-between gap-2 shrink-0">
               <select
                 value={limit}
                 onChange={(e) => {
                   setLimit(Number(e.target.value));
                   setPage(1);
                 }}
-                className="bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] rounded-lg px-2 py-1 text-xs text-[var(--admin-text-main)] font-semibold cursor-pointer"
+                aria-label="Messages per page"
+                className="bg-[var(--admin-bg-surface)] border border-[var(--admin-border)] rounded-lg px-2 py-1 text-[11px] text-[var(--admin-text-main)] font-semibold cursor-pointer"
               >
-                <option value={20}>20</option>
-                <option value={50}>50</option>
-                <option value={100}>100</option>
+                <option value={20}>20 / page</option>
+                <option value={50}>50 / page</option>
+                <option value={100}>100 / page</option>
               </select>
-            </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-medium">
-                Page {page} of {totalPages}
-              </span>
-              <div className="inline-flex rounded-lg overflow-hidden border border-[var(--admin-border-subtle)]">
+              <div className="inline-flex rounded-lg overflow-hidden border border-[var(--admin-border)]">
                 <button
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="px-2.5 py-1 bg-[var(--admin-bg-surface)] text-[var(--admin-text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--admin-bg-subtle)] cursor-pointer"
+                  className="px-2.5 py-1 bg-[var(--admin-bg-surface)] text-[var(--admin-text-main)] text-[11px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--admin-bg-subtle)] cursor-pointer"
                 >
                   Prev
                 </button>
@@ -720,229 +692,209 @@ export default function MessagesInboxClient() {
                   type="button"
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="px-2.5 py-1 border-l border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] text-[var(--admin-text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--admin-bg-subtle)] cursor-pointer"
+                  className="px-2.5 py-1 border-l border-[var(--admin-border)] bg-[var(--admin-bg-surface)] text-[var(--admin-text-main)] text-[11px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--admin-bg-subtle)] cursor-pointer"
                 >
                   Next
                 </button>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Right Pane: Selected Message Detail */}
-        <div
-          className={`md:col-span-7 lg:col-span-8 flex flex-col bg-[var(--admin-bg-surface)] ${
-            !mobileShowDetail ? "hidden md:flex" : "flex"
-          }`}
-        >
-          {activeMessage ? (
-            <div className="flex flex-col h-full">
-              {/* Top Detail Action Bar */}
-              <div className="px-5 py-3.5 border-b border-[var(--admin-border-subtle)] flex items-center justify-between gap-3 flex-wrap bg-[var(--admin-bg-page)]/60">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => setMobileShowDetail(false)}
-                    className="md:hidden p-1.5 rounded-lg text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)] cursor-pointer"
-                    aria-label="Back to list"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                  </button>
+          {/* Right Pane: Email Reading View */}
+          <div
+            className={`md:col-span-7 lg:col-span-6 flex flex-col bg-[var(--admin-bg-surface)] ${
+              !mobileShowDetail ? "hidden md:flex" : "flex"
+            }`}
+          >
+            {activeMessage ? (
+              <div className="flex flex-col h-full">
+                {/* Email Reading Toolbar */}
+                <div className="px-5 py-3 border-b border-[var(--admin-border-subtle)] flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setMobileShowDetail(false)}
+                      className="md:hidden p-1.5 rounded-lg text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)] cursor-pointer"
+                      aria-label="Back to list"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                    </button>
 
-                  <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${
-                      activeMessage.type === "request"
-                        ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-                        : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                    }`}
-                  >
-                    {activeMessage.type === "request" ? (
-                      <FileQuestion className="w-3.5 h-3.5" />
-                    ) : (
-                      <MessageSquare className="w-3.5 h-3.5" />
-                    )}
-                    <span>
+                    <span className="text-xs font-bold text-[var(--admin-text-main)]">
                       {activeMessage.type === "request"
                         ? "Study Material Request"
                         : "General Contact"}
                     </span>
-                  </span>
 
-                  <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold capitalize ${
-                      activeMessage.status === "done"
-                        ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
-                        : activeMessage.status === "read"
-                        ? "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
-                        : "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-                    }`}
-                  >
-                    Status: {activeMessage.status}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  {/* Quick prev/next message arrows */}
-                  <div className="hidden sm:inline-flex items-center rounded-lg border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] overflow-hidden mr-1">
-                    <button
-                      type="button"
-                      disabled={activeIndex <= 0}
-                      onClick={() =>
-                        activeIndex > 0 && setSelectedMessageId(messages[activeIndex - 1].id)
-                      }
-                      className="p-1.5 text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
-                      title="Previous message (k)"
+                    <span
+                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${
+                        activeMessage.status === "done"
+                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          : activeMessage.status === "read"
+                            ? "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                            : "bg-orange-50 text-[var(--admin-accent)] dark:bg-orange-950/50"
+                      }`}
                     >
-                      <ChevronUp className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={activeIndex < 0 || activeIndex >= messages.length - 1}
-                      onClick={() =>
-                        activeIndex < messages.length - 1 &&
-                        setSelectedMessageId(messages[activeIndex + 1].id)
-                      }
-                      className="p-1.5 border-l border-[var(--admin-border-subtle)] text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
-                      title="Next message (j)"
-                    >
-                      <ChevronDown className="w-4 h-4" />
-                    </button>
+                      {activeMessage.status}
+                    </span>
                   </div>
 
-                  {activeMessage.status !== "done" ? (
+                  <div className="flex items-center gap-1.5">
+                    <div className="hidden sm:inline-flex items-center rounded-lg border border-[var(--admin-border)] bg-[var(--admin-bg-page)] overflow-hidden mr-1">
+                      <button
+                        type="button"
+                        disabled={activeIndex <= 0}
+                        onClick={() =>
+                          activeIndex > 0 && setSelectedMessageId(messages[activeIndex - 1].id)
+                        }
+                        className="p-1.5 text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                        title="Previous message (k)"
+                      >
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={activeIndex < 0 || activeIndex >= messages.length - 1}
+                        onClick={() =>
+                          activeIndex < messages.length - 1 &&
+                          setSelectedMessageId(messages[activeIndex + 1].id)
+                        }
+                        className="p-1.5 border-l border-[var(--admin-border)] text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                        title="Next message (j)"
+                      >
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    {activeMessage.status !== "done" ? (
+                      <button
+                        type="button"
+                        disabled={updatingStatus}
+                        onClick={() => handleSetStatus(activeMessage.id, "done")}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Mark Done</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={updatingStatus}
+                        onClick={() => handleSetStatus(activeMessage.id, "read")}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-bg-page)] text-[var(--admin-text-main)] text-xs font-semibold hover:bg-[var(--admin-bg-subtle)] transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Reopen</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
-                      disabled={updatingStatus}
-                      onClick={() => handleSetStatus(activeMessage.id, "done")}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                      onClick={() =>
+                        setDeleteDialog({ open: true, message: activeMessage, loading: false })
+                      }
+                      className="p-1.5 rounded-xl text-[var(--admin-text-subtle)] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                      title="Delete message"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Mark Done</span>
+                      <Trash2 className="w-4 h-4" />
                     </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={updatingStatus}
-                      onClick={() => handleSetStatus(activeMessage.id, "read")}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--admin-bg-surface)] border border-[var(--admin-border-subtle)] text-[var(--admin-text-main)] text-xs font-semibold hover:bg-[var(--admin-bg-subtle)] transition-colors cursor-pointer disabled:opacity-60"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Reopen</span>
-                    </button>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDeleteDialog({ open: true, message: activeMessage, loading: false })
-                    }
-                    className="p-2 rounded-xl text-[var(--admin-text-subtle)] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-transparent hover:border-rose-200 dark:hover:border-rose-800 transition-colors cursor-pointer"
-                    title="Delete message"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  </div>
                 </div>
-              </div>
 
-              {/* Suspicious Content Security Banner (if raw HTML/script detected) */}
-              {hasSuspiciousMarkup(activeMessage) && (
-                <div className="mx-5 mt-4 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 flex items-center gap-2.5 text-xs text-rose-800 dark:text-rose-300">
-                  <ShieldAlert className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
-                  <span>
-                    <strong>Suspicious input detected:</strong> This submission contains raw HTML or script syntax. It is safely escaped and rendered as plain text.
-                  </span>
-                </div>
-              )}
-
-              {/* Sender Information Card */}
-              <div className="px-6 py-5 border-b border-[var(--admin-border-subtle)]">
-                <div className="flex items-start justify-between gap-4 flex-wrap">
-                  <div className="flex items-start gap-3.5 min-w-0">
+                {/* Email Sender Header */}
+                <div className="px-6 py-4 border-b border-[var(--admin-border-subtle)] flex items-start justify-between gap-3 flex-wrap">
+                  <div className="flex items-start gap-3 min-w-0">
                     <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center text-sm font-extrabold shrink-0 ${
+                      className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                         activeMessage.type === "request"
                           ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-                          : "bg-[#12264F] text-[#F5B82E]"
+                          : "bg-orange-100 text-[var(--admin-accent)] dark:bg-orange-950/60"
                       }`}
                     >
                       {getInitials(activeMessage.name, activeMessage.email)}
                     </div>
-
                     <div className="min-w-0">
-                      <h2 className="text-base sm:text-lg font-extrabold text-[var(--admin-text-main)] break-words">
+                      <h2 className="text-sm sm:text-base font-bold text-[var(--admin-text-main)] break-words">
                         {activeMessage.name || "Anonymous Student"}
                       </h2>
-
-                      <div className="mt-1.5 flex items-center gap-2 flex-wrap">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] font-mono text-xs text-[var(--admin-text-main)]">
-                          <Mail className="w-3 h-3 text-[var(--admin-text-subtle)]" />
-                          <span>{activeMessage.email}</span>
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => handleCopyEmail(activeMessage.email)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] hover:bg-[var(--admin-bg-subtle)] text-[var(--admin-text-main)] text-xs font-semibold transition-colors cursor-pointer"
-                          title="Copy email address"
-                        >
-                          {copiedEmail ? (
-                            <>
-                              <Check className="w-3 h-3 text-emerald-500" />
-                              <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3 h-3" />
-                              <span>Copy</span>
-                            </>
-                          )}
-                        </button>
-
+                      <div className="flex items-center gap-2 flex-wrap mt-0.5 text-xs text-[var(--admin-text-subtle)]">
+                        <span className="font-mono">{activeMessage.email || "No email"}</span>
                         {activeMessage.email && (
-                          <a
-                            href={`mailto:${activeMessage.email}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#12264F] hover:bg-[#1a366e] text-white text-xs font-semibold transition-colors"
+                          <button
+                            type="button"
+                            onClick={() => handleCopyEmail(activeMessage.email)}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--admin-accent)] hover:underline cursor-pointer"
                           >
-                            <span>Reply</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
+                            {copiedEmail ? (
+                              <>
+                                <Check className="w-3 h-3 text-emerald-500" />
+                                <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
                         )}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-xs text-[var(--admin-text-subtle)] font-medium bg-[var(--admin-bg-page)] px-3 py-1.5 rounded-lg border border-[var(--admin-border-subtle)]">
+                  <span className="text-[11px] text-[var(--admin-text-subtle)] flex items-center gap-1.5 shrink-0">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>{formatDateTime(activeMessage.createdAt)}</span>
+                    {formatDateTime(activeMessage.createdAt)}
+                  </span>
+                </div>
+
+                {/* Compact Security Strip if raw markup was submitted */}
+                {hasSuspiciousMarkup(activeMessage) && (
+                  <div className="mx-6 mt-4 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 flex items-center gap-2 text-[11px] text-rose-700 dark:text-rose-300">
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                    <span>Raw HTML/script syntax detected — safely escaped as plain text.</span>
+                  </div>
+                )}
+
+                {/* Email Body */}
+                <div className="p-6 flex-1 overflow-y-auto flex flex-col justify-between gap-6">
+                  <div className="text-sm text-[var(--admin-text-main)] leading-relaxed whitespace-pre-wrap break-words font-sans">
+                    {activeMessage.message}
+                  </div>
+
+                  {/* Email Reply Action Bar */}
+                  <div className="pt-4 border-t border-[var(--admin-border-subtle)] flex items-center justify-between gap-3 flex-wrap">
+                    <span className="text-[11px] text-[var(--admin-text-subtle)]">
+                      Inquiry #{activeMessage.id} • Safe plain-text mode
+                    </span>
+
+                    {isSafeMailtoEmail(activeMessage.email) && (
+                      <a
+                        href={`mailto:${activeMessage.email.trim()}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--admin-accent)] hover:opacity-90 text-white text-xs font-semibold transition-opacity shadow-xs"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Reply via Email</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
-
-              {/* Message Body (Strictly Plain Text) */}
-              <div className="p-6 flex-1 overflow-y-auto flex flex-col justify-between gap-4">
-                <div className="rounded-2xl bg-[var(--admin-bg-page)] p-5 sm:p-6 border border-[var(--admin-border-subtle)] text-xs sm:text-sm text-[var(--admin-text-main)] leading-relaxed whitespace-pre-wrap break-words font-sans">
-                  {activeMessage.message}
+            ) : (
+              <div className="flex flex-col items-center justify-center h-full p-8 text-center">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex items-center justify-center mb-3">
+                  <Mail className="w-6 h-6 text-[var(--admin-text-subtle)] opacity-60" />
                 </div>
-
-                <div className="flex items-center justify-between text-[11px] text-[var(--admin-text-subtle)] pt-2">
-                  <span>Inquiry ID #{activeMessage.id}</span>
-                  <span>Plain-text safe rendering enabled</span>
-                </div>
+                <p className="font-bold text-sm text-[var(--admin-text-main)]">
+                  Select a message to read
+                </p>
+                <p className="text-xs text-[var(--admin-text-subtle)] mt-1 max-w-xs">
+                  Choose any conversation from the inbox list to inspect details, reply, or mark it done.
+                </p>
               </div>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center h-full p-8 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex items-center justify-center mb-3">
-                <MessageSquare className="w-7 h-7 text-[var(--admin-text-subtle)] opacity-60" />
-              </div>
-              <p className="font-bold text-sm text-[var(--admin-text-main)]">
-                Select a conversation
-              </p>
-              <p className="text-xs text-[var(--admin-text-subtle)] mt-1 max-w-xs">
-                Choose an inquiry from the list on the left to read its full message, copy the student&apos;s email, or mark it resolved.
-              </p>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>

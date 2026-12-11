@@ -1,92 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import {
-  updateAdminPassword,
-  adminLogoutAll,
-} from "@/lib/adminApi";
+import { adminLogoutAll } from "@/lib/adminApi";
 import { useAdminTheme } from "@/components/admin/ThemeContext";
-import FormField from "@/components/admin/ui/FormField";
-import Input from "@/components/admin/ui/Input";
 import ConfirmDialog from "@/components/admin/ui/ConfirmDialog";
 import { useToast } from "@/components/admin/Toast";
 import {
   ShieldCheck,
-  KeyRound,
+  MailCheck,
   LogOut,
   Sun,
   Moon,
   Laptop,
   Check,
-  AlertCircle,
-  Loader2,
   Lock,
 } from "lucide-react";
 
 export default function AdminAccountClient({ admin }) {
-  const router = useRouter();
   const toast = useToast();
   const { theme, setTheme } = useAdminTheme();
-
-  // Password change state
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [passwordErrors, setPasswordErrors] = useState({});
-  const [passwordFormError, setPasswordFormError] = useState("");
-  const [changingPassword, setChangingPassword] = useState(false);
 
   // Global logout confirmation dialog
   const [logoutAllDialog, setLogoutAllDialog] = useState({
     open: false,
     loading: false,
   });
-
-  const handlePasswordSubmit = async (e) => {
-    e.preventDefault();
-    if (changingPassword) return;
-
-    const errors = {};
-    if (!currentPassword) {
-      errors.currentPassword = "Current password is required.";
-    }
-    if (!newPassword) {
-      errors.newPassword = "New password is required.";
-    } else if (newPassword.length < 12) {
-      errors.newPassword = "New password must be at least 12 characters long.";
-    } else if (newPassword === currentPassword) {
-      errors.newPassword = "New password must differ from your current password.";
-    }
-
-    if (confirmPassword !== newPassword) {
-      errors.confirmPassword = "Passwords do not match.";
-    }
-
-    if (Object.keys(errors).length > 0) {
-      setPasswordErrors(errors);
-      setPasswordFormError("Please fix the highlighted errors.");
-      return;
-    }
-
-    setChangingPassword(true);
-    setPasswordFormError("");
-    setPasswordErrors({});
-
-    const res = await updateAdminPassword({ currentPassword, newPassword });
-    setChangingPassword(false);
-
-    if (res.error) {
-      if (res.fields) setPasswordErrors(res.fields);
-      setPasswordFormError(res.error);
-      toast.error(res.error);
-      return;
-    }
-
-    toast.success("Password updated successfully. Please sign in with your new password.");
-    router.replace("/admin/login");
-    router.refresh();
-  };
 
   const handleConfirmLogoutAll = async () => {
     setLogoutAllDialog((prev) => ({ ...prev, loading: true }));
@@ -98,13 +36,15 @@ export default function AdminAccountClient({ admin }) {
       return;
     }
 
+    if (typeof window !== "undefined") {
+      sessionStorage.removeItem("admin_tab_session");
+    }
     toast.info("Logged out of all active devices and sessions.");
-    router.replace("/admin/login");
-    router.refresh();
+    window.location.assign("/admin/login");
   };
 
   return (
-    <div className="max-w-4xl space-y-8">
+    <div className="max-w-5xl space-y-6">
       {/* Logout All Confirm Dialog */}
       <ConfirmDialog
         open={logoutAllDialog.open}
@@ -124,7 +64,7 @@ export default function AdminAccountClient({ admin }) {
           <span>Account & Security</span>
         </h1>
         <p className="text-xs sm:text-sm text-[var(--admin-text-subtle)] mt-1">
-          Manage your credentials, session tokens, and admin interface appearance.
+          Manage your two-tier authentication status, session tokens, and admin interface appearance.
         </p>
       </div>
 
@@ -230,116 +170,38 @@ export default function AdminAccountClient({ admin }) {
         </div>
       </div>
 
-      {/* 3. Password Change Form Card */}
+      {/* 3. Two-Tier Passwordless Authentication Card */}
       <div className="rounded-[var(--admin-radius-card)] border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-surface)] p-5 sm:p-6 shadow-[var(--admin-shadow-sm)] space-y-4">
-        <div>
-          <h2 className="text-sm font-bold text-[var(--admin-text-main)] flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-[var(--admin-accent)]" />
-            <span>Change Password</span>
-          </h2>
-          <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">
-            Passwords must be at least 12 characters and differ from your current password.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-bold text-[var(--admin-text-main)] flex items-center gap-2">
+              <MailCheck className="w-4 h-4 text-[var(--admin-accent)]" />
+              <span>Two-Tier Passwordless Authentication</span>
+            </h2>
+            <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">
+              Admin sign-in is protected by sequential 6-digit email verification without static passwords.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 self-start">
+            <Lock className="w-3 h-3" />
+            <span>Active Protection</span>
+          </span>
         </div>
 
-        {passwordFormError && (
-          <div className="flex items-start gap-2.5 p-3 rounded-[var(--admin-radius-input)] bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-xs text-rose-800 dark:text-rose-200 font-semibold">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-            <span>{passwordFormError}</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-3.5 rounded-[var(--admin-radius-input)] border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)] space-y-1">
+            <p className="font-bold text-[var(--admin-text-main)]">Step 1 • Account Inbox Code</p>
+            <p className="text-[11px] text-[var(--admin-text-subtle)] leading-relaxed">
+              A 10-minute OTP code is dispatched directly to your registered admin email before access begins.
+            </p>
           </div>
-        )}
-
-        <form onSubmit={handlePasswordSubmit} className="space-y-4 max-w-lg">
-          <FormField
-            label="Current Password"
-            htmlFor="current-password"
-            required
-            error={passwordErrors.currentPassword}
-          >
-            <Input
-              id="current-password"
-              type="password"
-              autoComplete="current-password"
-              value={currentPassword}
-              onChange={(e) => {
-                setCurrentPassword(e.target.value);
-                if (passwordErrors.currentPassword) {
-                  setPasswordErrors((prev) => ({ ...prev, currentPassword: undefined }));
-                }
-              }}
-              placeholder="Enter existing password"
-              hasError={Boolean(passwordErrors.currentPassword)}
-              required
-            />
-          </FormField>
-
-          <FormField
-            label="New Password"
-            htmlFor="new-password"
-            required
-            error={passwordErrors.newPassword}
-            helpText="Minimum 12 characters required."
-          >
-            <Input
-              id="new-password"
-              type="password"
-              autoComplete="new-password"
-              value={newPassword}
-              onChange={(e) => {
-                setNewPassword(e.target.value);
-                if (passwordErrors.newPassword) {
-                  setPasswordErrors((prev) => ({ ...prev, newPassword: undefined }));
-                }
-              }}
-              placeholder="Minimum 12 characters"
-              hasError={Boolean(passwordErrors.newPassword)}
-              required
-            />
-          </FormField>
-
-          <FormField
-            label="Confirm New Password"
-            htmlFor="confirm-password"
-            required
-            error={passwordErrors.confirmPassword}
-          >
-            <Input
-              id="confirm-password"
-              type="password"
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(e) => {
-                setConfirmPassword(e.target.value);
-                if (passwordErrors.confirmPassword) {
-                  setPasswordErrors((prev) => ({ ...prev, confirmPassword: undefined }));
-                }
-              }}
-              placeholder="Re-enter new password"
-              hasError={Boolean(passwordErrors.confirmPassword)}
-              required
-            />
-          </FormField>
-
-          <div className="pt-2">
-            <button
-              type="submit"
-              disabled={changingPassword}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--admin-radius-input)] bg-[var(--admin-primary)] hover:opacity-90 text-white text-xs font-bold transition-colors shadow-xs disabled:opacity-60 cursor-pointer"
-            >
-              {changingPassword ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Updating Password...</span>
-                </>
-              ) : (
-                <>
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>Update Password</span>
-                </>
-              )}
-            </button>
+          <div className="p-3.5 rounded-[var(--admin-radius-input)] border border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)] space-y-1">
+            <p className="font-bold text-[var(--admin-text-main)]">Step 2 • Master Authorization</p>
+            <p className="text-[11px] text-[var(--admin-text-subtle)] leading-relaxed">
+              A secondary master security code verifies every sign-in and issues a browser-session HTTP-only cookie.
+            </p>
           </div>
-        </form>
+        </div>
       </div>
 
       {/* 4. Session Security & Logout Everywhere */}

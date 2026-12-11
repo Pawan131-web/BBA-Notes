@@ -22,8 +22,8 @@ export default function ConfirmDialog({
   const activeOpen = isOpen !== undefined ? isOpen : Boolean(open);
   const activeClose = onClose || onCancel;
   const activeMessage = message || description || "This action cannot be undone.";
-  const activeKeyword = confirmKeyword || (confirmText && confirmText !== "Confirm" && confirmText !== "Delete" ? confirmText : "");
-  const activeLabel = confirmLabel || (confirmText && !confirmKeyword ? confirmText : "Confirm");
+  const activeKeyword = confirmKeyword ? String(confirmKeyword) : "";
+  const activeLabel = confirmLabel || confirmText || "Confirm";
 
   const [typedInput, setTypedInput] = useState("");
 

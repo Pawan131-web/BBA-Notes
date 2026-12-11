@@ -28,6 +28,12 @@ export async function requireAdmin(req, _res, next) {
       return next(err)
     }
 
+    if (!payload || !Number.isSafeInteger(payload.id) || payload.id < 1) {
+      const err = new Error('Invalid or expired token')
+      err.status = 401
+      return next(err)
+    }
+
     // Load user fresh from DB every request — catches deletions and demotions
     const user = await prisma.user.findUnique({
       where: { id: payload.id },

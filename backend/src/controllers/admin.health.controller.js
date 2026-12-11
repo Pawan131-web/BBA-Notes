@@ -44,16 +44,15 @@ export async function getContentHealth(_req, res, next) {
       }),
 
       // Subjects missing a description or overview or outline
-      prisma.subject.count({
-        where: {
-          OR: [
-            { description: null },
-            { description: '' },
-            { outline: null },
-            { outline: { equals: [] } },
-          ],
-        },
-      }),
+      prisma.$queryRaw`
+        SELECT COUNT(*)::int AS count
+        FROM subjects
+        WHERE description IS NULL
+           OR TRIM(description) = ''
+           OR outline IS NULL
+           OR outline = '[]'::jsonb
+           OR outline = 'null'::jsonb
+      `,
 
       // Pending resources
       prisma.resource.count({
@@ -87,7 +86,7 @@ export async function getContentHealth(_req, res, next) {
         unitsWithVerify,
         unitsUnder1500Chars: shortUnitsRes[0]?.count || 0,
         publishedSubjectsWithZeroUnits,
-        subjectsMissingDescriptionOrOutline: subjectsMissingDescOrOutline,
+        subjectsMissingDescriptionOrOutline: subjectsMissingDescOrOutline[0]?.count || 0,
         pendingResources,
         unreadMessages,
         unitsWithPublishAt,

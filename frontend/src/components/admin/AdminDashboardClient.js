@@ -28,13 +28,23 @@ import {
   Shield,
   HelpCircle,
   X,
-  MoreVertical,
   ArrowUpRight,
+  Eye,
+  GraduationCap,
+  ChevronDown,
 } from "lucide-react";
 import {
   ResponsiveContainer,
   AreaChart,
   Area,
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  CartesianGrid,
   XAxis,
   YAxis,
   Tooltip,
@@ -221,9 +231,13 @@ export default function AdminDashboardClient({
   const [maintenanceLoading, setMaintenanceLoading] = useState(false);
   const [togglingControl, setTogglingControl] = useState(null);
 
-  // Traffic Chart visibility toggles
+  // Traffic Chart visibility toggles & chart style
   const [showPageviews, setShowPageviews] = useState(true);
   const [showVisitors, setShowVisitors] = useState(true);
+  const [overviewChartType, setOverviewChartType] = useState("area"); // "area" | "line" | "bar"
+  const [kpisOpen, setKpisOpen] = useState(false);
+  const [expandedKpi, setExpandedKpi] = useState(null); // "visitors" | "pageviews" | "subjects" | "units" | "resources" | "inbox" | null
+  const [liveExpanded, setLiveExpanded] = useState(false);
 
   // Checklist dismissal state
   const [checklistDismissed, setChecklistDismissed] = useState(() => {
@@ -300,7 +314,7 @@ export default function AdminDashboardClient({
       } else {
         toast.success(`${settingLabel} updated successfully.`);
         if (res.data) {
-          setSettings((prev) => ({ ...prev, [key]: res.data }));
+          setSettings((prev) => ({ ...prev, [key]: res.data?.value ?? res.data }));
         }
         // Re-fetch audit logs to show recent action
         getAdminAudit({ page: 1, limit: 5 }).then((auditRes) => {
@@ -330,11 +344,22 @@ export default function AdminDashboardClient({
   // ─────────────────────────────────────────────────────────────────────────
   // Derived KPIs
   // ─────────────────────────────────────────────────────────────────────────
+  const publishedSubjects = stats?.subjects?.published ?? 0;
+  const totalSubjects =
+    stats?.subjects?.total ??
+    ((stats?.subjects?.published ?? 0) + (stats?.subjects?.unpublished ?? 0));
+  const draftSubjects = Math.max(0, totalSubjects - publishedSubjects);
+
   const publishedUnits = stats?.units?.published ?? (isDemo ? DEMO_KPI.publishedUnits : 0);
   const totalUnits =
     stats?.units?.total ??
     (((stats?.units?.published ?? 0) + (stats?.units?.draft ?? 0)) ||
       (isDemo ? DEMO_KPI.totalUnits : 0));
+  const draftUnits = Math.max(0, totalUnits - publishedUnits);
+
+  const approvedResources = stats?.resources?.approved ?? 0;
+  const pendingResources = stats?.resources?.pending ?? (health?.pendingResources ?? 0);
+  const totalNotices = stats?.notices ?? 0;
   const newMessages = stats?.messages?.new ?? (isDemo ? DEMO_KPI.newMessages : 0);
 
   const visitorsCount = isDemo
@@ -343,6 +368,15 @@ export default function AdminDashboardClient({
   const pageviewsCount = isDemo
     ? DEMO_KPI.pageviews
     : analytics?.totals?.pageviews ?? 0;
+  const resourceClicksCount = analytics?.totals?.resourceClicks ?? 0;
+  const searchesCount = analytics?.totals?.searches ?? 0;
+
+  const devicesBreakdown = analytics?.devices || { desktop: 0, mobile: 0, tablet: 0, unknown: 0 };
+  const totalDeviceEvents =
+    (devicesBreakdown.desktop || 0) +
+    (devicesBreakdown.mobile || 0) +
+    (devicesBreakdown.tablet || 0) +
+    (devicesBreakdown.unknown || 0);
 
   const prevVisitors = analytics?.previous?.visitors ?? 0;
   const prevPageviews = analytics?.previous?.pageviews ?? 0;
@@ -363,9 +397,12 @@ export default function AdminDashboardClient({
   const trafficSeries = useMemo(() => {
     if (isDemo) return DEMO_TRAFFIC_SERIES;
     if (Array.isArray(analytics?.series) && analytics.series.length > 0) {
+      const useShortDate = analytics.series.length > 7;
       return analytics.series.map((item) => {
         const d = new Date(item.date);
-        const dayLabel = d.toLocaleDateString("en-US", { weekday: "short" });
+        const dayLabel = useShortDate
+          ? d.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+          : d.toLocaleDateString("en-US", { weekday: "short" });
         return {
           date: dayLabel,
           fullDate: item.date,
@@ -693,122 +730,488 @@ export default function AdminDashboardClient({
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 2. KPI CARDS (Visitors, Page views, Published units, New messages)  */}
+      {/* 2. COLLAPSIBLE KPI BAR (Contracted by default -> Click to Expand)   */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Visitors */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs admin-card-hover flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center shrink-0">
-                <Users className="w-3.5 h-3.5" />
-              </div>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Visitors</span>
-            </div>
-            <MoreVertical className="w-4 h-4 text-slate-300 dark:text-slate-600" />
+      <div className="space-y-4">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => setKpisOpen((prev) => !prev)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setKpisOpen((prev) => !prev);
+            }
+          }}
+          aria-expanded={kpisOpen}
+          className="rounded-[var(--admin-radius-card)] border border-[var(--admin-border)] bg-[var(--admin-bg-surface)] px-4 py-3 sm:px-5 sm:py-3.5 shadow-[var(--admin-shadow-sm)] flex flex-col lg:flex-row lg:items-center justify-between gap-3 cursor-pointer hover:border-[var(--admin-border-hover)] transition-colors"
+        >
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <span className="text-xs font-bold text-[var(--admin-text-main)] mr-1">
+              Key Metrics
+            </span>
+            {[
+              { id: "visitors", label: `${visitorsCount.toLocaleString()} Visitors`, dot: "bg-orange-500" },
+              { id: "pageviews", label: `${pageviewsCount.toLocaleString()} Views`, dot: "bg-blue-500" },
+              { id: "subjects", label: `${publishedSubjects}/${totalSubjects} Subjects`, dot: "bg-amber-500" },
+              { id: "units", label: `${publishedUnits}/${totalUnits} Units`, dot: "bg-emerald-500" },
+              { id: "resources", label: `${approvedResources} Resources`, dot: "bg-violet-500" },
+              { id: "inbox", label: `${newMessages} Unread`, dot: newMessages > 0 ? "bg-rose-500" : "bg-emerald-500" },
+            ].map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setKpisOpen(true);
+                  setExpandedKpi((prev) => (prev === pill.id && kpisOpen ? null : pill.id));
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] text-[var(--admin-text-main)] hover:border-[var(--admin-accent)] transition-colors cursor-pointer"
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${pill.dot}`} />
+                <span className="tabular-nums">{pill.label}</span>
+              </button>
+            ))}
           </div>
-          <div className="my-2.5">
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight">
-              {visitorsCount.toLocaleString()}
-            </div>
-          </div>
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-              <span>↑</span>
-              <span>{visitorTrend}</span>
-            </p>
-            <Sparkline data={[120, 140, 135, 170, 160, 210, 240]} color="#2563EB" />
-          </div>
+
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--admin-accent)] shrink-0 self-end lg:self-center">
+            <span>{kpisOpen ? "Hide details" : "Show KPIs & charts"}</span>
+            <ChevronDown
+              className={`w-4 h-4 transition-transform ${kpisOpen ? "rotate-180" : ""}`}
+            />
+          </span>
         </div>
 
-        {/* Page views */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs admin-card-hover flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center shrink-0">
-                <BookOpen className="w-3.5 h-3.5" />
-              </div>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Page views</span>
-            </div>
-            <MoreVertical className="w-4 h-4 text-slate-300 dark:text-slate-600" />
-          </div>
-          <div className="my-2.5">
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight">
-              {pageviewsCount.toLocaleString()}
-            </div>
-          </div>
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-              <span>↑</span>
-              <span>{pageviewTrend}</span>
-            </p>
-            <Sparkline data={[380, 420, 390, 510, 620, 780, 920]} color="#D97706" />
-          </div>
+        {kpisOpen && (
+          <div className="space-y-4 animate-in fade-in duration-150">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              id: "visitors",
+              title: "Visitors",
+              value: visitorsCount.toLocaleString(),
+              sub: visitorTrend,
+              subTone: "text-emerald-600 dark:text-emerald-400",
+              icon: Users,
+              iconClass: "bg-orange-50 dark:bg-orange-950/40 text-[var(--admin-accent)]",
+              sparkData:
+                trafficSeries.length >= 2
+                  ? trafficSeries.slice(-7).map((d) => d.visitors)
+                  : [12, 14, 13, 17, 16, 21, 24],
+              sparkColor: "#EA580C",
+            },
+            {
+              id: "pageviews",
+              title: "Page Views",
+              value: pageviewsCount.toLocaleString(),
+              sub: pageviewTrend,
+              subTone: "text-emerald-600 dark:text-emerald-400",
+              icon: Eye,
+              iconClass: "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400",
+              sparkData:
+                trafficSeries.length >= 2
+                  ? trafficSeries.slice(-7).map((d) => d.pageviews)
+                  : [38, 42, 39, 51, 62, 78, 92],
+              sparkColor: "#2563EB",
+            },
+            {
+              id: "subjects",
+              title: "Subjects",
+              value: `${publishedSubjects}/${totalSubjects}`,
+              sub: `${draftSubjects} draft${draftSubjects === 1 ? "" : "s"}`,
+              subTone: "text-[var(--admin-text-subtle)]",
+              icon: GraduationCap,
+              iconClass: "bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400",
+              sparkData: [Math.max(1, draftSubjects), Math.max(1, publishedSubjects)],
+              sparkColor: "#F59E0B",
+            },
+            {
+              id: "units",
+              title: "Study Units",
+              value: `${publishedUnits}/${totalUnits}`,
+              sub: `${draftUnits} unpublished`,
+              subTone: "text-[var(--admin-text-subtle)]",
+              icon: CheckSquare,
+              iconClass: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400",
+              sparkData: [Math.max(1, draftUnits), Math.max(1, publishedUnits)],
+              sparkColor: "#059669",
+            },
+            {
+              id: "resources",
+              title: "Resources & Clicks",
+              value: approvedResources.toLocaleString(),
+              sub: `${pendingResources} pending · ${resourceClicksCount} clicks`,
+              subTone: pendingResources > 0 ? "text-amber-600 dark:text-amber-400" : "text-[var(--admin-text-subtle)]",
+              icon: FileText,
+              iconClass: "bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400",
+              sparkData: [Math.max(1, pendingResources), Math.max(1, approvedResources), Math.max(1, resourceClicksCount)],
+              sparkColor: "#7C3AED",
+            },
+            {
+              id: "inbox",
+              title: "Inbox & Notices",
+              value: newMessages.toLocaleString(),
+              sub: newMessages > 0 ? `Unread · ${totalNotices} notices` : `All caught up · ${totalNotices} notices`,
+              subTone: newMessages > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400",
+              icon: Mail,
+              iconClass: "bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400",
+              sparkData: [Math.max(1, newMessages), Math.max(1, totalNotices)],
+              sparkColor: "#E11D48",
+            },
+          ].map((kpi) => {
+            const Icon = kpi.icon;
+            const isSelected = expandedKpi === kpi.id;
+            return (
+              <button
+                key={kpi.id}
+                type="button"
+                onClick={() =>
+                  setExpandedKpi((prev) => (prev === kpi.id ? null : kpi.id))
+                }
+                aria-expanded={isSelected}
+                className={`text-left rounded-[var(--admin-radius-card)] border p-4 sm:p-5 transition-all cursor-pointer admin-card-hover flex flex-col justify-between gap-2 ${
+                  isSelected
+                    ? "bg-[var(--admin-bg-surface)] border-[var(--admin-accent)] ring-1 ring-[var(--admin-accent)]/40 shadow-sm"
+                    : "bg-[var(--admin-bg-surface)] border-[var(--admin-border)] hover:border-[var(--admin-border-hover)] shadow-[var(--admin-shadow-sm)]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 w-full">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${kpi.iconClass}`}>
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="text-xs font-semibold text-[var(--admin-text-subtle)] truncate">
+                      {kpi.title}
+                    </span>
+                  </div>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[var(--admin-text-subtle)] transition-transform shrink-0 ${
+                      isSelected ? "rotate-180 text-[var(--admin-accent)]" : ""
+                    }`}
+                  />
+                </div>
+
+                <div className="text-2xl sm:text-[28px] font-bold text-[var(--admin-text-main)] tracking-tight tabular-nums leading-none py-1">
+                  {kpi.value}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 w-full">
+                  <p className={`text-xs font-medium truncate ${kpi.subTone}`}>
+                    {kpi.sub}
+                  </p>
+                  <Sparkline data={kpi.sparkData} color={kpi.sparkColor} />
+                </div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Published units */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs admin-card-hover flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-orange-50 dark:bg-orange-950/40 text-orange-600 flex items-center justify-center shrink-0">
-                <CheckSquare className="w-3.5 h-3.5" />
+        {/* Expanded KPI Detail Drawer (Different Chart Types per KPI) */}
+        {expandedKpi && (
+          <div className="rounded-[var(--admin-radius-card)] border border-[var(--admin-accent)]/40 bg-[var(--admin-bg-surface)] p-5 shadow-[var(--admin-shadow-sm)] space-y-4 animate-in fade-in duration-150">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--admin-border-subtle)] pb-3">
+              <div>
+                <h3 className="text-sm font-bold text-[var(--admin-text-main)]">
+                  {expandedKpi === "visitors" && "Visitor Trend & Daily Activity Heatmap"}
+                  {expandedKpi === "pageviews" && "Top Pages Histogram"}
+                  {expandedKpi === "subjects" && "Curriculum Subjects Distribution"}
+                  {expandedKpi === "units" && "Study Units Readiness Breakdown"}
+                  {expandedKpi === "resources" && "Resources & Engagement Breakdown"}
+                  {expandedKpi === "inbox" && "Student Inbox & Notice Board Summary"}
+                </h3>
+                <p className="text-xs text-[var(--admin-text-subtle)] mt-0.5">
+                  Click the active card again or press close to collapse this view.
+                </p>
               </div>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Published units</span>
+              <button
+                type="button"
+                onClick={() => setExpandedKpi(null)}
+                aria-label="Collapse detail drawer"
+                className="p-1.5 rounded-lg border border-[var(--admin-border)] text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-page)] transition cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <MoreVertical className="w-4 h-4 text-slate-300 dark:text-slate-600" />
-          </div>
-          <div className="my-2.5">
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight">
-              {publishedUnits}
-            </div>
-          </div>
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-normal text-slate-500 dark:text-slate-400">
-              of {totalUnits} total
-            </p>
-            <Sparkline data={[140, 160, 180, 195, 205, 210, 212]} color="#EA580C" />
-          </div>
-        </div>
 
-        {/* New messages */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs admin-card-hover flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center shrink-0">
-                <Mail className="w-3.5 h-3.5" />
+            {/* 1. Visitors Expanded: Mini Activity Heatmap + Bar Comparison */}
+            {expandedKpi === "visitors" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div className="lg:col-span-7 h-44">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={trafficSeries.slice(-7)} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9"} />
+                      <XAxis dataKey="date" tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                      <Tooltip />
+                      <Bar dataKey="visitors" name="Visitors" fill="#EA580C" radius={[6, 6, 0, 0]} maxBarSize={28} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="lg:col-span-5 space-y-3">
+                  <p className="text-xs font-semibold text-[var(--admin-text-main)]">Daily Visitor Intensity Heatmap</p>
+                  <div className="grid grid-cols-7 gap-2">
+                    {(trafficSeries.length > 0 ? trafficSeries.slice(-7) : DEMO_TRAFFIC_SERIES).map((d, i) => {
+                      const maxV = Math.max(...(trafficSeries.length > 0 ? trafficSeries.slice(-7) : DEMO_TRAFFIC_SERIES).map((x) => x.visitors || 0), 1);
+                      const ratio = (d.visitors || 0) / maxV;
+                      const heatCls =
+                        d.visitors === 0
+                          ? "bg-[var(--admin-bg-page)] border-[var(--admin-border-subtle)] text-[var(--admin-text-subtle)]"
+                          : ratio > 0.65
+                            ? "bg-orange-600 border-orange-600 text-white"
+                            : ratio > 0.3
+                              ? "bg-orange-300 dark:bg-orange-800 border-orange-400 text-slate-900 dark:text-white"
+                              : "bg-orange-100 dark:bg-orange-950/60 border-orange-200 dark:border-orange-900 text-orange-900 dark:text-orange-200";
+                      return (
+                        <div key={`${d.date}-${i}`} className={`p-2 rounded-xl border text-center ${heatCls}`}>
+                          <p className="text-[10px] font-semibold">{d.date}</p>
+                          <p className="text-xs font-bold tabular-nums mt-1">{d.visitors}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-[var(--admin-text-subtle)] pt-1">
+                    <span>Previous period: <strong className="text-[var(--admin-text-main)]">{prevVisitors.toLocaleString()}</strong></span>
+                    <Link href="/admin/analytics" className="text-[var(--admin-accent)] font-semibold hover:underline">
+                      Open Analytics →
+                    </Link>
+                  </div>
+                </div>
               </div>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">New messages</span>
-            </div>
-            <MoreVertical className="w-4 h-4 text-slate-300 dark:text-slate-600" />
+            )}
+
+            {/* 2. Page Views Expanded: Bar Histogram of Top Routes */}
+            {expandedKpi === "pageviews" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div className="lg:col-span-8 h-48">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={liveTopPages.map((p) => ({ name: p.label, views: p.count }))}
+                      margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9"} />
+                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                      <Tooltip />
+                      <Bar dataKey="views" name="Views" fill="#2563EB" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="lg:col-span-4 space-y-2.5 text-xs">
+                  <div className="p-3 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex items-center justify-between">
+                    <span className="text-[var(--admin-text-subtle)]">Current ({rangeLabel})</span>
+                    <strong className="text-[var(--admin-text-main)] tabular-nums">{pageviewsCount.toLocaleString()}</strong>
+                  </div>
+                  <div className="p-3 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex items-center justify-between">
+                    <span className="text-[var(--admin-text-subtle)]">Previous Period</span>
+                    <strong className="text-[var(--admin-text-main)] tabular-nums">{prevPageviews.toLocaleString()}</strong>
+                  </div>
+                  <div className="p-3 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex items-center justify-between">
+                    <span className="text-[var(--admin-text-subtle)]">Searches Logged</span>
+                    <strong className="text-[var(--admin-text-main)] tabular-nums">{searchesCount.toLocaleString()}</strong>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 3. Subjects Expanded: Pie/Donut Chart */}
+            {expandedKpi === "subjects" && (
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <div className="md:col-span-4 h-44">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: "Published", value: publishedSubjects || 0 },
+                          { name: "Draft", value: draftSubjects || 0 },
+                        ]}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={38}
+                        outerRadius={62}
+                        paddingAngle={3}
+                      >
+                        <Cell fill="#F59E0B" />
+                        <Cell fill={resolvedTheme === "dark" ? "#334155" : "#E2E8F0"} />
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)]">
+                    <p className="text-[var(--admin-text-subtle)]">Published Subjects</p>
+                    <p className="text-xl font-bold text-[var(--admin-text-main)] mt-1 tabular-nums">{publishedSubjects}</p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)]">
+                    <p className="text-[var(--admin-text-subtle)]">Draft / Hidden</p>
+                    <p className="text-xl font-bold text-[var(--admin-text-main)] mt-1 tabular-nums">{draftSubjects}</p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex flex-col justify-between">
+                    <p className="text-[var(--admin-text-subtle)]">0-Unit Subjects</p>
+                    <div className="flex items-center justify-between mt-1">
+                      <p className="text-xl font-bold text-[var(--admin-text-main)] tabular-nums">{health?.publishedSubjectsWithZeroUnits ?? 0}</p>
+                      <Link href="/admin/subjects" className="text-[var(--admin-accent)] font-semibold hover:underline">Manage →</Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 4. Units Expanded: Pie/Donut Chart + Verify Flags */}
+            {expandedKpi === "units" && (
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <div className="md:col-span-4 h-44">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: "Published", value: publishedUnits || 0 },
+                          { name: "Draft", value: draftUnits || 0 },
+                          { name: "Needs [VERIFY]", value: health?.unitsWithVerify ?? 0 },
+                        ]}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={38}
+                        outerRadius={62}
+                        paddingAngle={3}
+                      >
+                        <Cell fill="#059669" />
+                        <Cell fill={resolvedTheme === "dark" ? "#334155" : "#CBD5E1"} />
+                        <Cell fill="#F59E0B" />
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)]">
+                    <p className="text-[var(--admin-text-subtle)]">Published Units</p>
+                    <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">{publishedUnits}</p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)]">
+                    <p className="text-[var(--admin-text-subtle)]">Draft Units</p>
+                    <p className="text-xl font-bold text-[var(--admin-text-main)] mt-1 tabular-nums">{draftUnits}</p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] flex flex-col justify-between">
+                    <p className="text-[var(--admin-text-subtle)]">[VERIFY] Markers</p>
+                    <div className="flex items-center justify-between mt-1">
+                      <p className="text-xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">{health?.unitsWithVerify ?? 0}</p>
+                      <Link href="/admin/review" className="text-[var(--admin-accent)] font-semibold hover:underline">Review →</Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 5. Resources Expanded: Bar Histogram */}
+            {expandedKpi === "resources" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div className="lg:col-span-7 h-44">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={[
+                        { name: "Approved", count: approvedResources },
+                        { name: "Pending", count: pendingResources },
+                        { name: "Clicks", count: resourceClicksCount },
+                      ]}
+                      margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9"} />
+                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                      <Tooltip />
+                      <Bar dataKey="count" name="Count" radius={[6, 6, 0, 0]} maxBarSize={44}>
+                        <Cell fill="#7C3AED" />
+                        <Cell fill="#F59E0B" />
+                        <Cell fill="#EA580C" />
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="lg:col-span-5 flex flex-col gap-2.5 text-xs">
+                  <Link href="/admin/resources" className="p-3 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] hover:border-[var(--admin-accent)] flex items-center justify-between transition">
+                    <span className="font-semibold text-[var(--admin-text-main)]">Manage Study Resources</span>
+                    <span className="text-[var(--admin-accent)] font-bold">Open →</span>
+                  </Link>
+                  <Link href="/admin/review" className="p-3 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] hover:border-[var(--admin-accent)] flex items-center justify-between transition">
+                    <span className="font-semibold text-[var(--admin-text-main)]">Moderate Pending Queue ({pendingResources})</span>
+                    <span className="text-[var(--admin-accent)] font-bold">Review →</span>
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {/* 6. Inbox & Notices Expanded */}
+            {expandedKpi === "inbox" && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <Link href="/admin/messages?status=new" className="p-4 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] hover:border-[var(--admin-accent)] flex items-center justify-between transition">
+                  <div>
+                    <p className="text-[var(--admin-text-subtle)]">Unread Messages</p>
+                    <p className="text-xl font-bold text-[var(--admin-text-main)] mt-1 tabular-nums">{newMessages}</p>
+                  </div>
+                  <span className="text-[var(--admin-accent)] font-bold">Inbox →</span>
+                </Link>
+                <Link href="/admin/notices" className="p-4 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] hover:border-[var(--admin-accent)] flex items-center justify-between transition">
+                  <div>
+                    <p className="text-[var(--admin-text-subtle)]">Published Notices</p>
+                    <p className="text-xl font-bold text-[var(--admin-text-main)] mt-1 tabular-nums">{totalNotices}</p>
+                  </div>
+                  <span className="text-[var(--admin-accent)] font-bold">Notices →</span>
+                </Link>
+                <Link href="/admin/review" className="p-4 rounded-xl bg-[var(--admin-bg-page)] border border-[var(--admin-border-subtle)] hover:border-[var(--admin-accent)] flex items-center justify-between transition">
+                  <div>
+                    <p className="text-[var(--admin-text-subtle)]">Pending Approvals</p>
+                    <p className="text-xl font-bold text-[var(--admin-text-main)] mt-1 tabular-nums">{pendingResources}</p>
+                  </div>
+                  <span className="text-[var(--admin-accent)] font-bold">Queue →</span>
+                </Link>
+              </div>
+            )}
           </div>
-          <div className="my-2.5">
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight">
-              {newMessages}
-            </div>
+        )}
           </div>
-          <div className="flex items-center justify-between">
-            <p className={`text-xs font-medium ${newMessages > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"}`}>
-              {newMessages > 0 ? "Unread" : "All answered"}
-            </p>
-            <Sparkline data={[4, 3, 5, 2, 6, 3, newMessages]} color="#059669" />
-          </div>
-        </div>
+        )}
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 3. OVERVIEW / TRAFFIC AREA CHART WITH LEGEND TOGGLES                */}
+      {/* 3. OVERVIEW / TRAFFIC CHART WITH TYPE SWITCHER (Area | Line | Bar)  */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs">
+      <div className="bg-[var(--admin-bg-surface)] border border-[var(--admin-border)] rounded-[var(--admin-radius-card)] p-5 sm:p-6 shadow-[var(--admin-shadow-sm)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Overview</h3>
-            <p className="text-xs font-normal text-slate-500 dark:text-slate-400 mt-0.5">
-              Daily student page views and unique visitor trends.
+            <h3 className="text-base font-bold text-[var(--admin-text-main)]">Overview</h3>
+            <p className="text-xs font-normal text-[var(--admin-text-subtle)] mt-0.5">
+              Daily student page views and unique visitor trends ({rangeLabel}).
             </p>
           </div>
 
-          {/* Legend toggles */}
-          <div className="flex items-center gap-4 text-xs select-none">
+          {/* Chart Type Switcher + Legend toggles */}
+          <div className="flex flex-wrap items-center gap-3 text-xs select-none">
+            <div className="inline-flex rounded-xl border border-[var(--admin-border)] bg-[var(--admin-bg-page)] p-0.5 text-[11px]">
+              {[
+                { id: "area", label: "Area" },
+                { id: "line", label: "Line" },
+                { id: "bar", label: "Bar" },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setOverviewChartType(t.id)}
+                  className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+                    overviewChartType === t.id
+                      ? "bg-[var(--admin-bg-surface)] text-[var(--admin-accent)] font-semibold shadow-2xs"
+                      : "text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)]"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
             <button
               type="button"
               onClick={() => setShowPageviews((v) => !v)}
@@ -816,8 +1219,8 @@ export default function AdminDashboardClient({
                 showPageviews ? "opacity-100 font-semibold" : "opacity-40 font-normal"
               }`}
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
-              <span className="text-slate-800 dark:text-white">Page views</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C]" />
+              <span className="text-[var(--admin-text-main)]">Page views</span>
             </button>
             <button
               type="button"
@@ -827,105 +1230,141 @@ export default function AdminDashboardClient({
               }`}
             >
               <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-              <span className="text-slate-800 dark:text-white">Visitors</span>
+              <span className="text-[var(--admin-text-main)]">Visitors</span>
             </button>
           </div>
         </div>
 
         {trafficSeries.length === 0 ? (
-          <div className="h-64 flex flex-col items-center justify-center text-center p-6 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
-            <BarChart3 className="w-8 h-8 text-slate-400 mb-2" />
-            <p className="text-xs font-bold text-slate-900 dark:text-white">No traffic data recorded</p>
-            <p className="text-xs font-normal text-slate-500 dark:text-slate-400 max-w-sm mt-0.5">
+          <div className="h-64 flex flex-col items-center justify-center text-center p-6 bg-[var(--admin-bg-page)] rounded-xl border border-dashed border-[var(--admin-border)]">
+            <BarChart3 className="w-8 h-8 text-[var(--admin-text-subtle)] mb-2" />
+            <p className="text-xs font-bold text-[var(--admin-text-main)]">No traffic data recorded</p>
+            <p className="text-xs font-normal text-[var(--admin-text-subtle)] max-w-sm mt-0.5">
               Page views and reader metrics will populate here automatically as students browse curriculum notes.
             </p>
           </div>
         ) : (
-          <div className="h-72 w-full">
+          <div className="h-[350px] sm:h-[390px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={trafficSeries} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="colorPageviews" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563EB" stopOpacity={0.16} />
-                    <stop offset="95%" stopColor="#2563EB" stopOpacity={0.0} />
-                  </linearGradient>
-                  <linearGradient id="colorVisitors" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={0.16} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
-                  </linearGradient>
-                </defs>
-                <XAxis
-                  dataKey="date"
-                  tick={{ fontSize: 11, fontWeight: 400, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }}
-                  axisLine={{ stroke: resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9" }}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={{ fontSize: 11, fontWeight: 400, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                  content={({ active, payload, label }) => {
-                    if (active && payload && payload.length) {
-                      return (
-                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-xl text-xs space-y-1.5">
-                          <p className="font-medium text-slate-500 dark:text-slate-400">{label}</p>
-                          {payload.map((item) => (
-                            <div key={item.name} className="flex items-center gap-2">
-                              <span
-                                className="w-2 h-2 rounded-full"
-                                style={{ backgroundColor: item.color }}
-                              />
-                              <span className="text-slate-500 dark:text-slate-400 capitalize">
-                                {item.name}:
-                              </span>
-                              <span className="font-semibold text-slate-900 dark:text-white">
-                                {item.value.toLocaleString()}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                {showPageviews && (
-                  <Area
-                    type="monotone"
-                    dataKey="pageviews"
-                    name="page views"
-                    stroke="#2563EB"
-                    strokeWidth={2.5}
-                    fillOpacity={1}
-                    fill="url(#colorPageviews)"
+              {overviewChartType === "bar" ? (
+                <BarChart data={trafficSeries} margin={{ top: 12, right: 12, left: -18, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9"} />
+                  <XAxis dataKey="date" interval="preserveStartEnd" minTickGap={26} tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} dy={6} />
+                  <YAxis tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                  <Tooltip />
+                  {showPageviews && <Bar dataKey="pageviews" name="Page views" fill="#EA580C" radius={[6, 6, 0, 0]} maxBarSize={24} />}
+                  {showVisitors && <Bar dataKey="visitors" name="Visitors" fill="#10B981" radius={[6, 6, 0, 0]} maxBarSize={24} />}
+                </BarChart>
+              ) : overviewChartType === "line" ? (
+                <LineChart data={trafficSeries} margin={{ top: 12, right: 12, left: -18, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9"} />
+                  <XAxis dataKey="date" interval="preserveStartEnd" minTickGap={26} tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} dy={6} />
+                  <YAxis tick={{ fontSize: 11, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }} axisLine={false} tickLine={false} />
+                  <Tooltip />
+                  {showPageviews && <Line type="monotone" dataKey="pageviews" name="Page views" stroke="#EA580C" strokeWidth={2.5} dot={{ r: 3 }} />}
+                  {showVisitors && <Line type="monotone" dataKey="visitors" name="Visitors" stroke="#10B981" strokeWidth={2.5} dot={{ r: 3 }} />}
+                </LineChart>
+              ) : (
+                <AreaChart data={trafficSeries} margin={{ top: 12, right: 12, left: -18, bottom: 4 }}>
+                  <defs>
+                    <linearGradient id="colorPageviews" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#EA580C" stopOpacity={0.18} />
+                      <stop offset="95%" stopColor="#EA580C" stopOpacity={0.0} />
+                    </linearGradient>
+                    <linearGradient id="colorVisitors" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#10B981" stopOpacity={0.16} />
+                      <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9"} />
+                  <XAxis
+                    dataKey="date"
+                    interval="preserveStartEnd"
+                    minTickGap={26}
+                    tick={{ fontSize: 11, fontWeight: 400, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }}
+                    axisLine={{ stroke: resolvedTheme === "dark" ? "#1E293B" : "#F1F5F9" }}
+                    tickLine={false}
+                    dy={6}
                   />
-                )}
-                {showVisitors && (
-                  <Area
-                    type="monotone"
-                    dataKey="visitors"
-                    name="visitors"
-                    stroke="#10B981"
-                    strokeWidth={2.5}
-                    fillOpacity={1}
-                    fill="url(#colorVisitors)"
+                  <YAxis
+                    tick={{ fontSize: 11, fontWeight: 400, fill: resolvedTheme === "dark" ? "#94A3B8" : "#64748B" }}
+                    axisLine={false}
+                    tickLine={false}
                   />
-                )}
-              </AreaChart>
+                  <Tooltip
+                    content={({ active, payload, label }) => {
+                      if (active && payload && payload.length) {
+                        return (
+                          <div className="bg-[var(--admin-bg-surface)] border border-[var(--admin-border)] rounded-xl p-3 shadow-xl text-xs space-y-1.5">
+                            <p className="font-medium text-[var(--admin-text-subtle)]">{label}</p>
+                            {payload.map((item) => (
+                              <div key={item.name} className="flex items-center gap-2">
+                                <span
+                                  className="w-2 h-2 rounded-full"
+                                  style={{ backgroundColor: item.color }}
+                                />
+                                <span className="text-[var(--admin-text-subtle)] capitalize">
+                                  {item.name}:
+                                </span>
+                                <span className="font-semibold text-[var(--admin-text-main)]">
+                                  {item.value.toLocaleString()}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                  {showPageviews && (
+                    <Area
+                      type="monotone"
+                      dataKey="pageviews"
+                      name="page views"
+                      stroke="#EA580C"
+                      strokeWidth={2.5}
+                      fillOpacity={1}
+                      fill="url(#colorPageviews)"
+                    />
+                  )}
+                  {showVisitors && (
+                    <Area
+                      type="monotone"
+                      dataKey="visitors"
+                      name="visitors"
+                      stroke="#10B981"
+                      strokeWidth={2.5}
+                      fillOpacity={1}
+                      fill="url(#colorVisitors)"
+                    />
+                  )}
+                </AreaChart>
+              )}
             </ResponsiveContainer>
           </div>
         )}
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 4. LIVE PULSE & TOP PAGES (Split 4 / 8 Bento Card)                  */}
+      {/* 4. LIVE PULSE & TOP PAGES (with Click-to-Expand Device Mix)         */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-[var(--admin-bg-surface)] border border-[var(--admin-border)] rounded-[var(--admin-radius-card)] shadow-[var(--admin-shadow-sm)] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Panel: Real-time 5-Minute Visitor Pulse */}
-          <div className="lg:col-span-4 p-5 sm:p-6 bg-slate-50/70 dark:bg-slate-900/40 border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-5">
+          {/* Left Panel: Real-time 5-Minute Visitor Pulse (Click to expand Device Pie) */}
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => setLiveExpanded((prev) => !prev)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setLiveExpanded((prev) => !prev);
+              }
+            }}
+            aria-expanded={liveExpanded}
+            className="lg:col-span-4 p-5 sm:p-6 bg-[var(--admin-bg-page)]/60 border-b lg:border-b-0 lg:border-r border-[var(--admin-border-subtle)] flex flex-col justify-between gap-4 cursor-pointer hover:bg-[var(--admin-bg-page)] transition-colors"
+          >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
@@ -938,41 +1377,62 @@ export default function AdminDashboardClient({
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500/70" />
                   )}
                 </span>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-sm font-bold text-[var(--admin-text-main)] tracking-tight">
                   Live now
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--admin-bg-surface)] text-[var(--admin-text-subtle)] border border-[var(--admin-border)]">
                 <Clock className="w-3 h-3" aria-hidden="true" />
-                Last 5 min
+                {liveExpanded ? "Hide devices" : "Last 5 min"}
               </span>
             </div>
 
             <div>
               <div className="flex items-baseline gap-2.5">
-                <span className="text-4xl font-bold text-slate-900 dark:text-white tracking-tight tabular-nums">
+                <span className="text-4xl font-bold text-[var(--admin-text-main)] tracking-tight tabular-nums">
                   {liveCount}
                 </span>
-                <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-normal text-[var(--admin-text-subtle)]">
                   {liveCount === 1 ? "active visitor" : "active visitors"}
                 </span>
               </div>
-              <p className="text-xs font-normal text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+              <p className="text-xs font-normal text-[var(--admin-text-subtle)] mt-2 leading-relaxed">
                 {liveCount > 0
                   ? "Students actively reading notes or browsing resources."
-                  : "Quiet window right now. Live counter refreshes automatically every 30s."}
+                  : "Quiet window right now. Click here to inspect device breakdown."}
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-slate-800 text-[11px]">
-              <span className="text-slate-500 dark:text-slate-400 font-normal">
+            {liveExpanded && (
+              <div className="pt-3 border-t border-[var(--admin-border-subtle)] space-y-2 text-[11px] animate-in fade-in duration-150">
+                {[
+                  { label: "Desktop", count: devicesBreakdown.desktop || 0, color: "bg-orange-500" },
+                  { label: "Mobile", count: devicesBreakdown.mobile || 0, color: "bg-amber-400" },
+                  { label: "Tablet", count: devicesBreakdown.tablet || 0, color: "bg-emerald-500" },
+                ].map((d) => {
+                  const pct = totalDeviceEvents > 0 ? Math.round((d.count / totalDeviceEvents) * 100) : 0;
+                  return (
+                    <div key={d.label} className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`w-2 h-2 rounded-full ${d.color}`} />
+                        <span className="text-[var(--admin-text-main)] font-medium">{d.label}</span>
+                      </div>
+                      <span className="text-[var(--admin-text-subtle)] tabular-nums">{pct}% ({d.count})</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between pt-3 border-t border-[var(--admin-border-subtle)] text-[11px]">
+              <span className="text-[var(--admin-text-subtle)] font-normal">
                 Analytics collector
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 font-medium ${
                   (settings.featureFlags?.analyticsEnabled ?? true)
                     ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-slate-500 dark:text-slate-400"
+                    : "text-[var(--admin-text-subtle)]"
                 }`}
               >
                 <span
@@ -1078,14 +1538,14 @@ export default function AdminDashboardClient({
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 5. SITE CONTROL CENTER (Feature Visual Cards Grid)                  */}
+      {/* 5. SITE CONTROL CENTER (Organized 2-Column Executive Panel)         */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-[var(--admin-bg-surface)] border border-[var(--admin-border)] rounded-[var(--admin-radius-card)] shadow-[var(--admin-shadow-sm)] overflow-hidden">
         {/* Card Header */}
-        <div className="px-5 py-4 sm:px-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="px-5 py-4 sm:px-6 border-b border-[var(--admin-border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-[var(--admin-text-main)]">
                 Site Control Center
               </h3>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40">
@@ -1099,121 +1559,131 @@ export default function AdminDashboardClient({
                 </span>
               )}
             </div>
-            <p className="text-xs font-normal text-slate-500 dark:text-slate-400 mt-0.5">
-              Switch parts of your site on or off. Each card previews how the feature appears to students.
+            <p className="text-xs font-normal text-[var(--admin-text-subtle)] mt-0.5">
+              Quickly enable or hide public pages, student forms, and site-wide features.
             </p>
           </div>
 
           <Link
             href="/admin/settings"
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors shrink-0 self-start sm:self-center"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--admin-text-main)] hover:text-[var(--admin-accent)] transition-colors shrink-0 self-start sm:self-center"
           >
             <span>All settings</span>
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* 2-Column Responsive Feature Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 sm:p-5 bg-slate-50/50 dark:bg-slate-900/30">
-          {controlItems.map((item) => {
-            const Icon = item.icon;
-            const Illustration = item.illustration;
-            const isSaving = togglingControl === item.id;
-
-            const cardBorder =
-              item.isDanger && item.checked
-                ? "border-rose-300 dark:border-rose-800/80 bg-rose-50/50 dark:bg-rose-950/20"
-                : item.checked
-                  ? "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]"
-                  : "border-slate-200/80 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-900/40 opacity-85 hover:opacity-100";
+        {/* Organized 2-Column Grouped Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--admin-border-subtle)]">
+          {[
+            {
+              groupTitle: "Public Pages & Notices",
+              ids: ["announcement", "noticeBoard", "community", "support", "results"],
+            },
+            {
+              groupTitle: "Forms, Analytics & Safety",
+              ids: ["contactForms", "analytics", "maintenance"],
+            },
+          ].map((group) => {
+            const items = group.ids
+              .map((id) => controlItems.find((c) => c.id === id))
+              .filter(Boolean);
 
             return (
-              <div
-                key={item.id}
-                className={`p-4 sm:p-4.5 rounded-2xl border flex flex-col justify-between gap-4 transition-all duration-200 shadow-2xs hover:shadow-xs hover:border-slate-300 dark:hover:border-slate-700 ${cardBorder}`}
-              >
-                {/* Top: Feature Thumbnail Preview + Title & Status */}
-                <div className="flex items-start gap-3.5 min-w-0">
-                  {/* Visual Preview Illustration */}
-                  <div className="w-16 h-12 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden">
-                    {Illustration ? (
-                      <Illustration className="w-full h-full object-contain" />
-                    ) : (
-                      <Icon className="w-6 h-6 text-slate-400" />
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-snug truncate">
-                        {item.title}
-                      </h4>
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${
-                          item.isDanger && item.checked
-                            ? "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300"
-                            : item.checked
-                              ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-                              : "bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/60"
-                        }`}
-                      >
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            item.isDanger && item.checked
-                              ? "bg-rose-500 animate-pulse"
-                              : item.checked
-                                ? "bg-emerald-500"
-                                : "bg-slate-400 dark:bg-slate-500"
-                          }`}
-                        />
-                        {item.checked ? item.onLabel : item.offLabel}
-                      </span>
-                    </div>
-                    <p className="text-xs font-normal text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
-                      {item.description}
-                    </p>
-                  </div>
+              <div key={group.groupTitle} className="p-4 sm:p-5 space-y-2.5">
+                <div className="px-1 pb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--admin-text-subtle)]">
+                  {group.groupTitle}
                 </div>
 
-                {/* Bottom: Manage deep link + Accessible Switch */}
-                <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-orange-600 dark:text-slate-400 dark:hover:text-orange-400 transition-colors"
-                    title={`Configure ${item.title}`}
-                  >
-                    <span>Manage page</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
-                  </Link>
+                <div className="space-y-2">
+                  {items.map((item) => {
+                    const Icon = item.icon;
+                    const isSaving = togglingControl === item.id;
+                    const isMaintenanceOn = item.isDanger && item.checked;
 
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-                      {item.checked ? "Enabled" : "Disabled"}
-                    </span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={item.checked}
-                      aria-label={`Toggle ${item.title}`}
-                      disabled={isSaving}
-                      onClick={item.onToggle}
-                      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111827] disabled:opacity-60 disabled:cursor-wait ${
-                        item.isDanger
-                          ? item.checked
-                            ? "bg-rose-600"
-                            : "bg-slate-200 dark:bg-slate-700"
-                          : item.checked
-                            ? "bg-emerald-500"
-                            : "bg-slate-200 dark:bg-slate-700"
-                      }`}
-                    >
-                      <span
-                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ease-in-out ${
-                          item.checked ? "translate-x-4" : "translate-x-0"
+                    return (
+                      <div
+                        key={item.id}
+                        className={`flex items-center justify-between gap-3 p-3 rounded-xl border transition-colors ${
+                          isMaintenanceOn
+                            ? "border-rose-300 dark:border-rose-800/80 bg-rose-50/60 dark:bg-rose-950/20"
+                            : "border-[var(--admin-border-subtle)] bg-[var(--admin-bg-page)]/50 hover:bg-[var(--admin-bg-surface)] hover:border-[var(--admin-border)]"
                         }`}
-                      />
-                    </button>
-                  </div>
+                      >
+                        {/* Left: Icon + Title & Subtitle */}
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          <div
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                              isMaintenanceOn
+                                ? "bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400"
+                                : item.checked
+                                  ? "bg-orange-50 dark:bg-orange-950/40 text-[var(--admin-accent)]"
+                                  : "bg-[var(--admin-bg-subtle)] text-[var(--admin-text-subtle)]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <h4 className="text-xs sm:text-sm font-bold text-[var(--admin-text-main)] truncate">
+                                {item.title}
+                              </h4>
+                              <Link
+                                href={item.href}
+                                title={`Configure ${item.title}`}
+                                className="inline-flex items-center text-[var(--admin-text-subtle)] hover:text-[var(--admin-accent)] transition-colors shrink-0"
+                              >
+                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </Link>
+                            </div>
+                            <p className="text-[11px] text-[var(--admin-text-subtle)] truncate mt-0.5">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Right: Single Status Pill + Switch */}
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          <span
+                            className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                              isMaintenanceOn
+                                ? "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300"
+                                : item.checked
+                                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400"
+                                  : "bg-[var(--admin-bg-subtle)] text-[var(--admin-text-subtle)]"
+                            }`}
+                          >
+                            {item.checked ? item.onLabel : item.offLabel}
+                          </span>
+
+                          <button
+                            type="button"
+                            role="switch"
+                            aria-checked={item.checked}
+                            aria-label={`Toggle ${item.title}`}
+                            disabled={isSaving}
+                            onClick={item.onToggle}
+                            className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--admin-accent)] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-wait ${
+                              item.isDanger
+                                ? item.checked
+                                  ? "bg-rose-600"
+                                  : "bg-slate-200 dark:bg-slate-700"
+                                : item.checked
+                                  ? "bg-emerald-500"
+                                  : "bg-slate-200 dark:bg-slate-700"
+                            }`}
+                          >
+                            <span
+                              className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ease-in-out ${
+                                item.checked ? "translate-x-4" : "translate-x-0"
+                              }`}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             );

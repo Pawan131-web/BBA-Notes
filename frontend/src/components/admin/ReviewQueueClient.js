@@ -10,7 +10,7 @@ import {
   getAdminUnit,
   getAdminMessages,
 } from "@/lib/adminApi";
-import { countVerifyMarkers } from "@/lib/adminValidation";
+import { countVerifyMarkers, isValidAdminHttpUrl } from "@/lib/adminValidation";
 import Badge from "@/components/admin/ui/Badge";
 import ConfirmDialog from "@/components/admin/ui/ConfirmDialog";
 import Skeleton from "@/components/admin/ui/Skeleton";
@@ -263,15 +263,24 @@ export default function ReviewQueueClient() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <a
-                    href={res.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 rounded-[var(--admin-radius-input)] text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)]"
-                    title="View uploaded link"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {isValidAdminHttpUrl(res.url) ? (
+                    <a
+                      href={res.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 rounded-[var(--admin-radius-input)] text-[var(--admin-text-subtle)] hover:text-[var(--admin-text-main)] hover:bg-[var(--admin-bg-subtle)]"
+                      title="View uploaded link"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <span
+                      className="p-1.5 rounded-[var(--admin-radius-input)] text-rose-500/70 cursor-not-allowed"
+                      title="Unsafe or invalid link URL"
+                    >
+                      <AlertTriangle className="w-3.5 h-3.5" />
+                    </span>
+                  )}
                   <button
                     type="button"
                     disabled={approvingId === res.id}

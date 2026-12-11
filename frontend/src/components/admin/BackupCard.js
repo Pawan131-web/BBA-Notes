@@ -88,7 +88,7 @@ export default function BackupCard({ className = "" }) {
             </>
           ) : (
             <>
-              <Download className="w-3.5 h-3.5 text-[var(--admin-accent)]" />
+              <Download className="w-3.5 h-3.5 text-white" />
               <span>Download Backup JSON</span>
             </>
           )}

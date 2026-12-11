@@ -130,7 +130,6 @@ export default function AdminLoginForm() {
     }
 
     // Direct fallback (if 2FA was already completed)
-    sessionStorage.setItem("admin_tab_session", "active");
     window.location.assign("/admin");
   };
 
@@ -179,7 +178,6 @@ export default function AdminLoginForm() {
     }
 
     // Step 2 Verified! Full Authentication Complete
-    sessionStorage.setItem("admin_tab_session", "active");
     window.location.assign("/admin");
   };
 

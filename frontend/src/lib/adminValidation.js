@@ -53,7 +53,7 @@ export function countVerifyMarkers(content) {
 export function isValidAdminHttpUrl(raw) {
   if (typeof raw !== "string") return false;
   const trimmed = raw.trim();
-  if (!trimmed || trimmed.length > 500) return false;
+  if (!trimmed || trimmed.length > 500 || /[\r\n\t]/.test(trimmed)) return false;
   if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
     return false;
   }
@@ -63,6 +63,47 @@ export function isValidAdminHttpUrl(raw) {
   } catch {
     return false;
   }
+}
+
+/**
+ * Checks whether a string is an empty string (when allowEmpty) or a safe HTTPS URL.
+ */
+export function isSafeHttpsUrl(val, { allowEmpty = true } = {}) {
+  if (!val || typeof val !== "string") return allowEmpty;
+  const trimmed = val.trim();
+  if (!trimmed) return allowEmpty;
+  if (/[\r\n\t]/.test(trimmed) || !trimmed.startsWith("https://")) return false;
+  try {
+    const u = new URL(trimmed);
+    return u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Checks whether a string is a safe site-relative path (starting with "/" but not "//")
+ * or a valid HTTPS URL.
+ */
+export function isSafeRelativeOrHttpsUrl(val, { allowEmpty = true } = {}) {
+  if (!val || typeof val !== "string") return allowEmpty;
+  const trimmed = val.trim();
+  if (!trimmed) return allowEmpty;
+  if (/[\r\n\t\\]/.test(trimmed)) return false;
+  if (trimmed.startsWith("/")) {
+    return !trimmed.startsWith("//");
+  }
+  return isSafeHttpsUrl(trimmed, { allowEmpty: false });
+}
+
+/**
+ * Validates plain email addresses safe for use in mailto: hrefs (no control chars or query injection).
+ */
+export function isSafeMailtoEmail(email) {
+  if (typeof email !== "string") return false;
+  const trimmed = email.trim();
+  if (!trimmed || trimmed.length > 254 || /[\r\n\t?#]/.test(trimmed)) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
 }
 
 function parseOptionalIntField(raw, { label, min, max }) {

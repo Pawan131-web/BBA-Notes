@@ -2,6 +2,17 @@
 // Zod schemas and default values for site settings.
 
 import { z } from 'zod'
+import { isSafeRelativeOrHttpsUrl } from './admin.common.schema.js'
+
+const relativeOrHttpsLinkUrl = z
+  .string({ error: 'linkUrl must be a string' })
+  .trim()
+  .max(500, 'linkUrl must be 500 characters or fewer')
+  .refine((val) => !val || isSafeRelativeOrHttpsUrl(val), {
+    message: 'linkUrl must be a site path starting with / (not //) or an https URL',
+  })
+  .nullable()
+  .optional()
 
 export const announcementSchema = z.strictObject({
   enabled: z.boolean({ error: 'enabled must be a boolean' }),
@@ -9,25 +20,7 @@ export const announcementSchema = z.strictObject({
     .string({ error: 'text must be a string' })
     .trim()
     .max(160, 'text must be 160 characters or fewer'),
-  linkUrl: z
-    .string({ error: 'linkUrl must be a string' })
-    .trim()
-    .max(500, 'linkUrl must be 500 characters or fewer')
-    .refine((val) => {
-      if (!val) return true
-      if (val.startsWith('/')) return true
-      if (val.startsWith('https://')) {
-        try {
-          const u = new URL(val)
-          return u.protocol === 'https:'
-        } catch {
-          return false
-        }
-      }
-      return false
-    }, 'linkUrl must be a path starting with / or an https URL')
-    .nullable()
-    .optional(),
+  linkUrl: relativeOrHttpsLinkUrl,
 })
 
 const httpsOnlyUrl = z
@@ -147,8 +140,8 @@ export const seoPageItemSchema = z.strictObject({
     .string({ error: 'path must be a string' })
     .trim()
     .max(200, 'path must be 200 characters or fewer')
-    .refine((val) => val.startsWith('/') && !val.includes('?'), {
-      message: 'path must start with / and cannot include query strings',
+    .refine((val) => val.startsWith('/') && !val.startsWith('//') && !val.includes('\\') && !val.includes('?'), {
+      message: 'path must start with / (not //) and cannot include query strings',
     }),
   title: z
     .string({ error: 'title must be a string' })
@@ -171,25 +164,7 @@ export const bannerSchema = z.strictObject({
     .string({ error: 'text must be a string' })
     .trim()
     .max(160, 'text must be 160 characters or fewer'),
-  linkUrl: z
-    .string({ error: 'linkUrl must be a string' })
-    .trim()
-    .max(500, 'linkUrl must be 500 characters or fewer')
-    .refine((val) => {
-      if (!val) return true
-      if (val.startsWith('/')) return true
-      if (val.startsWith('https://')) {
-        try {
-          const u = new URL(val)
-          return u.protocol === 'https:'
-        } catch {
-          return false
-        }
-      }
-      return false
-    }, 'linkUrl must be a path starting with / or an https URL')
-    .nullable()
-    .optional(),
+  linkUrl: relativeOrHttpsLinkUrl,
   tone: z.enum(['info', 'success', 'warning'], {
     error: 'tone must be one of: info, success, warning',
   }),

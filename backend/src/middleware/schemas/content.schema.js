@@ -3,6 +3,7 @@
 // Plain text only (no HTML tags), sensible lengths, bounded arrays, valid links.
 
 import { z } from 'zod'
+import { isSafeRelativeOrHttpsUrl } from './admin.common.schema.js'
 
 const noHtmlString = (min, max, label = 'Field') => {
   let s = z.string({ error: `${label} must be a string` }).trim()
@@ -21,18 +22,7 @@ const pathOrHttpsUrl = (max = 300, label = 'URL') =>
     .trim()
     .min(1, `${label} cannot be empty`)
     .max(max, `${label} must be ${max} characters or fewer`)
-    .refine((val) => {
-      if (val.startsWith('/')) return true
-      if (val.startsWith('https://')) {
-        try {
-          const u = new URL(val)
-          return u.protocol === 'https:'
-        } catch {
-          return false
-        }
-      }
-      return false
-    }, `${label} must be a path starting with / or an https URL`)
+    .refine(isSafeRelativeOrHttpsUrl, `${label} must be a path starting with / (not //) or an https URL`)
 
 // ─── 1. content.hero ──────────────────────────────────────────────────────────
 

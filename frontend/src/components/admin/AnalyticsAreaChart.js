@@ -132,18 +132,18 @@ export default function AnalyticsAreaChart({
 
   if (loading) {
     return (
-      <div className="w-full h-[280px] flex items-center justify-center">
+      <div className="w-full h-[340px] sm:h-[380px] flex items-center justify-center">
         <div className="w-8 h-8 rounded-full border-2 border-[var(--admin-primary)] border-t-transparent animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="relative w-full h-[280px] select-none">
+    <div className="relative w-full h-[340px] sm:h-[380px] select-none">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={chartData}
-          margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+          margin={{ top: 12, right: 12, left: -18, bottom: 4 }}
         >
           <defs>
             {/* Visitors Gradient (Emerald) */}
@@ -152,10 +152,10 @@ export default function AnalyticsAreaChart({
               <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
             </linearGradient>
 
-            {/* Pageviews Gradient (Blue) */}
+            {/* Pageviews Gradient (Coral Orange) */}
             <linearGradient id="pageviewsGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#2563EB" stopOpacity={isDark ? 0.35 : 0.16} />
-              <stop offset="95%" stopColor="#2563EB" stopOpacity={0.0} />
+              <stop offset="5%" stopColor="#EA580C" stopOpacity={isDark ? 0.35 : 0.18} />
+              <stop offset="95%" stopColor="#EA580C" stopOpacity={0.0} />
             </linearGradient>
           </defs>
 
@@ -167,18 +167,20 @@ export default function AnalyticsAreaChart({
 
           <XAxis
             dataKey="displayDate"
-            stroke={isDark ? "#CBD5E1" : "#334155"}
+            interval="preserveStartEnd"
+            minTickGap={28}
+            stroke={isDark ? "#94A3B8" : "#64748B"}
             fontSize={11}
-            fontWeight={400}
+            fontWeight={500}
             tickLine={false}
             axisLine={false}
-            dy={8}
+            dy={10}
           />
 
           <YAxis
-            stroke={isDark ? "#CBD5E1" : "#334155"}
+            stroke={isDark ? "#94A3B8" : "#64748B"}
             fontSize={11}
-            fontWeight={400}
+            fontWeight={500}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
@@ -194,7 +196,7 @@ export default function AnalyticsAreaChart({
             <Area
               type="monotone"
               dataKey="pageviews"
-              stroke="#2563EB"
+              stroke="#EA580C"
               strokeWidth={2.5}
               fillOpacity={1}
               fill="url(#pageviewsGrad)"
@@ -202,7 +204,7 @@ export default function AnalyticsAreaChart({
                 r: 5,
                 stroke: "#FFFFFF",
                 strokeWidth: 2,
-                fill: "#2563EB",
+                fill: "#EA580C",
               }}
             />
           )}
@@ -248,7 +250,7 @@ export default function AnalyticsAreaChart({
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[var(--admin-accent)]" />
+                <Copy className="w-3.5 h-3.5 text-white" />
                 <span>Copy site link</span>
               </>
             )}

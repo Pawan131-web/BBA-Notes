@@ -33,6 +33,7 @@ import {
   GraduationCap,
   HeartPulse,
   Activity,
+  Mail,
 } from "lucide-react";
 import { adminLogout, getAdminStats, getAdminHealthContent } from "@/lib/adminApi";
 import { ToastProvider, useToast } from "@/components/admin/Toast";
@@ -69,7 +70,7 @@ const NAV_GROUPS = [
       { label: "Navigation", href: "/admin/site/navigation", icon: Compass },
       { label: "Pages and SEO", href: "/admin/site/pages", icon: Globe },
       { label: "Banner & Alerts", href: "/admin/site/banner", icon: Bell },
-      { label: "Footer & Contact", href: "/admin/site/footer", icon: Settings },
+      { label: "Footer & Contact", href: "/admin/site/footer", icon: Mail },
     ],
   },
   {
@@ -238,25 +239,11 @@ function AdminShellInner({ admin, children }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Close mobile drawer on route change
+  // Close mobile drawer and notification menu on route change
   useEffect(() => {
     setMobileDrawerOpen(false);
     setNotificationsOpen(false);
   }, [pathname]);
-
-  // Tab/Browser Session Enforcement:
-  // When the admin closes the tab or browser, sessionStorage is destroyed.
-  // Upon reopening, they must re-authenticate with their credentials and 2FA code.
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const active = sessionStorage.getItem("admin_tab_session");
-      if (!active) {
-        adminLogout().finally(() => {
-          router.replace("/admin/login");
-        });
-      }
-    }
-  }, [router]);
 
   const handleLogout = async () => {
     if (loggingOut) return;
@@ -270,8 +257,7 @@ function AdminShellInner({ admin, children }) {
       setLoggingOut(false);
       return;
     }
-    router.replace("/admin/login");
-    router.refresh();
+    window.location.assign("/admin/login");
   };
 
   const adminName = admin?.name || "Admin";
@@ -630,7 +616,10 @@ function AdminShellInner({ admin, children }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                disabled={loggingOut}
+                aria-label="Log out"
+                title="Log out"
+                className="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -667,30 +656,42 @@ function AdminShellInner({ admin, children }) {
 
           {/* Center / Right: Range Pills, Search Ctrl+K, Notifications, Theme, Avatar */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Range Pills (Today / 7D / 30D) */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-0.5 shadow-2xs">
-              {[
-                { id: "today", label: "Today" },
-                { id: "7d", label: "7D" },
-                { id: "30d", label: "30D" },
-              ].map((p) => {
-                const isActive = range === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setRange(p.id)}
-                    className={`px-2.5 py-1 text-xs rounded-lg transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-2xs"
-                        : "text-slate-500 dark:text-slate-400 font-normal hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                );
-              })}
-            </div>
+            {/* Range Pills (Today / 7D / 30D) shown on overview & analytics pages */}
+            {(pathname === "/admin" || pathname.startsWith("/admin/analytics")) && (
+              <div className="flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-0.5 shadow-2xs">
+                {[
+                  { id: "today", label: "Today" },
+                  { id: "7d", label: "7D" },
+                  { id: "30d", label: "30D" },
+                ].map((p) => {
+                  const isActive = range === p.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setRange(p.id)}
+                      className={`px-2.5 py-1 text-xs rounded-lg transition-all cursor-pointer ${
+                        isActive
+                          ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-2xs"
+                          : "text-slate-500 dark:text-slate-400 font-normal hover:text-slate-900 dark:hover:text-white"
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Mobile Search Trigger */}
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open command search"
+              className="md:hidden w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
+            >
+              <Search className="w-4 h-4" />
+            </button>
 
             {/* Search and Ctrl+K button */}
             <button

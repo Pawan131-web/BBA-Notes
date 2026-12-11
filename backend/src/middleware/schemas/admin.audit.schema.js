@@ -2,19 +2,10 @@
 // Validation schemas for GET /api/admin/audit.
 
 import { z } from 'zod'
+import { paginationQueryFields } from './admin.common.schema.js'
 
 export const listAuditQuerySchema = z.strictObject({
-  page: z
-    .string()
-    .regex(/^[1-9]\d*$/, 'page must be a positive integer')
-    .transform(Number)
-    .default('1'),
-  limit: z
-    .string()
-    .regex(/^[1-9]\d*$/, 'limit must be a positive integer')
-    .transform(Number)
-    .refine((val) => val <= 100, 'limit cannot exceed 100')
-    .default('20'),
+  ...paginationQueryFields,
   entity: z
     .string()
     .trim()
