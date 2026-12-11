@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/2bstbzrkauenf.css","style"]
+:HL["/_next/static/chunks/3kymwhvc6yltj.css","style"]
+:HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"semester","t":"d","k":"semester-8","s":[]},"h":100,"c":"$Q5"}]]
+3:[["children",{"s":{"n":"university","t":"d","k":"tu","s":[]},"h":104,"c":"$Q4"}]]
+2:[["children",{"s":"past-questions","h":104,"c":"$Q3"}]]
+1:[["children",{"s":"resources","h":72,"c":"$Q2"}]]
+0:{"b":"LEYDBse-fyGN81Tv1z281","t":{"t":{"s":"","h":28,"c":"$Q1"}}}

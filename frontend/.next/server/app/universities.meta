@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/universities/layout,_N_T_/universities/page,_N_T_/universities"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/universities/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/3e5bdedb509502e7c5f23b0225996e275e5553feb0f7dfd6de7c30873a80d8c0/$/universities",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/universities/page"
+    },
+    "isFallback": false
+  }
+}

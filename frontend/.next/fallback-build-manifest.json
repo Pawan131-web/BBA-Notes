@@ -1,0 +1,15 @@
+{
+  "pages": {
+    "/_app": []
+  },
+  "devFiles": [],
+  "polyfillFiles": [],
+  "lowPriorityFiles": [
+    "static/LEYDBse-fyGN81Tv1z281/_buildManifest.js",
+    "static/LEYDBse-fyGN81Tv1z281/_ssgManifest.js",
+    "static/LEYDBse-fyGN81Tv1z281/_clientMiddlewareManifest.js"
+  ],
+  "rootMainFiles": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {}
+}
