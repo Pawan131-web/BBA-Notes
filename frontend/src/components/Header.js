@@ -59,10 +59,12 @@ export default function Header() {
     return true;
   });
 
-  // Reset visibility and close menus on route changes during render
+  // Reset visibility, scroll state, and close menus on route changes during render
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setIsVisible(true);
+    setIsScrolled(false);
+    setIsPastHero(pathname !== "/");
     setMobileOpen(false);
   }
 
@@ -75,12 +77,25 @@ export default function Header() {
         setIsPastHero(true);
         return;
       }
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 40);
+
+      // At the top of Home, always keep hero style (even while async Home streams in)
+      if (currentY <= 10) {
+        setIsPastHero(false);
+        return;
+      }
+
       const heroEl = document.getElementById("hero-section");
       if (!heroEl) {
-        setIsPastHero(window.scrollY > 400);
+        setIsPastHero(currentY > 400);
         return;
       }
       const heroRect = heroEl.getBoundingClientRect();
+      if (heroRect.height === 0) {
+        setIsPastHero(false);
+        return;
+      }
       const headerHeight = window.innerWidth >= 640 ? 66 : 58;
       setIsPastHero(heroRect.bottom <= headerHeight);
     };
@@ -115,10 +130,22 @@ export default function Header() {
     };
 
     checkHeroPosition();
+    // Re-check after PublicShell scroll-to-top and async hero streaming settle
+    const rafId = requestAnimationFrame(() => {
+      prevScrollY = window.scrollY;
+      checkHeroPosition();
+    });
+    const settleTimer = setTimeout(() => {
+      prevScrollY = window.scrollY;
+      checkHeroPosition();
+    }, 150);
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", checkHeroPosition, { passive: true });
 
     return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(settleTimer);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", checkHeroPosition);
     };
