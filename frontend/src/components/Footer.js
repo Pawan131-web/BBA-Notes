@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import CurrentYear from "@/components/CurrentYear";
 import { sendMessage, getSettings } from "@/lib/api";
 import { DEFAULT_SETTINGS, DEFAULT_CONTACT, DEFAULT_FEATURE_FLAGS, DEFAULT_PAGE_FLAGS } from "@/constants/siteDefaults";
+import { SnowCap, Snowman, FrostedGlassOverlay } from "@/components/fx";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -268,7 +269,8 @@ export default function Footer({ content }) {
 
   return (
     <>
-      <footer className="relative bg-[#0A0D14] text-white overflow-hidden selection:bg-yellow selection:text-navy border-t border-white/10 font-sans">
+      <footer className="relative bg-[#07101d] border-t border-sky-200/30 shadow-[inset_0_1px_0_rgba(186,230,253,0.25)] text-white overflow-hidden selection:bg-yellow selection:text-navy font-sans">
+        <FrostedGlassOverlay intensity="strong" />
         
         {/* Subtle Ambient Background Gradient */}
         <div className="absolute top-0 left-1/3 -translate-y-1/2 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
@@ -465,8 +467,9 @@ export default function Footer({ content }) {
             <button
               type="button"
               onClick={() => setIsMessageModalOpen(true)}
-              className="absolute -top-4 right-0 bg-white hover:bg-slate-100 text-slate-950 font-semibold text-xs sm:text-[13px] px-5 sm:px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-2 cursor-pointer group"
+              className="absolute -top-4 right-0 overflow-hidden font-semibold text-xs sm:text-[13px] px-5 sm:px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-2 cursor-pointer group winter-frost-solid-btn"
             >
+              <FrostedGlassOverlay intensity="medium" surface="light" />
               <span>Send us a message</span>
               <svg
                 className="w-3.5 h-3.5 text-slate-900 group-hover:translate-x-0.5 transition-transform"
@@ -528,6 +531,9 @@ export default function Footer({ content }) {
             bbaeasynotes
           </span>
         </div>
+
+        <SnowCap variant="footer" />
+        <Snowman size="lg" className="absolute bottom-4 sm:bottom-5 left-3 sm:left-16 z-30" />
 
       </footer>
 

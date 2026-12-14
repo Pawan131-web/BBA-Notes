@@ -112,6 +112,22 @@ export default function BuildingAnimation({ className = "" }) {
               75% { opacity: 1; transform: scale(1.3) translate(-6px, 8px); }
             }
 
+            /* Temporary December Winter Construction Comedy Animations */
+            @keyframes heaterFlicker {
+              0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+              50% { transform: scaleY(1.18) scaleX(0.92); opacity: 1; }
+            }
+            @keyframes shovelScoop {
+              0%, 100% { transform: rotate(0deg) translateX(0px); }
+              40% { transform: rotate(18deg) translateX(5px); }
+              70% { transform: rotate(-28deg) translateX(-8px) translateY(-5px); }
+            }
+            @keyframes snowToss {
+              0%, 45% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+              70% { opacity: 1; transform: translate(-18px, -22px) scale(1.1); }
+              100% { opacity: 0; transform: translate(-34px, -10px) scale(0.5); }
+            }
+
             /* ============================================================= */
             /* CONTINUOUS BUILDING ILLUSION (Beams endlessly arriving & slotting) */
             /* ============================================================= */
@@ -476,11 +492,13 @@ export default function BuildingAnimation({ className = "" }) {
               <ellipse cx="25" cy="70" rx="5" ry="3" fill="#2563EB" />
             </g>
 
-            {/* Torso & Vest */}
-            <rect x="5" y="18" width="18" height="30" rx="4" fill="#1E293B" />
-            <rect x="7" y="20" width="15" height="28" rx="3" fill="#4338CA" />
-            <line x1="8" y1="32" x2="21" y2="32" stroke="#E0E7FF" strokeWidth="1.6" opacity="0.8" />
-            <line x1="8" y1="40" x2="21" y2="40" stroke="#E0E7FF" strokeWidth="1.6" opacity="0.8" />
+            {/* Torso & Warm Winter Parka */}
+            <rect x="5" y="18" width="18" height="30" rx="4" fill="#EA580C" />
+            <rect x="7" y="20" width="15" height="28" rx="3" fill="#F97316" />
+            <line x1="8" y1="32" x2="21" y2="32" stroke="#FED7AA" strokeWidth="1.6" opacity="0.9" />
+            <line x1="8" y1="40" x2="21" y2="40" stroke="#FED7AA" strokeWidth="1.6" opacity="0.9" />
+            {/* Cozy Scarf */}
+            <path d="M6 17 Q14 21 22 17 L21 21 Q14 24 7 21 Z" fill="#EF4444" />
 
             {/* Arm */}
             <path d="M8 25 Q1 33 8 39" stroke="#1E293B" strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -530,15 +548,18 @@ export default function BuildingAnimation({ className = "" }) {
           <ellipse cx="-1" cy="67" rx="4.5" ry="2.5" fill="#334155" />
           <ellipse cx="18" cy="66" rx="4.5" ry="2.5" fill="#334155" />
 
-          {/* Coat / Shirt */}
-          <rect x="-2" y="14" width="18" height="24" rx="4" fill="#3B82F6" />
-          {/* Tie or collar */}
-          <polygon points="6,15 8,24 10,15" fill="#1E293B" />
+          {/* Warm Red Winter Puffer Coat + Cozy Scarf */}
+          <rect x="-2" y="14" width="18" height="24" rx="4" fill="#DC2626" />
+          <path d="M-2 15 Q7 20 16 15 L15 19 Q7 23 -1 19 Z" fill="#FACC15" />
+          <path d="M10 17 L13 28 L9 29 L7 18 Z" fill="#EAB308" />
 
-          {/* Head with Nodding Animation */}
+          {/* Head with Nodding Animation + Earmuffs */}
           <g className="anim-engineer-nod" style={{ transformOrigin: "7px 8px" }}>
             <circle cx="7" cy="7" r="7" fill="#FCD34D" opacity="0.3" />
             <ellipse cx="7" cy="7" rx="6.5" ry="7.5" fill="#F0BCA2" />
+            {/* Earmuffs */}
+            <circle cx="0" cy="8" r="2.6" fill="#EF4444" />
+            <circle cx="14" cy="8" r="2.6" fill="#EF4444" />
             {/* Spectacles */}
             <circle cx="5" cy="7" r="2.2" stroke="#1E293B" strokeWidth="1" fill="none" />
             <circle cx="10" cy="7" r="2.2" stroke="#1E293B" strokeWidth="1" fill="none" />
@@ -546,6 +567,14 @@ export default function BuildingAnimation({ className = "" }) {
             {/* White Engineer Hardhat */}
             <path d="M0 5 C0 -4 14 -4 14 5 Z" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
             <rect x="-1" y="4.5" width="16" height="2" rx="1" fill="#E2E8F0" />
+          </g>
+
+          {/* Comedy Speech Bubble */}
+          <g transform="translate(-8, -28)">
+            <rect x="0" y="0" width="76" height="19" rx="9.5" fill="#0F172A" opacity="0.9" />
+            <text x="38" y="13" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="700">
+              Brrr! Faster! 🥶
+            </text>
           </g>
 
           {/* Arm Pointing Towards the House Frame */}
@@ -566,6 +595,94 @@ export default function BuildingAnimation({ className = "" }) {
             <circle cx="490" cy="180" r="1.5" fill="#F59E0B" className="anim-sparks" />
           </g>
         )}
+
+        {/* ================================================================= */}
+        {/* 8. TEMPORARY DECEMBER WINTER COMEDY: SNOW, HEATER & SHOVELER       */}
+        {/* ================================================================= */}
+        {/* Snow on roof rafters & ground drifts */}
+        <g id="winter-snow-cover" pointerEvents="none">
+          {/* Roof ridge & rafter snow */}
+          <path d="M210,108 L342,120 L340,126 L210,114 Z" fill="#FFFFFF" opacity="0.92" />
+          <path d="M158,196 C175,165 196,130 214,106 L220,108 C202,135 182,168 164,198 Z" fill="#F8FAFC" opacity="0.9" />
+          <path d="M214,106 C236,134 260,168 282,196 L276,198 C254,170 232,138 212,110 Z" fill="#FFFFFF" opacity="0.9" />
+          {/* Heavy snowbanks covering the ground */}
+          <path
+            d="M15,342 C95,318 180,336 270,322 C365,308 455,332 545,316 C590,308 625,325 645,336 L645,365 L15,365 Z"
+            fill="#E0F2FE"
+            opacity="0.8"
+          />
+          <path
+            d="M15,348 C110,328 210,348 310,332 C410,318 500,342 605,326 C625,323 640,332 645,342 L645,368 L15,368 Z"
+            fill="#FFFFFF"
+            stroke="#BAE6FD"
+            strokeWidth="1.2"
+          />
+        </g>
+
+        {/* Left: Glowing Construction Heater Barrel + Worker Warming Hands */}
+        <g id="winter-heater-crew" transform="translate(36, 268)">
+          {/* Warm glow */}
+          <circle cx="24" cy="40" r="24" fill="#FB923C" opacity="0.18" />
+          {/* Barrel Heater */}
+          <rect x="14" y="34" width="20" height="28" rx="3" fill="#334155" stroke="#0F172A" strokeWidth="1.5" />
+          <ellipse cx="24" cy="34" rx="10" ry="3.5" fill="#1E293B" />
+          {/* Animated Fire */}
+          <g style={{ transformOrigin: "24px 34px", animation: prefersReducedMotion ? "none" : "heaterFlicker 0.65s ease-in-out infinite" }}>
+            <path d="M18,34 C18,22 24,14 24,14 C24,14 30,22 30,34 Z" fill="#F97316" />
+            <path d="M20,34 C20,26 24,20 24,20 C24,20 28,26 28,34 Z" fill="#FACC15" />
+          </g>
+          {/* Bundled-up Worker warming hands */}
+          <g transform="translate(-14, 6)">
+            <path d="M8,36 L5,56 M14,36 L17,56" stroke="#0F172A" strokeWidth="5" strokeLinecap="round" />
+            <rect x="3" y="16" width="16" height="22" rx="4" fill="#0284C7" />
+            <path d="M3,17 Q11,21 19,17 L18,21 Q11,24 4,21 Z" fill="#EF4444" />
+            <path d="M18,23 L27,25" stroke="#0284C7" strokeWidth="4.5" strokeLinecap="round" />
+            <circle cx="28" cy="25" r="2.5" fill="#FDE68A" />
+            <circle cx="11" cy="9" r="6" fill="#F0BCA2" />
+            <path d="M5,7 C5,-1 17,-1 17,7 Z" fill="#EF4444" />
+            <circle cx="11" cy="0" r="2.2" fill="#FFFFFF" />
+          </g>
+          <rect x="-12" y="-14" width="60" height="16" rx="8" fill="#EA580C" />
+          <text x="18" y="-3" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="700">
+            Cozy! 🔥
+          </text>
+        </g>
+
+        {/* Snow-covered Warning Sign */}
+        <g id="winter-warning-sign" transform="translate(465, 290)">
+          <rect x="20" y="18" width="4" height="32" fill="#78350F" />
+          <rect x="0" y="0" width="44" height="22" rx="3" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1.5" />
+          <path d="M-1,2 C10,-4 24,2 34,-2 C40,-4 44,0 45,3 L45,6 C36,5 28,8 18,5 C10,3 4,7 -1,5 Z" fill="#FFFFFF" />
+          <text x="22" y="15" textAnchor="middle" fill="#854D0E" fontSize="7.5" fontWeight="800">
+            SNOWY! 🥶
+          </text>
+        </g>
+
+        {/* Right: Worker Shoveling Snow */}
+        <g id="winter-snow-shoveler" transform="translate(532, 266)">
+          {/* Big Snow Pile */}
+          <path d="M-18,62 C-10,44 12,40 28,52 C38,44 54,48 60,62 Z" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.2" />
+          {/* Worker in Teal Parka & Beanie */}
+          <path d="M34,38 L30,58 M42,38 L46,58" stroke="#0F172A" strokeWidth="5" strokeLinecap="round" />
+          <rect x="29" y="18" width="17" height="22" rx="4" fill="#0D9488" />
+          <path d="M29,19 Q37.5,23 46,19 L45,23 Q37.5,26 30,23 Z" fill="#F59E0B" />
+          <circle cx="37.5" cy="11" r="6" fill="#F0BCA2" />
+          <path d="M31.5,9 C31.5,1 43.5,1 43.5,9 Z" fill="#0D9488" />
+          <circle cx="37.5" cy="2" r="2.2" fill="#FFFFFF" />
+          {/* Shovel with scooping animation */}
+          <g style={{ transformOrigin: "32px 26px", animation: prefersReducedMotion ? "none" : "shovelScoop 1.3s ease-in-out infinite" }}>
+            <line x1="34" y1="26" x2="10" y2="48" stroke="#78350F" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M4,45 L14,43 L11,53 L2,51 Z" fill="#38BDF8" stroke="#0284C7" strokeWidth="1" />
+          </g>
+          {/* Flying snow puffs */}
+          {!prefersReducedMotion && (
+            <g style={{ animation: "snowToss 1.3s ease-out infinite" }}>
+              <circle cx="6" cy="40" r="3" fill="#FFFFFF" />
+              <circle cx="0" cy="34" r="2.2" fill="#E0F2FE" />
+              <circle cx="12" cy="32" r="2" fill="#FFFFFF" />
+            </g>
+          )}
+        </g>
       </svg>
     </div>
   );

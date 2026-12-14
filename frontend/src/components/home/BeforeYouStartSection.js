@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { BEFORE_YOU_START_FAQS } from "@/data/homeData";
+import { SnowCap, FrostedGlassOverlay } from "@/components/fx";
 
 /**
  * 5 Floating Question Marks around the student:
@@ -138,7 +139,9 @@ function HeroShowcaseSection({ isVisible, slides = HERO_SHOWCASE_SLIDES }) {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="relative w-full max-w-3xl bg-gradient-to-br from-amber-50/40 via-white to-blue-50/30 rounded-3xl border-2 border-slate-300/80 p-5 sm:p-6 md:p-7 shadow-xs overflow-hidden">
+      <div className="relative w-full max-w-3xl bg-gradient-to-b from-slate-200/85 via-slate-100/75 to-blue-50/40 rounded-3xl border-2 border-slate-300/90 p-5 sm:p-6 md:p-7 shadow-xs overflow-hidden">
+        <SnowCap variant="card" />
+        <FrostedGlassOverlay intensity="medium" surface="light" />
         
         {/* Doodle Washi Tape on Top Center */}
         <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-28 h-5 bg-amber-200/80 border border-amber-300/90 -rotate-1 shadow-2xs z-20 pointer-events-none" />
@@ -940,18 +943,22 @@ export default function BeforeYouStartSection({ content }) {
                   />
                 </g>
 
-                {/* TORSO & BLAZER (Flush with right wall at x = 190) */}
+                {/* TORSO & SANTA COAT (Temporary December look, flush with right wall at x = 190) */}
                 <path
                   d="M 190 158 C 168 148, 138 144, 104 148 C 68 152, 46 170, 42 202 L 38 248 C 38 250, 190 250, 190 248 Z"
                   stroke="#0F172A"
                   strokeWidth="2.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  fill="#DBEAFE"
+                  fill="#DC2626"
                 />
 
-                {/* Blazer Collar */}
-                <path d="M 108 158 L 96 178 L 84 158" stroke="#0F172A" strokeWidth="2.4" fill="#FFFFFF" />
+                {/* Santa Coat White Fur Center Trim & Collar */}
+                <path d="M 108 156 L 96 178 L 84 156" stroke="#0F172A" strokeWidth="2.4" fill="#FFFFFF" />
+                <rect x="91" y="176" width="10" height="72" rx="3" fill="#FFFFFF" stroke="#0F172A" strokeWidth="2.2" />
+                {/* Santa Belt & Gold Buckle */}
+                <path d="M 41 214 L 190 214 L 190 225 L 40 225 Z" fill="#0F172A" />
+                <rect x="88" y="211" width="16" height="17" rx="3" fill="none" stroke="#FACC15" strokeWidth="2.8" />
 
                 {/* Verified Green Badge on Lapel */}
                 <circle cx="70" cy="186" r="8" fill="#10B981" stroke="#0F172A" strokeWidth="2" />
@@ -995,30 +1002,30 @@ export default function BeforeYouStartSection({ content }) {
                   fill="#FFFFFF"
                 />
 
-                {/* Soft Cheerful Blush */}
-                <circle cx="122" cy="105" r="4.5" fill="#FDE68A" fillOpacity="0.8" />
-                <circle cx="74" cy="105" r="4.5" fill="#FDE68A" fillOpacity="0.8" />
+                {/* Soft Cheerful Rosy Blush */}
+                <circle cx="122" cy="105" r="5" fill="#FCA5A5" fillOpacity="0.85" />
+                <circle cx="74" cy="105" r="5" fill="#FCA5A5" fillOpacity="0.85" />
 
                 {/* Neck */}
                 <path d="M 108 132 L 108 148" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
                 <path d="M 90 132 L 90 148" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
 
-                {/* GRADUATION CAP (MORTARBOARD) - BBA Easy Notes Signature */}
+                {/* FESTIVE SANTA GRADUATION CAP (Temporary December look) */}
                 <path
                   d="M 95 32 L 140 46 L 95 60 L 50 46 Z"
                   stroke="#0F172A"
                   strokeWidth="2.8"
                   strokeLinejoin="round"
-                  fill="#1E3A8A"
+                  fill="#DC2626"
                 />
                 <path
                   d="M 70 54 L 70 68 C 70 78, 120 78, 120 68 L 120 54"
                   stroke="#0F172A"
                   strokeWidth="2.6"
                   strokeLinejoin="round"
-                  fill="#172554"
+                  fill="#FFFFFF"
                 />
-                <circle cx="95" cy="46" r="3" fill="#F59E0B" />
+                <circle cx="95" cy="46" r="3.2" fill="#FACC15" />
                 <path
                   d="M 95 46 C 80 46, 58 52, 52 66 L 50 80"
                   stroke="#F59E0B"

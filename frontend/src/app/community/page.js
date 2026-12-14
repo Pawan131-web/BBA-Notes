@@ -30,7 +30,7 @@ export default async function CommunityPage() {
   }
 
   return (
-    <main className="w-full min-h-[85vh] bg-white flex flex-col justify-center">
+    <main className="relative overflow-hidden w-full min-h-[85vh] bg-gradient-to-b from-[#0b1b34] via-[#173660] to-[#254e82] flex flex-col justify-center">
       <CommunityClient />
     </main>
   );

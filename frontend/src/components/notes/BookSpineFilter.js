@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SnowCap, FrostedGlassOverlay } from "@/components/fx";
 import { SUBJECT_DOMAINS } from "@/constants/domains";
 import { UNIVERSITIES } from "@/constants/universities";
 
@@ -106,7 +107,10 @@ export default function BookSpineFilter({
   return (
     <aside className="w-full lg:w-[350px] xl:w-[370px] shrink-0 lg:sticky lg:top-20 self-start">
       {/* UNIFIED FILTER CARD: UNIVERSITIES, SEMESTERS & SUBJECT DOMAINS */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs transition-all duration-300 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto lg:overflow-x-hidden overscroll-contain [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-slate-300/80 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">
+      <div className="relative rounded-3xl overflow-hidden">
+        <SnowCap variant="card" className="z-20" />
+        <div className="relative overflow-hidden bg-gradient-to-b from-slate-200/85 via-slate-100/55 to-white rounded-3xl border border-sky-200/80 p-5 sm:p-6 shadow-xs transition-all duration-300 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto lg:overflow-x-hidden overscroll-contain [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-300/80 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">
+          <FrostedGlassOverlay intensity="medium" surface="light" />
         {/* Card Header */}
         <div className="pb-3.5 mb-3.5 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -830,6 +834,7 @@ export default function BookSpineFilter({
 
         {/* Book Shelf Base Line */}
         <div className="h-2 w-full bg-slate-800 rounded-full mt-5 shadow-xs" />
+        </div>
       </div>
     </aside>
   );

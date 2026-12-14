@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import NoticeBoardFeed from "./NoticeBoardFeed";
 import { getNotices, getSettings } from "@/lib/api";
+import { SnowCap, SantaGiftsShowcase } from "@/components/fx";
 
 export default function FloatingNoticeBoard() {
   const pathname = usePathname();
@@ -192,12 +193,14 @@ export default function FloatingNoticeBoard() {
       )}
 
       {/* Outer Shell styled after LinkedIn Messaging Dock */}
+      <SantaGiftsShowcase className="absolute bottom-full -mb-[3px] right-4 z-50" />
+      <SnowCap variant="dock" />
       <div className="w-full h-full bg-white rounded-t-2xl shadow-[0_-8px_32px_rgba(15,23,42,0.14)] border border-slate-200/90 flex flex-col overflow-hidden">
         
         {/* ==================== DOCK HEADER BAR ==================== */}
         <div
           onClick={toggleOpen}
-          className="h-[50px] sm:h-[52px] px-3 sm:px-3.5 bg-white border-b border-slate-100 flex items-center justify-between cursor-pointer hover:bg-slate-50/70 transition-colors shrink-0"
+          className="h-[50px] sm:h-[52px] px-3 sm:px-3.5 border-b border-slate-200/80 flex items-center justify-between cursor-pointer transition-colors shrink-0 bg-slate-200/90 hover:bg-slate-200"
         >
           {/* Left: Avatar with Active Status Dot & Title */}
           <div className="flex items-center gap-2.5 min-w-0">

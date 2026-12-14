@@ -7,6 +7,7 @@ import { SUBJECT_DOMAINS } from "@/constants/domains";
 import { UNIVERSITIES } from "@/constants/universities";
 import BookSpineFilter from "@/components/notes/BookSpineFilter";
 import NotesCard from "@/components/notes/NotesCard";
+import { FrostedGlassOverlay } from "@/components/fx";
 import ErrorState from "@/components/ErrorState";
 import EmptyState from "@/components/EmptyState";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
@@ -424,11 +425,16 @@ export default function NotesLibraryClient({ universityCounts = {} }) {
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
                   {subjects.map((subject, idx) => (
-                    <NotesCard
+                    <div
                       key={subject.id ?? subject.slug}
-                      subject={subject}
-                      priority={idx < 3}
-                    />
+                      className="relative overflow-hidden rounded-xl"
+                    >
+                      <NotesCard
+                        subject={subject}
+                        priority={idx < 3}
+                      />
+                      <FrostedGlassOverlay intensity="medium" className="z-20" />
+                    </div>
                   ))}
                 </div>
 

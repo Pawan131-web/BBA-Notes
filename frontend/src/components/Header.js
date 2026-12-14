@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import AuthModal from "@/components/AuthModal";
 import { getSettings } from "@/lib/api";
 import { DEFAULT_PAGE_FLAGS } from "@/constants/launch";
+import { LogoSnowCap, FrostedBrandName, FrostedGlassOverlay } from "@/components/fx";
 
 // Top navigation items: Resources is a direct link; Community included
 const HEADER_NAV_LINKS = [
@@ -158,12 +159,16 @@ export default function Header() {
         className={`sticky top-0 z-40 transition-all duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"
           } ${isHeroStyle
             ? isScrolled
-              ? "bg-slate-950/85 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-white"
+              ? "bg-[#071529]/85 backdrop-blur-xl border-b border-sky-200/30 shadow-[0_10px_30px_rgba(56,189,248,0.16)] text-white"
               : "bg-transparent border-b-0 shadow-none text-white"
-            : "bg-white/95 backdrop-blur-xl border-b border-border text-text-main shadow-xs"
+            : "bg-sky-50/90 backdrop-blur-xl border-b border-sky-200/80 text-text-main shadow-[0_6px_22px_rgba(125,211,252,0.22)]"
           }`}
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <FrostedGlassOverlay
+          intensity="medium"
+          surface={isHeroStyle ? "dark" : "light"}
+        />
+        <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-[58px] sm:h-[66px] gap-2 lg:gap-4">
 
             {/* 1. Left: Logo + Brand Name */}
@@ -171,20 +176,18 @@ export default function Header() {
               href="/"
               className="flex items-center gap-2.5 sm:gap-3 shrink-0 py-1 group"
             >
-              <Image
-                src="/bbaeasynoteslogo.png"
-                alt="BBA Easy Notes"
-                width={120}
-                height={60}
-                className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105"
-                priority
-              />
-              <span
-                className={`font-bold text-[17px] sm:text-[19px] tracking-tight leading-none transition-colors duration-200 ${isHeroStyle ? "text-white" : "text-slate-900"
-                  }`}
-              >
-                BBA <span className={isHeroStyle ? "text-white/90" : "text-slate-700"}>Easy Notes</span>
+              <span className="relative inline-flex items-center">
+                <LogoSnowCap className="absolute -top-0.5 left-1/2 -translate-x-1/2 z-10" />
+                <Image
+                  src="/bbaeasynoteslogo.png"
+                  alt="BBA Easy Notes"
+                  width={120}
+                  height={60}
+                  className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-[0_0_8px_rgba(186,230,253,0.45)]"
+                  priority
+                />
               </span>
+              <FrostedBrandName isHeroStyle={isHeroStyle} />
             </Link>
 
             {/* 2. Center: Desktop Navigation (Zero overflow at 1280 & 1024, collapses gracefully on <= 1023px) */}
@@ -281,11 +284,9 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => handleOpenAuth("signup")}
-                className={`hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2 text-[14px] font-bold rounded-full transition-all cursor-pointer shadow-sm active:scale-95 ${isHeroStyle
-                  ? "text-slate-950 bg-white hover:bg-white/95 border border-white/80 shadow-[inset_0_1.5px_1px_rgba(255,255,255,1),inset_0_-1px_1px_rgba(0,0,0,0.1),0_4px_14px_rgba(0,0,0,0.25)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,1),0_6px_20px_rgba(255,255,255,0.4)] hover:scale-105"
-                  : "text-white bg-navy hover:bg-navy-dark"
-                  }`}
+                className="relative overflow-hidden hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2 text-[14px] font-bold rounded-full transition-all cursor-pointer shadow-sm active:scale-95 winter-frost-solid-btn hover:scale-105"
               >
+                <FrostedGlassOverlay intensity="medium" surface="light" />
                 Sign up
               </button>
 

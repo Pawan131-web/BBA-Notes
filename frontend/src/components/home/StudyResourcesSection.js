@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { SnowCap, FrostedGlassOverlay } from "@/components/fx";
 
 const STUDY_RESOURCES_DATA = [
   {
@@ -358,7 +359,9 @@ export default function StudyResourcesSection({ content }) {
             />
 
             {/* 3. Center Active Slide Card */}
-            <div className="relative z-10 w-[310px] sm:w-[440px] md:w-[520px] lg:w-[580px] xl:w-[630px] 2xl:w-[670px] h-[390px] sm:h-[420px] md:h-[442px] lg:h-[458px] rounded-[24px] sm:rounded-[30px] bg-white border border-white/95 shadow-[0_18px_45px_rgba(20,30,70,0.12)] overflow-hidden shrink-0">
+            <div className="relative z-10 w-[310px] sm:w-[440px] md:w-[520px] lg:w-[580px] xl:w-[630px] 2xl:w-[670px] h-[390px] sm:h-[420px] md:h-[442px] lg:h-[458px] rounded-[24px] sm:rounded-[30px] bg-gradient-to-b from-slate-200/90 via-slate-100/85 to-white border border-slate-300/80 shadow-[0_18px_45px_rgba(20,30,70,0.12)] overflow-hidden shrink-0">
+              <SnowCap variant="card" />
+              <FrostedGlassOverlay intensity="medium" surface="light" />
               {/* Left Connector Node */}
               <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-xs border border-slate-200/80 z-30 pointer-events-none" />
 

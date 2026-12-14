@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import MaintenanceScreen from "@/components/MaintenanceScreen";
 import SiteNoticeModal from "@/components/SiteNoticeModal";
+import { Snowfall } from "@/components/fx";
 
 /**
  * Checks if current pathname is a dedicated distraction-free reader page:
@@ -75,6 +76,7 @@ export default function PublicShell({
 
   return (
     <>
+      <Snowfall />
       <AnalyticsTracker />
       <SiteNoticeModal />
       {announcementBar}

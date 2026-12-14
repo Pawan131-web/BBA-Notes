@@ -1,5 +1,7 @@
 "use client";
 
+import { FrostedGlassOverlay } from "@/components/fx";
+
 export default function PracticeTestsSection({ content }) {
   const sectionTitle = content?.title || "Practice tests";
   const badge = content?.badge || "Coming soon";
@@ -73,7 +75,8 @@ export default function PracticeTestsSection({ content }) {
 
           {/* Right Column: Quiz Preview Mockup Card */}
           <div className="lg:col-span-6">
-            <div className="bg-white text-text-main rounded-2xl shadow-xl p-5 sm:p-6 border border-white/20">
+            <div className="relative overflow-hidden bg-white text-text-main rounded-2xl shadow-xl p-5 sm:p-6 border border-sky-200/70">
+              <FrostedGlassOverlay intensity="medium" surface="light" />
               {/* Quiz Card Header */}
               <div className="flex items-center justify-between pb-4 border-b border-border text-xs sm:text-sm">
                 <span className="font-semibold text-text-muted">

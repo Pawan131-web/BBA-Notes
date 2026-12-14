@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SnowCap, FrostedGlassOverlay } from "@/components/fx";
 import Link from "next/link";
 import { BBA_AT_A_GLANCE } from "@/data/homeData";
 
@@ -86,6 +87,7 @@ export default function BbaGlanceSection({ content }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Rounded Hero Banner Container with Soft Gradient */}
         <div className="relative overflow-hidden rounded-3xl sm:rounded-[36px] bg-gradient-to-r from-[#EBF3FF] via-[#E6F0FD] to-[#DFEBFC] border border-[#D3E3F8]/80 shadow-xl shadow-blue-500/5 p-6 sm:p-8 lg:p-10 xl:p-12">
+          <FrostedGlassOverlay intensity="medium" surface="light" />
           
           {/* Background Decorative Element 1: Dark Navy Organic Corner Waves */}
           <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#0B1E48] pointer-events-none opacity-95 hidden sm:block" />
@@ -143,6 +145,7 @@ export default function BbaGlanceSection({ content }) {
             {/* ==================== CENTER COLUMN: 3D HERO ILLUSTRATION ==================== */}
             <div className="lg:col-span-4 flex items-center justify-center relative my-4 lg:my-0">
               <div className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[979/837] hover:scale-105 transition-transform duration-500 ease-out">
+                <SnowCap variant="cap" />
                 <Image
                   src={imageSrc}
                   alt="BBA Books, Graduation Cap & Academic Growth"
@@ -156,7 +159,8 @@ export default function BbaGlanceSection({ content }) {
 
             {/* ==================== RIGHT COLUMN: FLOATING WHITE INFO CARD ==================== */}
             <div className="lg:col-span-4">
-              <div className="relative z-10 bg-white rounded-3xl sm:rounded-[32px] p-5 sm:p-6 lg:p-7 shadow-xl shadow-blue-900/5 border border-slate-100">
+              <div className="relative overflow-hidden z-10 bg-white rounded-3xl sm:rounded-[32px] p-5 sm:p-6 lg:p-7 shadow-xl shadow-blue-900/5 border border-sky-200/60">
+                <FrostedGlassOverlay intensity="medium" surface="light" />
                 {items.map((item, index) => {
                   const isLast = index === items.length - 1;
                   return (

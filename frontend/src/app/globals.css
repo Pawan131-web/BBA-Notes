@@ -666,3 +666,50 @@ body {
 .animate-card-slide-in-left {
   animation: cardSlideInLeft 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
+
+/* Temporary December Winter Frost */
+.winter-frost-btn {
+  border-color: rgba(186, 230, 253, 0.78) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(224, 242, 254, 0.34) 0%,
+    rgba(186, 230, 253, 0.16) 55%,
+    rgba(125, 211, 252, 0.1) 100%
+  ) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 6px rgba(125, 211, 252, 0.42),
+    0 6px 20px rgba(15, 23, 42, 0.4),
+    0 0 18px rgba(186, 230, 253, 0.28) !important;
+}
+
+.winter-frost-btn:hover {
+  border-color: rgba(224, 242, 254, 0.95) !important;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 1),
+    inset 0 -2px 8px rgba(125, 211, 252, 0.58),
+    0 10px 26px rgba(15, 23, 42, 0.48),
+    0 0 26px rgba(186, 230, 253, 0.45) !important;
+}
+
+.winter-frost-solid-btn {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f0f9ff 62%,
+    #dbeafe 100%
+  ) !important;
+  border: 1px solid rgba(147, 197, 253, 0.9) !important;
+  color: #0c192c !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(147, 197, 253, 0.5),
+    0 4px 16px rgba(186, 230, 253, 0.38) !important;
+}
+
+.winter-frost-solid-btn:hover {
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(96, 165, 250, 0.55),
+    0 6px 22px rgba(186, 230, 253, 0.55) !important;
+}
