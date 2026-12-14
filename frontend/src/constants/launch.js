@@ -4,7 +4,7 @@
 
 export const DEFAULT_PAGE_FLAGS = {
   community: true,
-  support: false,
+  support: true,
   results: true,
   noticeBoard: true,
 };

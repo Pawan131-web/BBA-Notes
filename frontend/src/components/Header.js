@@ -54,7 +54,6 @@ export default function Header() {
   const visibleNavLinks = HEADER_NAV_LINKS.filter((link) => {
     if (link.navId && hiddenNav.includes(link.navId)) return false;
     if (link.href === "/community" && pageFlags.community === false) return false;
-    if (link.href === "/support" && pageFlags.support === false) return false;
     if (link.href === "/results" && pageFlags.results === false) return false;
     return true;
   });
@@ -271,29 +270,27 @@ export default function Header() {
                 </Link>
               )}
 
-              {/* Support Us Heart Icon Button with gentle heartbeat animation */}
-              {pageFlags.support !== false && !hiddenNav.includes("support") && (
-                <Link
-                  href="/support"
-                  className={`inline-flex items-center justify-center p-2 rounded-full transition-colors group relative ${isHeroStyle
-                    ? "text-white/80 hover:text-white hover:bg-white/10"
-                    : "text-text-main hover:text-rose-600 hover:bg-rose-50"
+              {/* Support Us Heart Icon Button with gentle heartbeat animation (always enabled until admin panel redesign) */}
+              <Link
+                href="/support"
+                className={`inline-flex items-center justify-center p-2 rounded-full transition-colors group relative ${isHeroStyle
+                  ? "text-white/80 hover:text-white hover:bg-white/10"
+                  : "text-text-main hover:text-rose-600 hover:bg-rose-50"
+                  }`}
+                aria-label="Support us"
+                title="Support us"
+              >
+                <svg
+                  className={`w-5 h-5 fx-heartbeat transition-colors ${isHeroStyle
+                    ? "text-rose-400 group-hover:text-rose-300"
+                    : "text-rose-500 group-hover:text-rose-600"
                     }`}
-                  aria-label="Support us"
-                  title="Support us"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
                 >
-                  <svg
-                    className={`w-5 h-5 fx-heartbeat transition-colors ${isHeroStyle
-                      ? "text-rose-400 group-hover:text-rose-300"
-                      : "text-rose-500 group-hover:text-rose-600"
-                      }`}
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
-                  </svg>
-                </Link>
-              )}
+                  <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                </svg>
+              </Link>
 
               {/* Log in Button */}
               <button
@@ -360,27 +357,25 @@ export default function Header() {
               </Link>
             )}
 
-            {/* Support Us row in mobile menu */}
-            {pageFlags.support !== false && !hiddenNav.includes("support") && (
-              <Link
-                href="/support"
-                className={`flex items-center justify-between px-3 py-2 rounded-xl transition-colors font-medium text-[15px] ${isHeroStyle
-                  ? "text-rose-300 hover:bg-white/10"
-                  : "bg-rose-50/70 text-rose-700 hover:bg-rose-100/70"
-                  }`}
-                onClick={() => setMobileOpen(false)}
-              >
-                <div className="flex items-center gap-2.5">
-                  <svg className="w-4 h-4 text-rose-500 fx-heartbeat" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
-                  </svg>
-                  <span>Support us</span>
-                </div>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-200/60 text-rose-800">
-                  Help us grow
-                </span>
-              </Link>
-            )}
+            {/* Support Us row in mobile menu (always enabled until admin panel redesign) */}
+            <Link
+              href="/support"
+              className={`flex items-center justify-between px-3 py-2 rounded-xl transition-colors font-medium text-[15px] ${isHeroStyle
+                ? "text-rose-300 hover:bg-white/10"
+                : "bg-rose-50/70 text-rose-700 hover:bg-rose-100/70"
+                }`}
+              onClick={() => setMobileOpen(false)}
+            >
+              <div className="flex items-center gap-2.5">
+                <svg className="w-4 h-4 text-rose-500 fx-heartbeat" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                </svg>
+                <span>Support us</span>
+              </div>
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-200/60 text-rose-800">
+                Help us grow
+              </span>
+            </Link>
 
             {visibleNavLinks.map((link) => {
               const isActive = checkIsActive(link.href);
