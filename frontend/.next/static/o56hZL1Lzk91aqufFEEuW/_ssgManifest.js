@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fresources\u002Fpast-questions\u002F[university]\u002F[semester]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

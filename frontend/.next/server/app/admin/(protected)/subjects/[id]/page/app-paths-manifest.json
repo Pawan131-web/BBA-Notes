@@ -1,0 +1,3 @@
+{
+  "/admin/(protected)/subjects/[id]/page": "app/admin/(protected)/subjects/[id]/page.js"
+}
