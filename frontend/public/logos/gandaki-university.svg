@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#0F294A" stroke="#0284C7" stroke-width="4" />
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65" />
+  <!-- Himalayan Mountain Silhouette -->
+  <path d="M22 72 L44 40 L58 58 L74 34 L98 72 Z" fill="#1E40AF" opacity="0.85" />
+  <path d="M44 40 L51 49 L44 47 L38 50 Z" fill="#E0F2FE" />
+  <path d="M74 34 L82 47 L74 44 L66 47 Z" fill="#FFFFFF" />
+  <!-- Open Book Accent -->
+  <path d="M32 76 Q46 70 60 77 Q74 70 88 76 L88 86 Q74 80 60 87 Q46 80 32 86 Z" fill="#FACC15" />
+  <text x="60" y="103" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">GU</text>
+</svg>

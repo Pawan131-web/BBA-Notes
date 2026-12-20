@@ -12,7 +12,7 @@ export function normalizeSubjectSlug(slug) {
     .trim()
     .toLowerCase()
     .replace(
-      /^(tu|pu|ku|purbanchal|tribhuvan-university|pokhara-university|kathmandu-university|purbanchal-university)-/,
+      /^(tu|pu|ku|purbanchal|gu|gandaki|tribhuvan-university|pokhara-university|kathmandu-university|purbanchal-university|gandaki-university)-/,
       "",
     );
 }

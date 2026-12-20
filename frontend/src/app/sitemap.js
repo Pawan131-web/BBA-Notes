@@ -86,6 +86,7 @@ export default async function sitemap() {
     { slug: "pokhara-university", route: "pu" },
     { slug: "kathmandu-university", route: "ku" },
     { slug: "purbanchal-university", route: "purbanchal" },
+    { slug: "gandaki-university", route: "gu" },
   ];
 
   try {

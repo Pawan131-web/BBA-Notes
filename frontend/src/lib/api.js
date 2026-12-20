@@ -495,6 +495,9 @@ const PAPERS_UNI_SLUG_MAP = {
   purbanchal: "purbanchal-university",
   "pu-east": "purbanchal-university",
   "purbanchal-university": "purbanchal-university",
+  gu: "gandaki-university",
+  gandaki: "gandaki-university",
+  "gandaki-university": "gandaki-university",
 };
 
 /**

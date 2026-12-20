@@ -59,11 +59,11 @@ export const DEFAULT_STUDY_RESOURCES_CONTENT = {
       headline: "Syllabus & Schemes",
       subhead: "Official University Course Outlines",
       quote:
-        "Complete semester-wise course outlines, credit hour distributions, marking schemes, and subject objectives across TU, PU, KU, and PoU.",
+        "Complete semester-wise course outlines, credit hour distributions, marking schemes, and subject objectives across TU, PU, KU, PoU, and GU.",
       badges: ["All 8 Semesters", "Official Course Outlines", "Marking Schemes"],
       image: "/real-syllabus.jpg",
       imageBadgeTitle: "Syllabus Archive",
-      imageBadgeSubtitle: "4 Universities Covered",
+      imageBadgeSubtitle: "5 Universities Covered",
       href: "/resources?type=syllabus",
       cta: "Explore Syllabus",
     },

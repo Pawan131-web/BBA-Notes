@@ -7,4 +7,5 @@ export const OFFICIAL_RESULT_LINKS = [
   { slug: "pokhara-university", url: "https://pu.edu.np/academics/exam/results/" },
   { slug: "kathmandu-university", url: "https://exam.ku.edu.np" },
   { slug: "purbanchal-university", url: "https://puexam.edu.np" },
+  { slug: "gandaki-university", url: "https://guexam.edu.np/" },
 ];

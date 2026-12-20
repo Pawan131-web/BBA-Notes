@@ -63,6 +63,21 @@ export const UNIVERSITIES = [
     heroBadge: "PuU",
     type: "University",
   },
+  {
+    name: "Gandaki University",
+    shortName: "GU",
+    slug: "gandaki-university",
+    logo: "/logos/gandaki-university.svg",
+    isRoundLogo: true,
+    image: "/universities/real-pu.jpg",
+    est: "Est. 2019",
+    description: "Est. 2019 · Pokhara, Gandaki",
+    carouselSubline: "Pokhara · Provincial Public University",
+    heroLabel: "Gandaki University (GU)",
+    heroShort: "GU (Gandaki)",
+    heroBadge: "GU",
+    type: "University",
+  },
 ];
 
 // Flagship constituent campuses shown alongside universities in the original marquee

@@ -9,6 +9,7 @@
     "start": "node src/server.js",
     "build": "prisma generate",
     "migrate:deploy": "prisma migrate deploy",
+    "sync-universities": "node scripts/syncUniversities.js",
     "create-admin": "node scripts/createAdmin.js",
     "prune-analytics": "node scripts/pruneAnalytics.js",
     "prune-audit": "node scripts/pruneAudit.js",

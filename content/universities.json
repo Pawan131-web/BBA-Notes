@@ -30,5 +30,13 @@
     "logoUrl": "/purbanchal-logo.png",
     "description": "University based in Biratnagar, Nepal, offering an eight-semester Bachelor of Business Administration (BBA) program under the Faculty of Management Studies.",
     "type": "university"
+  },
+  {
+    "name": "Gandaki University",
+    "shortName": "GU",
+    "slug": "gandaki-university",
+    "logoUrl": "/logos/gandaki-university.svg",
+    "description": "Provincial public university established in Pokhara, Gandaki Province, Nepal, offering a four-year, eight-semester Bachelor of Business Administration (BBA) program.",
+    "type": "university"
   }
 ]

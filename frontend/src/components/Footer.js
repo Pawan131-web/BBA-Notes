@@ -236,6 +236,7 @@ export default function Footer({ content }) {
           { name: "Pokhara University (PU)", href: "/notes?university=pokhara-university" },
           { name: "Kathmandu University (KU)", href: "/notes?university=kathmandu-university" },
           { name: "Purbanchal University (PU)", href: "/notes?university=purbanchal-university" },
+          { name: "Gandaki University (GU)", href: "/notes?university=gandaki-university" },
           { name: "BBA Colleges Directory", href: "/colleges" },
           { name: "Universities in Nepal", href: "/universities" },
         ];
