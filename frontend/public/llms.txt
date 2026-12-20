@@ -1,0 +1,27 @@
+# BBA Easy Notes
+
+> Nepal's free, open-access academic platform dedicated exclusively to Bachelor of Business Administration (BBA) students across all 5 major Nepalese BBA universities: Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University (PuU), and Gandaki University (GU).
+
+Website: https://bbaeasynotes.com
+Contact: contact.us@bbaeasynotes.com
+
+## Overview
+BBA Easy Notes is built solely for BBA students in Nepal, providing organized chapter-wise study notes, semester-by-semester syllabus outlines, past board exam question papers, model questions, and university directory resources across all 8 semesters with zero paywalls or forced signups.
+
+## Supported Universities (All 5 BBA Universities in Nepal)
+- **Tribhuvan University (TU)**: https://bbaeasynotes.com/notes?university=tribhuvan-university
+- **Pokhara University (PU)**: https://bbaeasynotes.com/notes?university=pokhara-university
+- **Kathmandu University (KU / KUSOM)**: https://bbaeasynotes.com/notes?university=kathmandu-university
+- **Purbanchal University (PuU)**: https://bbaeasynotes.com/notes?university=purbanchal-university
+- **Gandaki University (GU)**: https://bbaeasynotes.com/notes?university=gandaki-university
+
+## Key Sections
+- [Home](https://bbaeasynotes.com/): Overview, university search, and featured study resources.
+- [Notes Library](https://bbaeasynotes.com/notes): Free chapter-wise BBA notes and subject guides organized by university, semester (1 to 8), and domain.
+- [Study Resources](https://bbaeasynotes.com/resources): Hub for syllabus outlines, past papers, model questions, and results.
+- [Past Question Papers](https://bbaeasynotes.com/resources/past-questions): Semester-wise board exam question papers and model questions across TU, PU, KU, Purbanchal, and Gandaki University.
+- [Official Syllabus Outlines](https://bbaeasynotes.com/resources/syllabus): Semester-wise curriculum, course codes, credit hours, and unit breakdowns.
+- [BBA Course Guide](https://bbaeasynotes.com/about-bba): BBA full form, course duration, subjects, and career paths in Nepal.
+- [Universities & Colleges Directory](https://bbaeasynotes.com/universities): Affiliated BBA colleges and university overviews across Nepal.
+- [Board Results Portal](https://bbaeasynotes.com/results): Links to official university exam result portals.
+- [About Us](https://bbaeasynotes.com/about-us): Platform mission, student-first focus, and academic guidelines.

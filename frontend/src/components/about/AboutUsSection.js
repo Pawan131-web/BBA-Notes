@@ -9,8 +9,8 @@ export default function AboutUsSection({ content }) {
     {
       id: "creator-1",
       src: "/images/creator/creator-workspace.jpg",
-      alt: "Creator workspace with laptop, code editor, and fresh coffee",
-      caption: "Crafting the Platform · Late-Night Engineering",
+      alt: "Editorial desk with laptop and digital study guide",
+      caption: "Crafting the Platform · Careful Curation",
       span: "w-[320px] sm:w-[380px] lg:w-[420px] xl:w-[450px] h-[220px] sm:h-[260px] lg:h-[290px] xl:h-[310px]",
     },
     {
@@ -44,8 +44,8 @@ export default function AboutUsSection({ content }) {
     {
       id: "creator-6",
       src: "/images/creator/creator-code.jpg",
-      alt: "Developer writing Next.js and full-stack code",
-      caption: "High-Performance Web Tech",
+      alt: "Curated study platform layout and clean reading workspace",
+      caption: "Fast, Accessible Study Platform",
       span: "w-[175px] sm:w-[210px] lg:w-[230px] xl:w-[245px] h-[185px] sm:h-[220px] lg:h-[245px] xl:h-[265px] self-start",
     },
     {
@@ -68,7 +68,7 @@ export default function AboutUsSection({ content }) {
   const stats = [
     { number: "8", label: "Semesters Organized Clearly" },
     { number: "100%", label: "Free & Open Access for Students" },
-    { number: "1", label: "Solo Developer & Creator Vision" },
+    { number: "5", label: "Nepali BBA Universities Covered" },
     { number: "0", label: "Distracting Popups or Paid Paywalls" },
   ];
 
@@ -77,9 +77,9 @@ export default function AboutUsSection({ content }) {
     {
       icon: "/images/about/creator-pillar-1.svg",
       title: "Radical Student-First Focus",
-      subtitle: "Built by a Student for Students",
+      subtitle: "Built by Students for Students",
       description:
-        "Every semester outline, model answer, and study guide is hand-curated to bring clarity to exam preparation. We measure our impact solely by how much academic stress we remove.",
+        "Every semester outline, model answer, and study guide is carefully curated to bring clarity to exam preparation. We measure our impact solely by how much academic stress we remove.",
     },
     {
       icon: "/images/about/creator-pillar-2.svg",
@@ -91,16 +91,16 @@ export default function AboutUsSection({ content }) {
     {
       icon: "/images/about/creator-pillar-3.svg",
       title: "Curricular Rigor Across Nepal",
-      subtitle: "TU, PU, KU & Purbanchal Aligned",
+      subtitle: "TU, PU, KU, Purbanchal & GU Aligned",
       description:
         "Syllabus structures in Nepal differ markedly between universities. We map materials specifically to each university's grading schemes, question weights, and case study requirements.",
     },
     {
       icon: "/images/about/creator-pillar-4.svg",
-      title: "Independent Craftsmanship",
-      subtitle: "Engineered with Precision",
+      title: "Built for Speed & Reliability",
+      subtitle: "Accessible Anywhere in Nepal",
       description:
-        "Single-handedly designed and coded using Next.js, Tailwind CSS, and cloud architecture to ensure lightning-fast note loading, even on modest 3G/4G connections across Nepal.",
+        "Thoughtfully designed for fast, reliable note loading, even on mobile data and modest 3G/4G connections across Nepal.",
     },
   ];
 
@@ -149,7 +149,7 @@ export default function AboutUsSection({ content }) {
       summary:
         "By accessing BBA Easy Notes, creating an account, or submitting personal details, the user expressly agrees and consents to the platform utilizing their provided information as required for core site functionality, profile presentation, and service operations.",
       clauses: [
-        "The user explicitly authorizes BBA Easy Notes to store, process, and utilize provided user information—including full name, avatar/profile pictures, college or campus affiliation, semester level, university enrollment, bio, and study preferences—as needed to power user profiles, leaderboards, and personalized learning feeds.",
+        "The user explicitly authorizes BBA Easy Notes to store, process, and utilize provided user information (including full name, avatar/profile pictures, college or campus affiliation, semester level, university enrollment, bio, and study preferences) as needed to power user profiles, leaderboards, and personalized learning feeds.",
         "The user agrees that platform interactions such as study bookmarks, note ratings, uploaded notes, and public comments may be associated with their profile and displayed across relevant pages as deemed necessary by the site.",
         "The user confirms that all profile details provided are accurate and that the site reserves the right to use aggregate, anonymized usage insights to improve notes discovery and maintain system performance.",
       ],
@@ -269,19 +269,18 @@ export default function AboutUsSection({ content }) {
           {/* Three Clean Editorial Paragraphs on Creator, Origin & Vision */}
           <div className="mt-8 sm:mt-10 space-y-6 text-base sm:text-[17px] text-slate-600 leading-relaxed font-normal max-w-4xl">
             <p>
-              <strong>BBA Easy Notes</strong> was born from a simple yet urgent conviction: that access to world-class,
-              comprehensive management education in Nepal should never be gatekept by expensive coaching centers or lost in
-              faded photocopy stacks. As a student navigating the demanding Bachelor of Business Administration curriculum,
-              I observed firsthand the struggle my peers faced—inconsistent syllabi, messy notes filled with typos,
-              and outdated exam solutions scattered across unorganized Facebook groups and dusty campus corners.
+              <strong>BBA Easy Notes</strong> was born from a simple yet urgent conviction: that access to clear,
+              comprehensive BBA education resources in Nepal should never be gatekept by expensive coaching centers or lost in
+              faded photocopy stacks. Navigating the Bachelor of Business Administration curriculum across Nepal often meant
+              dealing with inconsistent syllabi, messy notes filled with typos, and outdated exam solutions scattered across
+              unorganized groups and dusty campus corners.
             </p>
 
             <p>
-              As a solo builder, student, and software craftsman, I set out to engineer a lasting solution. Combining a deep
-              passion for modern web architecture with rigorous academic curation, I spent hundreds of late nights mapping
-              every semester, reviewing core textbook concepts, and writing full-stack code to build this platform from the ground up.
-              Every line of code and every study resource here was created with one single objective: to give every Nepali student—whether
-              studying in the heart of Kathmandu, Pokhara, Biratnagar, or Chitwan—the exact clarity, confidence, and tools required to excel.
+              Built specifically as a dedicated home for BBA students across Nepal, this platform brings every semester,
+              syllabus outline, chapter concept, and past exam paper together in one clean space. Every study resource here
+              is curated with one objective: to give BBA students in Kathmandu, Pokhara, Biratnagar, Chitwan, and across
+              Nepal the clarity, confidence, and tools required to excel across TU, PU, KU, Purbanchal, and Gandaki University.
             </p>
 
             <p>

@@ -5,7 +5,7 @@ import { resolvePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/resources/syllabus", {
-    title: "BBA Syllabus Nepal — TU PU KU Purbanchal & Gandaki University",
+    title: "BBA Syllabus Nepal: TU, PU, KU, Purbanchal & Gandaki University",
     description:
       "Official BBA syllabus for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University, and Gandaki University (GU). Download BBA course outlines, credit hour structures, lecture schemes, and semester marking guides for all 8 semesters.",
   });

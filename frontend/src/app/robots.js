@@ -4,7 +4,21 @@ export default function robots() {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/llms.txt"],
+        disallow: ["/admin", "/admin/", "/api/"],
+      },
+      {
+        userAgent: [
+          "Googlebot",
+          "Google-Extended",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "PerplexityBot",
+          "ClaudeBot",
+          "Applebot-Extended",
+          "Bingbot",
+        ],
+        allow: ["/", "/llms.txt"],
         disallow: ["/admin", "/admin/", "/api/"],
       },
     ],

@@ -334,7 +334,7 @@ export const STUDENT_ROASTS = [
 export const COMMUNITY_SUPPORTERS = [
   { name: "Aarav Sharma", college: "Apex College", note: "BBA Easy Notes saved my 3rd semester Finance exam! Hot chiya on me.", tag: "Chiya Hero" },
   { name: "Sneha Shrestha", college: "Shanker Dev Campus", note: "Finally a website without annoying popup ads and scam links. Keep rocking!", tag: "Campus Legend" },
-  { name: "Rohan KC", college: "NCC", note: "The formula cheatsheets are pure gold. Proud to support Pawan and the team.", tag: "Noodle Patron" },
+  { name: "Rohan KC", college: "NCC", note: "The formula cheatsheets are pure gold. Proud to support the BBA Easy Notes team.", tag: "Noodle Patron" },
   { name: "Pooja Gurung", college: "Kathmandu Model College", note: "Downloaded past papers at 2 AM with zero server lag. Legend status!", tag: "Night Owl" },
   { name: "Bikash Thapa", college: "Prime College", note: "Noodle sponsor sent! Keep making life easy for TU students brother.", tag: "Semester Savior" },
   { name: "Anjali Adhikari", college: "SAIM College", note: "Cleanest educational site in Nepal. Much love from Pokhara!", tag: "Study Pioneer" },

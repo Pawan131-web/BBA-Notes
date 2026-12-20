@@ -5,9 +5,9 @@ import { resolvePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/resources/past-questions", {
-    title: "BBA Past Question Papers Nepal — TU PU KU Purbanchal & GU",
+    title: "BBA Past Question Papers Nepal: TU, PU, KU, Purbanchal & GU",
     description:
-      "Free BBA past question papers and model questions for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University, and Gandaki University (GU). Download BBA board exam papers organized by semester — Sem 1 to Sem 8.",
+      "Free BBA past question papers and model questions for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University, and Gandaki University (GU). Browse BBA board exam papers organized from Semester 1 to Semester 8.",
   });
 }
 

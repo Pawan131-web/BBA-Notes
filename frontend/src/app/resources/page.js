@@ -3,7 +3,7 @@ import { resolvePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/resources", {
-    title: "BBA Study Resources — Notes, Syllabus, Question Papers & Results",
+    title: "BBA Study Resources: Notes, Syllabus, Question Papers & Results",
     description:
       "Curated academic materials for BBA students across Nepal: chapter notes by subject, official syllabus outlines, previous board exam question papers, and university results.",
   });

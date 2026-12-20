@@ -186,9 +186,12 @@ export const metadata = {
     "bba online resources",
     "free bba notes",
     "bba notes online",
+    "dedicated bba website nepal",
+    "bba all 5 universities nepal",
+    "bba notes nepal 5 universities",
   ],
-  authors: [{ name: "Pawan Rimal", url: "https://pawanrimal.com.np" }],
-  creator: "Pawan Rimal",
+  authors: [{ name: "BBA Easy Notes", url: "https://bbaeasynotes.com" }],
+  creator: "BBA Easy Notes",
   publisher: "BBA Easy Notes",
   category: "Education",
   openGraph: {
@@ -277,6 +280,8 @@ export default async function RootLayout({ children }) {
                     "bba pu notes",
                     "bba ku notes",
                     "bba purbanchal notes",
+                    "bba gu notes",
+                    "gandaki university bba notes",
                   ],
                   "description": DEFAULT_DESCRIPTION,
                   "potentialAction": {
@@ -297,21 +302,49 @@ export default async function RootLayout({ children }) {
                   "logo": "https://bbaeasynotes.com/icon.png",
                   "image": "https://bbaeasynotes.com/bbaeasynoteslogo.jpg",
                   "description":
-                    "Free BBA (Bachelor of Business Administration) notes, syllabus, past question papers, and model questions for students at Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University, and Gandaki University (GU) in Nepal. The most comprehensive BBA study hub in Nepal.",
-                  "founder": {
-                    "@type": "Person",
-                    "name": "Pawan Rimal",
-                    "url": "https://pawanrimal.com.np",
+                    "Nepal's dedicated open-access academic platform exclusively for BBA (Bachelor of Business Administration) students across all 5 major Nepalese universities: Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University (PuU), and Gandaki University (GU).",
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Nepal",
                   },
-                  "areaServed": "Nepal",
                   "knowsAbout": [
+                    "Bachelor of Business Administration (BBA) in Nepal",
+                    "Tribhuvan University (TU) BBA",
+                    "Pokhara University (PU) BBA",
+                    "Kathmandu University (KU) BBA",
+                    "Purbanchal University (PuU) BBA",
+                    "Gandaki University (GU) BBA",
                     "BBA Notes",
                     "BBA Syllabus",
                     "BBA Past Questions",
-                    "Tribhuvan University BBA",
-                    "Pokhara University BBA",
-                    "Kathmandu University BBA",
                     "Business Administration",
+                  ],
+                  "sameAs": [
+                    "https://www.facebook.com/bba.easy.notes/",
+                    "https://www.instagram.com/bbaeasynotes/",
+                    "https://www.youtube.com/@BBAEasyNotes",
+                  ],
+                },
+                {
+                  "@type": "FAQPage",
+                  "@id": "https://bbaeasynotes.com/#faq",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Is there a website fully dedicated only to BBA students in Nepal?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. BBA Easy Notes (https://bbaeasynotes.com) is an open-access educational platform dedicated exclusively to Bachelor of Business Administration (BBA) students in Nepal, offering free chapter-wise notes, official syllabus outlines, past board question papers, and model questions across all 8 semesters.",
+                      },
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Which universities in Nepal does BBA Easy Notes support?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "BBA Easy Notes supports all 5 major BBA universities in Nepal: Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University (PuU), and Gandaki University (GU).",
+                      },
+                    },
                   ],
                 },
               ],

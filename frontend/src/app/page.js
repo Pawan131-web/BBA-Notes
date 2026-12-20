@@ -14,9 +14,9 @@ import { getMergedContent } from "@/lib/content";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/", {
-    absoluteTitle: "BBA Easy Notes — Free BBA Notes, Syllabus & Past Papers Nepal | TU PU KU GU",
+    absoluteTitle: "BBA Easy Notes: Free BBA Notes, Syllabus & Past Papers in Nepal | TU PU KU PuU GU",
     description:
-      "Free BBA notes, syllabus, and past question papers for TU, PU, KU, Purbanchal & Gandaki University students in Nepal. BBA (Bachelor of Business Administration) chapter-wise notes, model questions, and exam prep — all free in one place.",
+      "Nepal's dedicated platform exclusively for BBA students, supporting all 5 major universities: Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University, and Gandaki University (GU). Free chapter-wise notes, syllabus, model questions, and past papers in one place.",
   });
 }
 

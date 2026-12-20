@@ -6,7 +6,7 @@ export async function generateMetadata() {
   return resolvePageMetadata("/about-us", {
     title: "About Us & Vision",
     description:
-      "Discover the origin story, creator vision, and governance policies of BBA Easy Notes, Nepal's student-first management learning sanctuary.",
+      "Learn about the mission, student-first vision, and academic standards of BBA Easy Notes, Nepal's dedicated learning platform for BBA students.",
   });
 }
 

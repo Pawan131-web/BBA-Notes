@@ -271,21 +271,21 @@ export const DEFAULT_BEFORE_YOU_START_CONTENT = {
 };
 
 export const DEFAULT_ABOUT_CONTENT = {
-  heading: "Built by a Student, for BBA Students Across Nepal",
-  subheading: "No paywalls. No forced logins. Just pure, clean study notes and board solutions.",
+  heading: "Built by Students, for BBA Students Across Nepal",
+  subheading: "No paywalls. No forced logins. Pure, clean study notes and past board solutions across all 5 BBA universities.",
   stats: [
     { number: "8", label: "Semesters Organized Clearly" },
     { number: "100%", label: "Free & Open Access for Students" },
-    { number: "1", label: "Solo Developer & Creator Vision" },
+    { number: "5", label: "Nepali BBA Universities Covered" },
     { number: "0", label: "Distracting Popups or Paid Paywalls" },
   ],
   philosophies: [
     {
       icon: "/images/about/creator-pillar-1.svg",
       title: "Radical Student-First Focus",
-      subtitle: "Built by a Student for Students",
+      subtitle: "Built by Students for Students",
       description:
-        "Every semester outline, model answer, and study guide is hand-curated to bring clarity to exam preparation. We measure our impact solely by how much academic stress we remove.",
+        "Every semester outline, model answer, and study guide is carefully curated to bring clarity to exam preparation. We measure our impact solely by how much academic stress we remove.",
     },
     {
       icon: "/images/about/creator-pillar-2.svg",
@@ -297,16 +297,16 @@ export const DEFAULT_ABOUT_CONTENT = {
     {
       icon: "/images/about/creator-pillar-3.svg",
       title: "Curricular Rigor Across Nepal",
-      subtitle: "TU, PU, KU & Purbanchal Aligned",
+      subtitle: "TU, PU, KU, Purbanchal & GU Aligned",
       description:
         "Syllabus structures in Nepal differ markedly between universities. We map materials specifically to each university's grading schemes, question weights, and case study requirements.",
     },
     {
       icon: "/images/about/creator-pillar-4.svg",
-      title: "Independent Craftsmanship",
-      subtitle: "Engineered with Precision",
+      title: "Built for Speed & Reliability",
+      subtitle: "Accessible Anywhere in Nepal",
       description:
-        "Single-handedly designed and coded using Next.js, Tailwind CSS, and cloud architecture to ensure lightning-fast note loading, even on modest 3G/4G connections across Nepal.",
+        "Thoughtfully designed for fast, reliable note loading, even on mobile data and modest 3G/4G connections across Nepal.",
     },
   ],
   policies: [
@@ -353,7 +353,7 @@ export const DEFAULT_ABOUT_CONTENT = {
       summary:
         "By accessing BBA Easy Notes, creating an account, or submitting personal details, the user expressly agrees and consents to the platform utilizing their provided information as required for core site functionality, profile presentation, and service operations.",
       clauses: [
-        "The user explicitly authorizes BBA Easy Notes to store, process, and utilize provided user information—including full name, avatar/profile pictures, college or campus affiliation, semester level, university enrollment, bio, and study preferences—as needed to power user profiles, leaderboards, and personalized learning feeds.",
+        "The user explicitly authorizes BBA Easy Notes to store, process, and utilize provided user information (including full name, avatar/profile pictures, college or campus affiliation, semester level, university enrollment, bio, and study preferences) as needed to power user profiles, leaderboards, and personalized learning feeds.",
         "The user agrees that platform interactions such as study bookmarks, note ratings, uploaded notes, and public comments may be associated with their profile and displayed across relevant pages as deemed necessary by the site.",
         "The user confirms that all profile details provided are accurate and that the site reserves the right to use aggregate, anonymized usage insights to improve notes discovery and maintain system performance.",
       ],
@@ -412,12 +412,12 @@ export const DEFAULT_PRACTICE_TESTS_CONTENT = {
 
 export const DEFAULT_FOOTER_CONTENT = {
   mission:
-    "From syllabus outlines to unit-by-unit concept breakdowns and past board papers. BBA Easy Notes is crafted to give every BBA student in Nepal the cleanest, most accessible study sanctuary.",
+    "Dedicated exclusively to BBA students across Nepal (TU, PU, KU, Purbanchal, and Gandaki University), with free chapter-wise notes, official syllabus outlines, and past board papers.",
   locationLines: [
     "Bagbazar & Putalisadak, Kathmandu",
     "Bagmati Province, Nepal",
   ],
-  phone: "(+977) 980-0000000",
+  phone: "",
   linkGroups: [
     {
       title: "STUDY",

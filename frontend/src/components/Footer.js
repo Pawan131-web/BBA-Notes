@@ -257,12 +257,17 @@ export default function Footer({ content }) {
 
   const mission =
     content?.mission ||
-    "From syllabus outlines to unit-by-unit concept breakdowns and past board papers. BBA Easy Notes is crafted to give every BBA student in Nepal the cleanest, most accessible study sanctuary.";
+    "Dedicated exclusively to BBA students across Nepal (TU, PU, KU, Purbanchal, and Gandaki University), with free chapter-wise notes, official syllabus outlines, and past board papers.";
   const locationLines =
     Array.isArray(content?.locationLines) && content.locationLines.length > 0
       ? content.locationLines
       : ["Bagbazar & Putalisadak, Kathmandu", "Bagmati Province, Nepal"];
-  const phone = content?.phone || "(+977) 980-0000000";
+  const phone =
+    typeof content?.phone === "string" &&
+    content.phone.trim() &&
+    !content.phone.includes("980-0000000")
+      ? content.phone.trim()
+      : "";
 
   const instagramUrl = contact.instagramUrl || DEFAULT_CONTACT.instagramUrl || "https://www.instagram.com/bbaeasynotes/";
   const facebookUrl = contact.facebookUrl || DEFAULT_CONTACT.facebookUrl || "https://www.facebook.com/bba.easy.notes/";
@@ -376,9 +381,11 @@ export default function Footer({ content }) {
                     {contact?.secondaryEmail && contact.secondaryEmail !== "contact.us@bbaeasynotes.com" ? contact.secondaryEmail : "bbaeasynotess@gmail.com"}
                   </a>
                 </p>
-                <p className="text-slate-400">
-                  {phone}
-                </p>
+                {phone && (
+                  <p className="text-slate-400">
+                    {phone}
+                  </p>
+                )}
               </div>
 
             </div>
