@@ -1,0 +1,3 @@
+module.exports=[52093,a=>{"use strict";var b=a.i(18332);a.s(["default",0,function(){return(0,b.jsx)("div",{className:"bg-white min-h-screen py-10 sm:py-14 animate-pulse",children:(0,b.jsxs)("div",{className:"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4",children:[(0,b.jsx)("div",{className:"h-6 bg-slate-100 rounded w-48"}),(0,b.jsx)("div",{className:"h-8 bg-slate-100 rounded w-96 max-w-full"}),(0,b.jsx)("div",{className:"h-96 bg-white rounded-2xl border border-slate-200/80 mt-6"})]})})}])},58658,function(a){a.n(a.i(52093))}];
+
+//# sourceMappingURL=1oju_src_app_resources_past-questions_%5Buniversity%5D_%5Bsemester%5D_loading_0rzv4p5bjntg8.js.map

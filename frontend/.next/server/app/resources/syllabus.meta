@@ -1,0 +1,40 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/resources/layout,_N_T_/resources/syllabus/layout,_N_T_/resources/syllabus/page,_N_T_/resources/syllabus"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/resources/syllabus/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/06495a21b385f6256a66f8d8298be02c494b3f1fdd04a476bac458ba2500661f/$/resources/syllabus",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/resources/syllabus/page"
+    },
+    "isFallback": false
+  }
+}

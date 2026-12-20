@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/about-bba/layout,_N_T_/about-bba/page,_N_T_/about-bba"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/about-bba/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/e5d2961e0e4f780d1236cc7fb0d9a4725fdfe697e358215a9b0beb7645e6f3cf/$/about-bba",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/about-bba/page"
+    },
+    "isFallback": false
+  }
+}

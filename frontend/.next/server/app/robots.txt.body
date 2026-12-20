@@ -1,0 +1,22 @@
+User-Agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-Agent: Googlebot
+User-Agent: Google-Extended
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: PerplexityBot
+User-Agent: ClaudeBot
+User-Agent: Applebot-Extended
+User-Agent: Bingbot
+Allow: /
+Allow: /llms.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://bbaeasynotes.com/sitemap.xml

@@ -1,0 +1,50 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/resources/layout,_N_T_/resources/past-questions/layout,_N_T_/resources/past-questions/[university]/layout,_N_T_/resources/past-questions/[university]/[semester]/layout,_N_T_/resources/past-questions/[university]/[semester]/page,_N_T_/resources/past-questions/tu/semester-1"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/resources/past-questions/$d$university/$d$semester/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 96,
+                    "slots": {
+                      "children": {
+                        "hints": 160,
+                        "slots": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/36d28f867535c3a26791b55a7c9f7576745c5d17cf712bf653c5978ca32bc7e8/$/resources/past-questions/tu/semester-1",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/resources/past-questions/[university]/[semester]/page"
+    },
+    "isFallback": false
+  }
+}

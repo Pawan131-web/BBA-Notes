@@ -1,0 +1,41 @@
+{
+  "status": 404,
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dev/layout,_N_T_/dev/notes-test/layout,_N_T_/dev/notes-test/page,_N_T_/dev/notes-test"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/dev/notes-test/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/f71cf354e0520c4bb0f61d554815fdb562303220c4d47f2f610d66579385329b/$/dev/notes-test",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/dev/notes-test/page"
+    },
+    "isFallback": false
+  }
+}
