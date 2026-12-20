@@ -7,7 +7,7 @@ import { POPULAR_SUBJECTS, BBA_AT_A_GLANCE, BEFORE_YOU_START_FAQS } from "@/data
 export const DEFAULT_HERO_CONTENT = {
   title: "Everything You Need to Ace BBA, in One Place",
   subtitle:
-    "Syllabus outlines, chapter notes, past questions, and model papers organized for TU, PU, KU, and Purbanchal University.",
+    "Syllabus outlines, chapter notes, past questions, and model papers organized for TU, PU, KU, Purbanchal, and Gandaki University.",
   popularSubjects: [
     { label: "Financial Accounting", href: "/notes?search=Financial+Accounting" },
     { label: "Principles of Management", href: "/notes?search=Principles+of+Management" },
@@ -36,7 +36,7 @@ export const DEFAULT_HERO_CONTENT = {
     {
       id: "colleges",
       title: "Top Business Colleges",
-      description: "Explore TU, PU, KU, and Purbanchal university BBA programs and study guides.",
+      description: "Explore TU, PU, KU, Purbanchal, and Gandaki university BBA programs and study guides.",
       image: "/bba-careers.jpg",
     },
     {
@@ -186,7 +186,7 @@ export const DEFAULT_BEFORE_YOU_START_CONTENT = {
       badgeColor: "bg-amber-100/90 text-amber-900 border-amber-300",
       title: "Everything BBA Under One Roof",
       description: "Curated semester chapter summaries, TU board paper solutions, and syllabus routines without paywalls or subscriptions.",
-      stats: "4 Major Boards · Free Access",
+      stats: "5 Major Boards · Free Access",
       accentImage: "/tu-campus.jpg",
       accentLabel: "TU & Affiliated Colleges",
     },
@@ -231,7 +231,7 @@ export const DEFAULT_BEFORE_YOU_START_CONTENT = {
       studentQuery: "Which universities are covered on this platform? Can I find my specific syllabus?",
       question: "Which universities are covered on this platform?",
       answer:
-        "We provide dedicated semester course materials tailored specifically for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), and Purbanchal University (PU-East).",
+        "We provide dedicated semester course materials tailored specifically for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University (PU-East), and Gandaki University (GU).",
       highlights: ["Tribhuvan University", "Pokhara University", "Kathmandu University", "Purbanchal University"],
     },
     {

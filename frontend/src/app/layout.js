@@ -278,7 +278,7 @@ export default async function RootLayout({ children }) {
                   "logo": "https://bbaeasynotes.com/icon.png",
                   "image": "https://bbaeasynotes.com/bbaeasynoteslogo.jpg",
                   "description":
-                    "Free BBA (Bachelor of Business Administration) notes, syllabus, past question papers, and model questions for students at Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), and Purbanchal University in Nepal. The most comprehensive BBA study hub in Nepal.",
+                    "Free BBA (Bachelor of Business Administration) notes, syllabus, past question papers, and model questions for students at Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University, and Gandaki University (GU) in Nepal. The most comprehensive BBA study hub in Nepal.",
                   "founder": {
                     "@type": "Person",
                     "name": "Pawan Rimal",

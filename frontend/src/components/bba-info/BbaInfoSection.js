@@ -377,7 +377,7 @@ export default function BbaInfoSection({ content }) {
       <div className="border-t border-slate-100/80 pt-10 pb-12 sm:pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-slate-600 uppercase mb-8">
-            OFFERED UNDER NEPAL&apos;S 4 LEADING UNIVERSITIES
+            OFFERED UNDER NEPAL&apos;S 5 LEADING UNIVERSITIES
           </p>
 
           {/* University & Business School Logos */}
@@ -408,6 +408,13 @@ export default function BbaInfoSection({ content }) {
                 <Image src="/purbanchal-logo.png" alt="Purbanchal University" fill className="object-contain" />
               </div>
               <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-700">Purbanchal University</span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 relative shrink-0">
+                <Image src="/logos/gandaki-university.svg" alt="Gandaki University" fill className="object-contain" />
+              </div>
+              <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-700">Gandaki University</span>
             </div>
 
             {/* Leading Affiliated Business Schools in Nepal */}

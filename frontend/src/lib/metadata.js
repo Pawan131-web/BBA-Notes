@@ -7,7 +7,7 @@ export const SITE_NAME = "BBA Easy Notes";
 export const DEFAULT_TITLE = "BBA Easy Notes — Free BBA Notes, Syllabus & Past Papers Nepal";
 export const TITLE_TEMPLATE = "%s | BBA Easy Notes";
 export const DEFAULT_DESCRIPTION =
-  "Free BBA notes, syllabus, and past question papers for Tribhuvan University, Pokhara University, Kathmandu University and Purbanchal University students in Nepal. BBA (Bachelor of Business Administration) chapter-wise notes, model questions, and exam preparation resources — all in one place.";
+  "Free BBA notes, syllabus, and past question papers for Tribhuvan University, Pokhara University, Kathmandu University, Purbanchal University, and Gandaki University students in Nepal. BBA (Bachelor of Business Administration) chapter-wise notes, model questions, and exam preparation resources — all in one place.";
 
 export const SOCIAL_IMAGE = {
   url: "/bbaeasynoteslogo.jpg",

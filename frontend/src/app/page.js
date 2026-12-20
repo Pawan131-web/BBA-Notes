@@ -14,9 +14,9 @@ import { getMergedContent } from "@/lib/content";
 
 export async function generateMetadata() {
   return resolvePageMetadata("/", {
-    absoluteTitle: "BBA Easy Notes — Free BBA Notes, Syllabus & Past Papers Nepal | TU PU KU",
+    absoluteTitle: "BBA Easy Notes — Free BBA Notes, Syllabus & Past Papers Nepal | TU PU KU GU",
     description:
-      "Free BBA notes, syllabus, and past question papers for TU, PU, KU & Purbanchal University students in Nepal. BBA (Bachelor of Business Administration) chapter-wise notes, model questions, and exam prep — all free in one place.",
+      "Free BBA notes, syllabus, and past question papers for TU, PU, KU, Purbanchal & Gandaki University students in Nepal. BBA (Bachelor of Business Administration) chapter-wise notes, model questions, and exam prep — all free in one place.",
   });
 }
 

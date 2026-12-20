@@ -55,7 +55,7 @@ export const BEFORE_YOU_START_FAQS = [
     studentQuery: "Which universities are covered on this platform? Can I find my specific syllabus?",
     question: "Which universities are covered on this platform?",
     answer:
-      "We provide dedicated semester course materials tailored specifically for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), and Purbanchal University (PU-East).",
+      "We provide dedicated semester course materials tailored specifically for Tribhuvan University (TU), Pokhara University (PU), Kathmandu University (KU), Purbanchal University (PU-East), and Gandaki University (GU).",
     highlights: ["Tribhuvan University", "Pokhara University", "Kathmandu University", "Purbanchal University"],
   },
   {
